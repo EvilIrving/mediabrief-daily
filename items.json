@@ -1,5 +1,66 @@
 [
  {
+  "id": "BV1hyWF61EWG",
+  "kind": "summary",
+  "source": "13分29秒",
+  "title": "45到60岁的医美清单",
+  "link": "https://www.bilibili.com/video/BV1hyWF61EWG",
+  "date": "2026-11-26T11:55",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/BV1hyWF61EWG.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/BV1hyWF61EWG.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1hyWF61EWG.m4a",
+  "added_at": "2026-11-14T11:05+08:00"
+ },
+ {
+  "id": "BV1nj4x6rEHR",
+  "kind": "summary",
+  "source": "19分36秒",
+  "title": "双11战报与消费收缩",
+  "link": "https://www.bilibili.com/video/BV1nj4x6rEHR",
+  "date": "2026-11-26T11:55",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/BV1nj4x6rEHR.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/BV1nj4x6rEHR.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1nj4x6rEHR.m4a",
+  "added_at": "2026-11-13T00:20+08:00"
+ },
+ {
+  "id": "om2lIWXLLn4",
+  "kind": "summary",
+  "source": "YouTube 总结",
+  "title": "Building Anthropic: A Conversation with Our Co-founders",
+  "link": "https://youtu.be/om2lIWXLLn4",
+  "date": "2026-11-26T11:55",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/om2lIWXLLn4.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/om2lIWXLLn4.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/om2lIWXLLn4.m4a",
+  "title_zh": "构建 Anthropic：与联合创始人对谈",
+  "added_at": "2026-10-11T03:20+08:00"
+ },
+ {
   "id": "cur-8bc07deb0c8a",
   "kind": "curated",
   "type": "podcast",
@@ -47,6 +108,50 @@
    }
   ],
   "added_at": "2026-11-26T09:17+08:00"
+ },
+ {
+  "id": "cx-233-official-faces",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "以貌取官？权力的相貌",
+  "link": "https://opinion.caixin.com/2026-11-26/102508851.html",
+  "date": "2026-11-26",
+  "author": "李井奎",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-233-official-faces.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-233-official-faces.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-28T08:57+08:00"
+ },
+ {
+  "id": "cx-234-factory-customer",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "厂家真正的客户",
+  "link": "https://opinion.caixin.com/2026-11-26/102508928.html",
+  "date": "2026-11-26",
+  "author": "吴旭初",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-234-factory-customer.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-234-factory-customer.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-28T08:57+08:00"
  },
  {
   "id": "cur-c9b66540c3c6",
@@ -711,67 +816,6 @@
   ],
   "title_zh": "数据契约",
   "added_at": "2026-11-22T00:14+08:00"
- },
- {
-  "id": "BV1hyWF61EWG",
-  "kind": "summary",
-  "source": "13分29秒",
-  "title": "45到60岁的医美清单",
-  "link": "https://www.bilibili.com/video/BV1hyWF61EWG",
-  "date": "2026-11-17T07:25",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/BV1hyWF61EWG.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/BV1hyWF61EWG.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1hyWF61EWG.m4a",
-  "added_at": "2026-11-14T11:05+08:00"
- },
- {
-  "id": "BV1nj4x6rEHR",
-  "kind": "summary",
-  "source": "19分36秒",
-  "title": "双11战报与消费收缩",
-  "link": "https://www.bilibili.com/video/BV1nj4x6rEHR",
-  "date": "2026-11-17T07:25",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/BV1nj4x6rEHR.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/BV1nj4x6rEHR.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1nj4x6rEHR.m4a",
-  "added_at": "2026-11-13T00:20+08:00"
- },
- {
-  "id": "om2lIWXLLn4",
-  "kind": "summary",
-  "source": "YouTube 总结",
-  "title": "Building Anthropic: A Conversation with Our Co-founders",
-  "link": "https://youtu.be/om2lIWXLLn4",
-  "date": "2026-11-17T07:25",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/om2lIWXLLn4.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/om2lIWXLLn4.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/om2lIWXLLn4.m4a",
-  "title_zh": "构建 Anthropic：与联合创始人对谈",
-  "added_at": "2026-10-11T03:20+08:00"
  },
  {
   "id": "cx-210-yoon-ga-eun",
