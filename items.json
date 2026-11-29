@@ -1,5 +1,115 @@
 [
  {
+  "id": "cx-236-phd-jobs",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "博士如何就业",
+  "link": "https://weekly.caixin.com/2026-11-28/102509516.html",
+  "date": "2026-11-28",
+  "author": "赵周桥 王鸿书（实习） 范俏佳",
+  "issue": "《财新周刊》2026年第46期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-236-phd-jobs.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-236-phd-jobs.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
+  "id": "cx-237-yu-dafu",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "随笔｜怜君亦是多情种：郁达夫冥诞130周年祭",
+  "link": "https://weekly.caixin.com/2026-11-28/102509517.html",
+  "date": "2026-11-28",
+  "author": "郑世平",
+  "issue": "《财新周刊》2026年第46期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-237-yu-dafu.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-237-yu-dafu.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
+  "id": "cx-238-village-banks",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "村镇银行前路何往",
+  "link": "https://weekly.caixin.com/2026-11-28/102509508.html",
+  "date": "2026-11-28",
+  "author": "武晓蒙",
+  "issue": "《财新周刊》2026年第46期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-238-village-banks.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-238-village-banks.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
+  "id": "cx-239-cuba-reform",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "古巴突围：专访古巴副总理佩雷斯-奥利瓦",
+  "link": "https://weekly.caixin.com/2026-11-28/102509505.html",
+  "date": "2026-11-28",
+  "author": "徐和谦 罗子琳",
+  "issue": "《财新周刊》2026年第46期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-239-cuba-reform.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-239-cuba-reform.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
+  "id": "cx-235-hengdian-people",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "显影｜横店人聚散",
+  "link": "https://weekly.caixin.com/2026-11-27/102509173.html",
+  "date": "2026-11-27",
+  "author": "关聪",
+  "issue": "《财新周刊》2026年第46期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-235-hengdian-people.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-235-hengdian-people.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
   "id": "BV1hyWF61EWG",
   "kind": "summary",
   "source": "13分29秒",
