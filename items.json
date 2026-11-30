@@ -1,5 +1,27 @@
 [
  {
+  "id": "cx-240-jiangjie-hesitation",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "犹豫的中间地带｜观展",
+  "link": "https://mini.caixin.com/2026-11-29/102509745.html",
+  "date": "2026-11-29",
+  "author": "李宏",
+  "issue": "mini+",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-240-jiangjie-hesitation.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-240-jiangjie-hesitation.orig.txt"
+   }
+  ],
+  "added_at": "2026-11-30T08:58+08:00"
+ },
+ {
   "id": "cx-236-phd-jobs",
   "kind": "curated",
   "type": "caixin",
