@@ -44,6 +44,28 @@
   "added_at": "2026-12-01T08:52+08:00"
  },
  {
+  "id": "cx-244-financial-law-draft",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "职能边界与利益冲突治理：《金融法》草案二审稿观察",
+  "link": "https://opinion.caixin.com/2026-11-30/102510179.html",
+  "date": "2026-11-30",
+  "author": "刘锋",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-244-financial-law-draft.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-244-financial-law-draft.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-01T08:57+08:00"
+ },
+ {
   "id": "cx-240-jiangjie-hesitation",
   "kind": "curated",
   "type": "caixin",
