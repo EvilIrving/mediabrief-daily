@@ -44,6 +44,28 @@
   "added_at": "2026-12-02T08:52+08:00"
  },
  {
+  "id": "cx-246-pension-compare",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "探索20年：中美企业养老金投资运营制度比较",
+  "link": "https://opinion.caixin.com/2026-12-01/102510490.html",
+  "date": "2026-12-01",
+  "author": "林羿",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-246-pension-compare.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-246-pension-compare.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-02T08:55+08:00"
+ },
+ {
   "id": "cx-242-ai-shadow-bank",
   "kind": "curated",
   "type": "caixin",
