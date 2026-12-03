@@ -44,6 +44,28 @@
   "added_at": "2026-12-04T03:02+08:00"
  },
  {
+  "id": "cx-250-tintern-spirit",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "呵护人性中属灵的一面：不仅要读“有字之书”，更要努力认识“无字之理”｜廷滕寺的人与诗②",
+  "link": "https://mini.caixin.com/2026-12-03/102511163.html",
+  "date": "2026-12-03",
+  "author": "俞宁",
+  "issue": "mini+",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-250-tintern-spirit.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-250-tintern-spirit.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-04T03:07+08:00"
+ },
+ {
   "id": "cx-248-buffett-omaha",
   "kind": "curated",
   "type": "caixin",
