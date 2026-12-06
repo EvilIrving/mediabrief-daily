@@ -40,6 +40,50 @@
   "added_at": "2026-12-06T01:34+08:00"
  },
  {
+  "id": "cx-262-consumption-tax-reform",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "消费税改革如何破题",
+  "link": "https://weekly.caixin.com/2026-12-05/102511977.html",
+  "date": "2026-12-05",
+  "author": "程思炜",
+  "issue": "《财新周刊》2026年第47期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-262-consumption-tax-reform.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-262-consumption-tax-reform.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-06T09:02+08:00"
+ },
+ {
+  "id": "cx-263-yancheng-green-power",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "绿电招商：盐城的曲折故事",
+  "link": "https://weekly.caixin.com/2026-12-05/102511984.html",
+  "date": "2026-12-05",
+  "author": "范若虹",
+  "issue": "《财新周刊》2026年第47期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-263-yancheng-green-power.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-263-yancheng-green-power.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-06T09:02+08:00"
+ },
+ {
   "id": "cx-257-whitesides",
   "kind": "curated",
   "type": "caixin",
@@ -82,6 +126,28 @@
    }
   ],
   "added_at": "2026-12-05T08:55+08:00"
+ },
+ {
+  "id": "cx-259-fraud-skimming",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "当电诈与盗刷合流",
+  "link": "https://weekly.caixin.com/2026-12-04/102511537.html",
+  "date": "2026-12-04",
+  "author": "覃建行",
+  "issue": "《财新周刊》2026年第47期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-259-fraud-skimming.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-259-fraud-skimming.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-06T09:02+08:00"
  },
  {
   "id": "cx-247-hpv-vaccine",
