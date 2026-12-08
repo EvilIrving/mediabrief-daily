@@ -1,11 +1,33 @@
 [
  {
+  "id": "cx-264-tunnel-bus-bc3986",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "特稿｜困在隧道里的鲁BC3986",
+  "link": "https://china.caixin.com/2026-12-07/102512400.html",
+  "date": "2026-12-07",
+  "author": "萧辉、王逸吟",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-264-tunnel-bus-bc3986.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-264-tunnel-bus-bc3986.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-08T09:13+08:00"
+ },
+ {
   "id": "BV1U54y1J7Lb_BV1Cv411J7cu",
   "kind": "summary",
   "source": "44分5秒",
   "title": "名人面对面·许戈辉专访王志文（2004）",
   "link": "https://www.bilibili.com/video/BV1U54y1J7Lb/",
-  "date": "2026-12-06T02:05",
+  "date": "2026-12-06T13:43",
   "txt": [
    {
     "label": "总结",
@@ -25,7 +47,7 @@
   "source": "43分21秒",
   "title": "人生在线专访王志文（2004）",
   "link": "https://www.bilibili.com/video/BV1jApe6UEVW/",
-  "date": "2026-12-06T01:32",
+  "date": "2026-12-06T13:43",
   "txt": [
    {
     "label": "总结",
@@ -38,6 +60,67 @@
   ],
   "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/BV1jApe6UEVW.m4a",
   "added_at": "2026-12-06T01:34+08:00"
+ },
+ {
+  "id": "BV1hyWF61EWG",
+  "kind": "summary",
+  "source": "13分29秒",
+  "title": "45到60岁的医美清单",
+  "link": "https://www.bilibili.com/video/BV1hyWF61EWG",
+  "date": "2026-12-06T13:43",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/BV1hyWF61EWG.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/BV1hyWF61EWG.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1hyWF61EWG.m4a",
+  "added_at": "2026-11-14T11:05+08:00"
+ },
+ {
+  "id": "BV1nj4x6rEHR",
+  "kind": "summary",
+  "source": "19分36秒",
+  "title": "双11战报与消费收缩",
+  "link": "https://www.bilibili.com/video/BV1nj4x6rEHR",
+  "date": "2026-12-06T13:43",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/BV1nj4x6rEHR.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/BV1nj4x6rEHR.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1nj4x6rEHR.m4a",
+  "added_at": "2026-11-13T00:20+08:00"
+ },
+ {
+  "id": "om2lIWXLLn4",
+  "kind": "summary",
+  "source": "YouTube 总结",
+  "title": "Building Anthropic: A Conversation with Our Co-founders",
+  "link": "https://youtu.be/om2lIWXLLn4",
+  "date": "2026-12-06T13:43",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/om2lIWXLLn4.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/om2lIWXLLn4.orig.txt"
+   }
+  ],
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/om2lIWXLLn4.m4a",
+  "title_zh": "构建 Anthropic：与联合创始人对谈",
+  "added_at": "2026-10-11T03:20+08:00"
  },
  {
   "id": "cx-262-consumption-tax-reform",
@@ -676,67 +759,6 @@
    }
   ],
   "added_at": "2026-11-29T09:33+08:00"
- },
- {
-  "id": "BV1hyWF61EWG",
-  "kind": "summary",
-  "source": "13分29秒",
-  "title": "45到60岁的医美清单",
-  "link": "https://www.bilibili.com/video/BV1hyWF61EWG",
-  "date": "2026-11-26T11:55",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/BV1hyWF61EWG.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/BV1hyWF61EWG.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1hyWF61EWG.m4a",
-  "added_at": "2026-11-14T11:05+08:00"
- },
- {
-  "id": "BV1nj4x6rEHR",
-  "kind": "summary",
-  "source": "19分36秒",
-  "title": "双11战报与消费收缩",
-  "link": "https://www.bilibili.com/video/BV1nj4x6rEHR",
-  "date": "2026-11-26T11:55",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/BV1nj4x6rEHR.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/BV1nj4x6rEHR.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/BV1nj4x6rEHR.m4a",
-  "added_at": "2026-11-13T00:20+08:00"
- },
- {
-  "id": "om2lIWXLLn4",
-  "kind": "summary",
-  "source": "YouTube 总结",
-  "title": "Building Anthropic: A Conversation with Our Co-founders",
-  "link": "https://youtu.be/om2lIWXLLn4",
-  "date": "2026-11-26T11:55",
-  "txt": [
-   {
-    "label": "总结",
-    "url": "txt/om2lIWXLLn4.txt"
-   },
-   {
-    "label": "原文",
-    "url": "txt/om2lIWXLLn4.orig.txt"
-   }
-  ],
-  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-11/om2lIWXLLn4.m4a",
-  "title_zh": "构建 Anthropic：与联合创始人对谈",
-  "added_at": "2026-10-11T03:20+08:00"
  },
  {
   "id": "cur-8bc07deb0c8a",
