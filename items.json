@@ -1,5 +1,27 @@
 [
  {
+  "id": "cx-265-ai-task-reorg",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "为什么AI大规模替代人的工作还很远",
+  "link": "https://opinion.caixin.com/2026-12-08/102513246.html",
+  "date": "2026-12-08",
+  "author": "刘劲",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-265-ai-task-reorg.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-265-ai-task-reorg.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-09T08:57+08:00"
+ },
+ {
   "id": "cx-264-tunnel-bus-bc3986",
   "kind": "curated",
   "type": "caixin",
