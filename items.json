@@ -1,5 +1,27 @@
 [
  {
+  "id": "cx-266-profit-dollar",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "“速效丸资本主义”时代，“利润美元”有多稳定",
+  "link": "https://opinion.caixin.com/2026-12-09/102513454.html",
+  "date": "2026-12-09",
+  "author": "亚当·图兹",
+  "issue": "观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-266-profit-dollar.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-266-profit-dollar.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-11T07:26+08:00"
+ },
+ {
   "id": "cx-265-ai-task-reorg",
   "kind": "curated",
   "type": "caixin",
