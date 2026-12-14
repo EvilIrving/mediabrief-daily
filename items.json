@@ -369,6 +369,32 @@
   "added_at": "2026-12-08T09:13+08:00"
  },
  {
+  "id": "cur-956bebdadf09",
+  "kind": "curated",
+  "type": "article",
+  "source": "SemiAnalysis",
+  "title": "No Red Flags: Jensen Is Back, But Things Have Changed",
+  "link": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things",
+  "date": "2026-12-05T06:19+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-956bebdadf09.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-956bebdadf09.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-956bebdadf09.orig.txt"
+   }
+  ],
+  "title_zh": "没有危险信号：Jensen回来了，但情况已经发生了变化",
+  "added_at": "2026-12-14T14:46+08:00"
+ },
+ {
   "id": "cx-262-consumption-tax-reform",
   "kind": "curated",
   "type": "caixin",
