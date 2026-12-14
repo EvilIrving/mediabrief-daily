@@ -368,6 +368,29 @@
   "added_at": "2026-12-14T15:33+08:00"
  },
  {
+  "id": "cur-e629ee36badf",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "张小珺Jùn｜商业访谈录",
+  "title": "160. 齐俊元第二次创业的4小时访谈：洁癖、赛车、最乖的和最叛逆的、Personal Agent爆发脉络和新的网络",
+  "link": "https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05?utm_source=rss",
+  "date": "2026-12-11T08:00+08:00",
+  "audio_url": "https://media.xyzcdn.net/626b46ea9cbbf0451cf5a962/nk4QA7GOnJ2ZEksJrC4Yd0F5Jy_L.m4a",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-e629ee36badf.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-e629ee36badf.orig.txt"
+   }
+  ],
+  "title_zh": "齐俊元第二次创业：把个人助手做到操作系统之上",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-e629ee36badf.m4a",
+  "added_at": "2026-12-14T15:55+08:00"
+ },
+ {
   "id": "cur-19117b5ea1d7",
   "kind": "curated",
   "type": "article",
