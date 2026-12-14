@@ -717,6 +717,32 @@
   "added_at": "2026-12-04T03:02+08:00"
  },
  {
+  "id": "cur-626298eceea6",
+  "kind": "curated",
+  "type": "article",
+  "source": "GitHub Security Lab",
+  "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+  "link": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "date": "2026-12-01T01:30+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-626298eceea6.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-626298eceea6.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-626298eceea6.orig.txt"
+   }
+  ],
+  "title_zh": "更多代理，更少盲点：GitHub Copilot 代码审查内部揭秘",
+  "added_at": "2026-12-14T14:19+08:00"
+ },
+ {
   "id": "cx-243-fraud-scripts",
   "kind": "curated",
   "type": "caixin",
@@ -833,6 +859,32 @@
   ],
   "title_zh": "在固定研究任务上衡量人工智能的提升效果",
   "added_at": "2026-12-14T14:12+08:00"
+ },
+ {
+  "id": "cur-0468022da8bb",
+  "kind": "curated",
+  "type": "article",
+  "source": "당근 테크",
+  "title": "Slipper: 에이전트로 모바일 앱을 디버깅하고 테스트하기",
+  "link": "https://medium.com/daangn/slipper-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%95%B1%EC%9D%84-%EB%94%94%EB%B2%84%EA%B9%85%ED%95%98%EA%B3%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0-042a562b9938",
+  "date": "2026-11-30T15:26+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-0468022da8bb.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-0468022da8bb.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-0468022da8bb.orig.txt"
+   }
+  ],
+  "title_zh": "Slipper：使用代理调试和测试移动应用程序",
+  "added_at": "2026-12-14T14:19+08:00"
  },
  {
   "id": "cur-3b376db0284f",
@@ -999,6 +1051,33 @@
   ],
   "title_zh": "Opus 5.5 和 Fable 5.2 让我的过度优化 Rust 代码变得更加过度优化",
   "added_at": "2026-12-14T14:06+08:00"
+ },
+ {
+  "id": "cur-ee98a806290f",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "Dwarkesh Podcast",
+  "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+  "link": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+  "date": "2026-11-28T02:01+08:00",
+  "audio_url": "https://api.substack.com/feed/podcast/226789196/89485c0543b57f829184d38024dba666.mp3",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-ee98a806290f.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-ee98a806290f.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-ee98a806290f.orig.txt"
+   }
+  ],
+  "title_zh": "人工智能研究人员就我们接下来该做什么展开辩论——Daniel Kokotajlo 和 Ege Erdil",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-ee98a806290f.m4a",
+  "added_at": "2026-12-14T14:19+08:00"
  },
  {
   "id": "cx-236-phd-jobs",
