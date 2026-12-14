@@ -861,6 +861,32 @@
   "added_at": "2026-12-14T14:12+08:00"
  },
  {
+  "id": "cur-8eb65508860d",
+  "kind": "curated",
+  "type": "article",
+  "source": "우아한형제들 기술블로그",
+  "title": "AI에게 일머리 가르치기 ② 에이전틱 코딩: AI는 왜 자꾸 개발자를 찾을까?",
+  "link": "https://techblog.woowahan.com/28696/",
+  "date": "2026-11-30T15:20+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-8eb65508860d.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-8eb65508860d.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-8eb65508860d.orig.txt"
+   }
+  ],
+  "title_zh": "教 AI 掌握工作窍门 2 代理式编码：为什么 AI 总是在寻找开发者？",
+  "added_at": "2026-12-14T14:16+08:00"
+ },
+ {
   "id": "cx-242-ai-shadow-bank",
   "kind": "curated",
   "type": "caixin",
