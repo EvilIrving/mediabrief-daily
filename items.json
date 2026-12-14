@@ -277,6 +277,32 @@
   "added_at": "2026-12-13T09:10+08:00"
  },
  {
+  "id": "cur-9567689201fd",
+  "kind": "curated",
+  "type": "article",
+  "source": "Anthropic Research (via Olshansk/rss-feeds)",
+  "title": "The political economy of multi-agent governance",
+  "link": "https://www.anthropic.com/research/multi-agent-governance",
+  "date": "2026-12-09T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-9567689201fd.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-9567689201fd.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-9567689201fd.orig.txt"
+   }
+  ],
+  "title_zh": "多主体治理的政治经济学",
+  "added_at": "2026-12-14T14:47+08:00"
+ },
+ {
   "id": "cx-266-profit-dollar",
   "kind": "curated",
   "type": "caixin",
@@ -323,6 +349,32 @@
   ],
   "title_zh": "正确的软件 II：哪里出了问题",
   "added_at": "2026-12-14T14:35+08:00"
+ },
+ {
+  "id": "cur-90fc6566b355",
+  "kind": "curated",
+  "type": "article",
+  "source": "Alex Russell",
+  "title": "Contemporary Web Architecture Guidance",
+  "link": "https://infrequently.org/2026/12/contemporary-web-architecture-guidance/",
+  "date": "2026-12-08T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-90fc6566b355.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-90fc6566b355.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-90fc6566b355.orig.txt"
+   }
+  ],
+  "title_zh": "当代 Web 架构指南",
+  "added_at": "2026-12-14T14:47+08:00"
  },
  {
   "id": "cx-265-ai-task-reorg",

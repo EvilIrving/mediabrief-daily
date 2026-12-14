@@ -1,0 +1,233 @@
+https://infrequently.org/2026/12/contemporary-web-architecture-guidance/
+
+# Contemporary Web Architecture Guidance
+
+## Part 1: New Projects
+
+Video and slides of my war stories from `performance.now()` are up. For reasons covered in the talk, it's challenging to publicly discuss the disasters that have been crossing my desk on a weekly basis for the past decade.
+
+The unceasing parade of failure has systemic root causes. False stories, propagated through wilful ignorance and the quasi-religion of frameworkism, have encouraged intellectual surrender by engineers and managers, leaving them without a working model of their systems — or even a firm grasp of who they're building for.<sup>1</sup> Vanishingly few achieve performance that delivers accelerating returns, instead toiling endlessly to keep endemically disastrous performance from becoming so acute that experiences succumb to asphyxiation by JavaScript.
+
+Just among Microsoft's products, the damage I've witnessed is staggering. A chance to talk about representative examples from more than 100 engagements was cathartic. But could it be more than splenetic venting? Could we derive more than shock at the state of things?
+
+Serendipitously, my colleague Patrick asked about high-level recommendations we can give to teams starting fresh. This post is an attempt at that list. A follow-up will cover mental models and approaches for teams saddled with legacy (React/SPA) stacks.
+
+## Performance is a Function of Mastery
+
+The single most important lesson I can share is that quality is embodied in the cross-cutting, global attributes of a product. Performance, security, reliability, and accessibility are not features, but evidence of *how* you choose to build. Quality — including performance — comes from mastery of systems in service of well-understood goals.
+
+Teams whose products exhibit poor performance are, in a very real sense, not in control. The systems they've agglomerated behave in ways they have not understood, with consequences they cannot not predict. The most common root cause is a deficit of market and system comprehension among leadership. Decision-makers confused about the needs of users are more likely to adopt systems that cannot meet them.<sup>2</sup>
+
+The goal of all performance remediation, then, is to arm teams with the statistical methods and technical grounding to master the complexity of their systems and environment. Mastery can be achieved from both directions: increasing management capacity to exhibit requisite variety, and reducing system complexity to fit within existing management capabilities. The latter reduces the need to build additional, expensive management systems and almost always proves to be faster, cheaper, and more sustainable.
+
+When working with teams to remediate site performance issues, it isn't enough to nurse a user experience back to health. Durable fixes build understanding of the relationship between tech choices and real-world results. Deeper insight leads to guard rails that prevent systems from spinning out of control. Performance consulting focuses on jointly learning about the product's users and constraints. The only surefire shortcut is to reach for simpler tools first, leaving less complexity to master.
+
+In practice, this mean focusing on efficient HTML and CSS, rather than fixating on JavaScript frameworks.
+
+## *"It's dangerous to go alone! Take this."*
+
+Teams starting fresh have many advantages over folks trapped in legacy codebases. Chief among them is the opportunity to avoid common errors by adopting a few, simple principles:
+
+1. **Default to MPA architecture.**
+
+   Among the bitterest lessons of frontend's lost decade is that sessions on almost every site/app are *much* shorter than their designers hope.
+
+   Recall that the SPA debacle (yes, we can call it that now) was premised on the notion that long sessions make it reasonable to send JavaScript on first page load to speed subsequent interactions. This was always contingent.
+
+   It *might* make sense to send more JS up-front *if* sessions are long and *if* we can reliably perform optimistic commits to UI state locally that beat round-trips to the server.
+
+   That's a lot of *if*s! In reality, the math almost never works, particularly for teams that swear they have sticky sessions.
+
+   Managers and senior leaders must put the onus on leads to demonstrate, with evidence, that SPAs will deliver superior results *for the specific product and audience in question*. Accept no substitutes.<sup>3</sup>
+
+2. **Respect the rule of Least Client-Side Complexity.**
+
+   Code that runs on the client is the hardest to understand and manage because the execution environment is outside the developer's control. Therefore, a bias towards sending and running as little code client-side as possible is warranted. Because HTML and CSS are unreasonably effective compression formats for UI, teams should favour markup over JavaScript for the network-time advantages, even before considering the memory and runtime downsides of script.
+
+   The most effective way to align with this guidance is to set policy that forces a **default to Progressive Enhancement.**
+
+   Organisations should clone or adapt the UK Government Digital Service's text and enforce it strictly. If, and only if, specific data about session lengths can support a different choice should SPA tools and techniques be entertained.<sup>4</sup> Teams that want "app-like" UI can still implement cross-document view transitions to animation between sections, speculation rules to get network fetches started sooner, and service workers for flaky network resilience and reliable performance.
+
+   This policy should be enforced from the highest levels of the organisation, and breaching it should require escalation. Experience teaches that this is the only effective way to create costs on teams for adopting bad policies that are in the ballpark of the aggregate costs of choosing SPA technologies when they are not appropriate.
+
+3. **Run bake offs.**
+
+   The single biggest difference I see between teams that continuously deliver versus teams that get hoist by the petard of their (JavaScript) tech choices is the capacity of management to appreciate the overall lifetime costs of doing work on the client.
+
+   Bake offs help to dispel this mispricing in two ways. First, they encourage teams to re-build the same workload in multiple styles, moving focus away from marketing and towards objective criteria for adoption. Second (and more importantly) they give leaders a chance to express product *hopes* in *metrics*. Setting objective criteria about speed and cost when deciding bake off win conditions gives managers and Tech Leads a sandbox for linking technology choice to outcome.
+
+   Few teams start with an appropriate level of concern<sup>5</sup> regarding the effects of incremental JavaScript payload growth, and while bake offs rarely gets far beyond toy scale, they can at least provide baseline cost comparisons that are directionally useful. They also socialise the idea that the team *can* build in multiple ways, and that evidence should win. In the best cases, demonstrations within a specific product setting usually show that slimmer architectures deliver better experiences in important ways.
+
+4. **Assume contemporary browsers and worst-case hardware.**
+
+   For the past decade, frontend has acted conservatively in all the wrong ways. Despite the passing of legacy browsers like IE and even older versions of Safari, the JavaScript ecosystem has stubbornly clung to architectures premised on the limitations of dead-and-gone engines. Meanwhile, those same projects assumed high-end hardware and networks that never arrived the way JavaScript partisans predicted.
+
+   Today, all contemporary browsers auto-update. Due to the threat landscape, the only responsible way to handle legacy engines (aside from Progressive Enhancement) is to warn users about risks and recommend updated browsers.
+
+   This change in posture towards the browser ecosystem can unlock a wealth of new features, and many of the latest additions to the platform can be adopted as Progressive Enhancements that enable lightweight, markup-first approaches to common UI tasks.
+
+   Developing a bias towards working *with* the grain of the platform — preferring HTML and CSS-native solutions, rather than JS-centric approaches — pays ongoing dividends in usability, reliability, accessibility, security, and performance for teams that adopt this stance.
+
+5. **Adopt *"start fast, stay fast"* management discipline.**
+
+   A stylised way to understand any stack's client-side latency is:
+
+   `latency = shared_costs + (per_component_cost * num_components)`
+
+   Shared weight includes global dependencies like frameworks, CSS resets, authentication libraries, fonts, etc. Per-component latency is a rough average of transfer, compile, and execution time.<sup>6</sup>
+
+   This lens is helpful when diagnosing the latency issues we see most often. JavaScript and SPA-centric sites tend to incur framework and "vendor" bloat in the shared category, leaving less room for fallibility for individual component or page authors.
+
+   Adopting the mantra *"start fast, stay fast"* encourages useful ruthlessness about both cost categories, helping teams navigate towards reliably good results.
+
+6. **Ask *"would an imagemap be smaller?"***
+
+   As mentioned above, HTML and CSS are compression dictionaries for common UI patterns.
+
+   Encoding product UI in web-native markup, rather than JS-based components, results in smaller wire sizes for equivalent functionality, *ceteris paribus*.
+
+   This makes intuitive sense if we think about the complex behaviours built into common elements like the anchor tag (`<a>`).<sup>7</sup> Because HTML and CSS are so effective at compressing developer intent, one gut-check every technical leader should invoke regularly is *"would an imagemap be smaller than our LCP payload?"*
+
+   If the answer is "yes," given average screen sizes and a last-generation image format, something is very wrong.
+
+7. **Enumerate critical user journeys, then automate.**
+
+   Every PM and product owner should be able to rattle off the most common tasks a user does in their site or product, and every team should have automated, repeatable testing of those flows on the bench. At Microsoft, we use an in-house fork of the Open Source webpagetest.org codebase<sup>8</sup> to host this sort of automation, paired with VM and network configurations that default to our marginal user's environment.
+
+   Sophisticated teams automate critical journeys to run nightly benchmarks, giving managers early warning about site performance changes. The process of getting things automated also shakes out metrics issues, and fixes to noisy data builds confidence. Repeatable test bench scenarios also give managers a bulwark against tail-chasing when seasonal effects make changes harder to reason about. The most advanced teams even integrate these kinds of tests into PR validation.
+
+   Whatever level of sophistication a team is at, the first step is always driving to agreement on the critical journeys.
+
+8. **Identify the marginal device and network.**
+
+   Managers and Tech Leads typically lead the lives of...well...tech employees. They enjoy top-of-the-line devices and networks and only occasionally experience how the other half (90%+) live when they visit family or connect to airline wifi.
+
+   This goes a long way towards explaining why the systems they build tend to work so poorly on most devices and networks. Without doing extra work to understand their markets, the experiences of privileged folks don't lead them to perceive market opportunities created by better adapting to common device and network characteristics.
+
+   Market blindness borne of privilege can be challenging to dispel, but the data *is* available. For instance, I continue to produce annual reports on the state of the client.
+
+   Teams that have their own research can identify the marginal device and network from their own data (subject to survivorship bias), but most haven't considered the effects of performance-related deadweight losses. In lieu of high-confidence substitutes, I strongly recommend setting conservative network and device targets, deriving both performance budgets and test bench configurations from them.
+
+   To really drive the point home, ensure that engineering and product leaders have low-specification devices of their own. The lab can paint a compelling picture for those who know how to interpret bench results, but slow hardware is the surest way to make the consequences of tech choices real for the management class.
+
+9. **Budget for embedding.**
+
+   Many teams find themselves in a tough spot when the promise of code reuse becomes reality. This can take the form of a "widget" provided to a sibling team, a chat response embedding, or a component system deployed in a new context. Over and over, teams on both sides of the reuse proposition find themselves stuck, unable to launch due to atrocious performance.
+
+   Product teams often know they plan to expand reach through embedding, but build to the more capacious budgets of a stand-alone application. The resulting fire-fighting creates drag on growth. Management loses trust in engineering in groups that have promised speed to management via "developer experience," but suddenly need to re-direct resources to making hard cuts.
+
+   Embedding means being a junior partner. Products will be asked to load in a fraction of the time, memory, and CPU afforded to an entire application. Enumerating these limits in the design phase, then working them into all development processes, improves stand-alone product performance while building the discipline necessary to grow unimpeded.
+
+10. **Quality requires a learning culture.**
+
+    Managers can't yell their way to superior products because the best approaches are only discovered through learning.
+
+    Organisations that build and maintain high-performance systems foster open forums for learning, management support for thinking outside frameworkist prescriptions, guardrails for early warnings, and adaptable processes for maintaining trust and quality.
+
+    "Latency councils", IOU mechanisms, and custom metrics development all depend on a culture that allows teams to question and learn about their systems.
+
+11. **Hire for platform knowledge.**
+
+    A learning culture requires open minds and willingness to evaluate new approaches. The opposite of this sort of deliberate investigation is the frameworkism that has taken root in frontend discourse.
+
+    No marketable engineer lacks familiarity with today's popular tools, but hiring loops, interviews, and screenings should skip them entirely. Instead, hiring processes should be designed to suss out expertise with the web platform directly.
+
+    Folks who know their stuff often find themselves at odds with frameworkists because they suggest simpler, *"weird"* solutions based on CSS or more modern web platform features. These flashes of brilliance are regularly derided as *"hacks"* and *"not idiomatic"* to those who have only been paying attention to framework marketing.
+
+    The job of hiring managers is to flip these biases.
+
+    Engineers who replace 10KB of script with a bit of CSS and HTML are MVPs; the strongest assets you can bring to a learning organisation. In contrast to the bluster of JavaScript influencers, they have paid attention to what the platform can deliver "for free" and return that surplus to your products. That knowledge is the basis for making better trade-offs throughout the development lifecycle, reducing dependence on heavy third-party libraries, and building capacity to win on user experience.
+
+The role of culture cannot be overstated. Web products are easy to degrade through a lack of knowledge and care. The antidote is curiosity and a desire to learn more about how the system really works. Building an environment that rewards learning through deep investigations, continuous improvements in aggregate metrics, and side-by-side comparisons with competitors is never a one-off action.
+
+## Notes for Managers
+
+Delivering consistently requires managers that are willing to develop fluency in the details of the systems and come along on the journey to characterise (and learn to manage) the important system attributes.
+
+Much of what ails frontend is downstream of managers that have disavowed the function of managing product quality. So let me be very, *very* concrete for readers short on time and long on responsibility.
+
+Teams and products are set up to fail until the following are in place:
+
+- MPA and Progressive Enhancement as default architecture, *codified in official policy.*
+
+- A tone-at-the-top commitment to evidence as the basis for technical decision-making.
+
+  Disagreements in teams are natural, but politics and framework-centric thinking can only be dispelled when objective data is held in high esteem.
+
+- Latency goals for LCP and INP that are *stricter* than Google's site-wide P75 targets. Management review processes should focus on P90/P95 data and targets.<sup>9</sup>
+
+  A good first cut at this is to move the sigma: treat Google's "good" P75 thresholds as your P95 target. Even better, run experiments to determine your site's performance plateau.
+
+- An explicit network and device target.
+
+  If you do not have an independent source of data from which to derive such targets, adopt the global baseline.
+
+- Bench automation to allow teams to quickly judge progress in lab scenarios towards hitting those targets on those (emulated) devices.
+
+- Real-world metrics collection to provide a triangulated view of product health from the current user population and for experimental validation.
+
+  Effort will be required to square the signals coming from the lab and RUM telemetry. Welcome these puzzles; they're generous teachers about both your users and your systems.
+
+- Documented critical-user-journeys and regular bench testing to exercise the product across these flows, end-to-end, with latency characterised across full sessions.
+
+- Official policies that encourage Tech Leads to run bake offs when considering new technologies, with objective metrics used to define "winners" from tech evaluations.
+
+- Regular, senior-management sponsored reviews of product performance data.
+
+- Regular application of the "smaller than a screenshot" test. Wire size targets for page load and follow-on interactions should be set and enforced on this basis.
+
+- Hiring and promotion explicitly based on improving end-user experience *for the marginal user,* as represented in the baseline device/network configuration that is regularly tested in your lab automation.
+
+This is not a technology or framework checklist because successful teams cannot afford to outsource their thinking.
+
+You should *absolutely* reject React and Angular, but more for the incurious cultures they foster than for their (many) regrettable technical attributes. Learning to fear JavaScript bloat, favour markup-first development, and apply consistent gut-checks and evidence reviews will allow your team to replace them with something much more durable: understanding.
+
+Next time: you've deployed a gigantic SPA hairball. Now what?
+
+## FOOTNOTES
+
+1. Scaled to industrial proportions, these toxic prescriptions have taken a stunning toll on products and teams I care about. Most of these engineers and managers adopted inappropriate stacks because they earnestly wanted to deliver good experiences, but were led down the primrose path by folks who knew better but dissembled about the limits of their tools.
+   Angularists and Over Reactors spread these consistently falsified narratives without critical context for fear of losing market position. These half-truths have been an ecosystem-wide disaster. ⇐
+2. For an example of how to do things *right*, check out Matthew Somerville's talk from this year's FFConf (video, slides):
+   If Matthew's simpler approaches seem "wrong", consider why his relentless focus on "low level" web techniques so reliably deliver the instant, app-like UIs others dubiously attribute to *more* complexity, and why those complicated options generally fail to deliver.<sup>10</sup> ⇐
+3. Instead of treating the contingency of SPAs as a question to answer, the industry ran headlong into the complexity deep end without justification. New tools have finally allowed us to understand session depth across the broad web, and they show what performance investigators long suspected: *nearly all sessions are shallow*.<sup>11</sup>
+   Worse, that new data also shows us that building sites in the SPA style tends to impair both initial load times as well as subsequent interactions. Sites built as MPAs win at both types of interaction, *even when sessions are long.*
+   This tongue-in-cheek flow chart from a few years back turned out to be entirely correct. The break-even session depth for SPAs with soft-navigations is *ten or more navigations per session.* Without these vanishingly rare deep sessions, SPAs don't generally deliver gains. ⇐
+4. This guidance is uncharacteristically categorical because the risks are so dire and the results have been so bad, for so long, that nuance is now irresponsible.
+   Many teams, upon receiving more nuanced versions of this nudge, have taken softer language as license to assume (rather than measure) long sessions and continue with unsuitable architectures. Huge costs consistently arise *directly and specifically* from misjudging these choices. Teams generally do this because the JavaScript-industrial-complex has marketed into the *possibility* that a site will feel less "interactive" or "app-like" if it is not built with SPA-premised tools and frameworks — specifically, React and Angular.
+   Those have been categorically inappropriate technologies *even for SPAs* for at least a decade, not least of all because of their larger-than-reasonable baseline size costs.
+   Betting on an SPA architecture is a statement of belief in the ability of preloaded JS code to accelerate future interactions. In this equation, the cost of the script is in the numerator, and the depth of the session is the denominator, meaning that the probability of an SPA bet coming good depends explicitly on the numerator being as small as possible.
+   Smaller, faster, more appropriate choices have been consistently available for reactive UIs, and any team considering an SPA should aggressively move towards them in order to win the `latency / navigations` footrace. Deciding to build an SPA is generally an anti-pattern; doing so with legacy technology like React, in 2026, is categorical malpractice. ⇐
+5. The appropriate level of concern about the JS-heavy defaults of now-common tools like Next.js, Nuxt, and TanStack is *abject terror*.
+   These tools don't benchmark well for the same reason they tend to perform *terribly* in practice: the shockingly high baseline costs aren't considered a challenge to manage by the teams that adopt them.
+   This blindness to costs is now considered normal, but that does not make it correct. Save your team time and preserve the ability to ship by treating every KB of JS as an IOU to be paid back. Client-side JS is an unstructured, high-interest loan, not an asset to build on. Building a pattern of thought that keeps this in mind is essential to avoiding months of costly rework. ⇐
+6. One strong reason to favour markup-based approaches is the amount of magic browsers can do to reduce per-component costs in HTML and CSS in a progressively-enhanceable way; e.g., `content-visibility`, `contain`, and Shadow DOM each provide platform-supported ways to encapsulate and elide style recalculation, layout, and paint in ways that bring us closer to the Platonic performance ideal of doing work proportional to what's on screen — and no more.
+   This performance "magic" is much more readily available and impactful for teams that have taken a Progressive Enhancement approach and have built in ways that are already "close to the metal" from the web platform perspective. The alternative — costly userland virtualisation — may be necessary at the limit, but most teams won't need to reach for those tools when they build with the grain of the platform. ⇐
+7. Consider these 50-ish bytes: `<a href="https://infrequently.org">Alex's blog</a>`
+   The features a page author pays zero extra code for include (but are not limited to):
+   - URL parsing
+   - Text formatting and line breaking
+     - Text decoration for links specifically
+     - Visited state tracking with specific styles
+   - Event handling for:
+     - Click and tap, including variations such as:
+       - shift-click for new windows
+       - ctrl-click for new tabs
+       - shift-ctrl-click for new foreground tabs
+     - Right-click for context menus
+     - Enter key (when focused)
+   - Document navigation
+   - Focus handling and screen reader support
+   I would encourage anyone who finds the idea HTML's semantic efficiency odd to write out the code to re-implement these features in JavaScript or another high-level language, then compare the volume of code required. Even amortised across many links in a page, it's still an order of magnitude more in size to gain full accessibility than what browsers offer developers for fifty bytes and change. ⇐
+8. Microsoft's internal service is derived from a fork taken before the relatively recent re-licensing exercise that took place amidst a private equity sale.
+   Organisations that don't already have a system like this can use CatchPoint's product directly, although I should warn that WPT in 2026 is a hollow shell of its former utility. The UI has been done in by the same JavaScript bloat it once excelled in helping to diagnose.
+   A damned shame, truly. ⇐
+9. If those acronyms don't mean anything to you, know that you are not in a good place to green-light *any* architecture beyond the simplest possible option.
+   You should therefore adopt a bias towards a markup-based, server-rendered, multi-page site with minimal JavaScript and explicit Progressive Enhancement guidance.
+   React, Angular, Vue, and other SPA-premised frameworks must be forbidden until you have achieved mastery over the simpler stack and know your users deeply. Only when you and the team have developed confidence with user journeys and site performance from a position of mastery should you consider running bake offs that include riskier options. ⇐
+10. If the culture surrounding a tool encourages ball hiding, we can understand that *milieu* as being opposed to product quality.
+    Because value has wider impacts on society, opposition to quality is also presumptively anti-social. The stakes are real. ⇐
+11. A particularly pernicious version of the SPA delusion is the claim that *"it's fine to load a lot up-front because people launch the app once in the morning and don't close it again."*
+    This is generally offered as a defence of atrocious launch times, but it is not logically a counter-argument to the baseline presumption across the entire history of software that faster launches lead to happier users and more engagement.
+    Indeed, those offering this sort of claim may simply be admitting that their software is so painful to use, and so necessary to users for exogenous reasons, that launch latency is a bug users must work around by avoiding restarts. The idea that users can (or do) dedicate constant resources to your app *because it is so painful to restart* should be read first and foremost as an indictment. The only way to rebut this presumption is experimental data; e.g. an ablation study over a long time period with reasonable look-back period and among a granular adoption cohort. A good baseline might be a 30+ day experiment with a 3+ month post-experiment behaviour analysis among consumers, rather than enterprise users.
+    Without that sort of data in hand, you should understand this sort of claim the way Mark Baum understood NINA loans. ⇐
