@@ -299,6 +299,32 @@
   "added_at": "2026-12-11T07:26+08:00"
  },
  {
+  "id": "cur-c24a355f97c9",
+  "kind": "curated",
+  "type": "article",
+  "source": "Marc Brooker",
+  "title": "Correct Software II: What Went Wrong",
+  "link": "http://brooker.co.za/blog/2026/12/08/incorrectness.html",
+  "date": "2026-12-08T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-c24a355f97c9.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-c24a355f97c9.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-c24a355f97c9.orig.txt"
+   }
+  ],
+  "title_zh": "正确的软件 II：哪里出了问题",
+  "added_at": "2026-12-14T14:35+08:00"
+ },
+ {
   "id": "cx-265-ai-task-reorg",
   "kind": "curated",
   "type": "caixin",
@@ -495,6 +521,32 @@
    }
   ],
   "added_at": "2026-12-06T09:04+08:00"
+ },
+ {
+  "id": "cur-3608d262e489",
+  "kind": "curated",
+  "type": "article",
+  "source": "Stratechery",
+  "title": "An Interview With AWS CEO Matt Garman About AWS’s Past and Future",
+  "link": "https://stratechery.com/2026/an-interview-with-aws-ceo-matt-garman-about-awss-past-and-future/",
+  "date": "2026-12-03T19:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-3608d262e489.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-3608d262e489.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-3608d262e489.orig.txt"
+   }
+  ],
+  "title_zh": "采访AWS首席执行官Matt Garman，了解AWS的过去和未来",
+  "added_at": "2026-12-14T14:35+08:00"
  },
  {
   "id": "cx-247-hpv-vaccine",
