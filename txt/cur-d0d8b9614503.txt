@@ -1,0 +1,17 @@
+Ruby 的 `true.equal?(x)` 与 `true == x` 在语义上通常相同，但在解释器、YJIT 和 ZJIT 三种执行模式下，两者的快慢关系各不相同：解释器上 `==` 更快，YJIT 上 `==` 慢 2.63 倍，ZJIT 上 `equal?` 慢 1.20 倍。作者顺着字节码、YJIT 的代码生成路径和 ZJIT 的高层中间表示（HIR）逐层追查，找到了原因：YJIT 的差距来自 2026 年 10 月 17 日一次解释器改动引发的性能回退，ZJIT 的差距则暴露出一个局部变量正确性 bug。
+
+起因是一个单体 Ruby 应用的 PR 里出现了 `true.equal?(x)`。这种写法不合惯例，讨论中有人认为它明显比 `if x` 和 `if true == x` 慢。Max 用 benchmark-ips 在三种模式下做了测试，比较对象是 `if value`。解释器上 `if value` 为每秒 4694 万次，`true == value` 慢 1.25 倍，`true.equal?(value)` 慢 1.37 倍。YJIT 上 `if value` 为每秒 10.32 亿次，`true.equal?(value)` 慢 1.20 倍，`true == value` 慢 2.63 倍。ZJIT 上 `if value` 为每秒 10.01 亿次，`true == value` 的差距在误差范围内，`true.equal?(value)` 慢 1.20 倍。
+
+第一处意外是解释器上 `==` 比 `equal?` 快。`equal?` 比较对象身份，`==` 是可被覆写的深度相等，两者都是普通方法，依照常理，深度相等应当更慢。字节码给出了答案：`true == x` 编译为 `opt_eq`，`true.equal?(x)` 编译为 `opt_send_without_block`。`opt_eq` 有一条不压入方法调用帧的快速路径，对布尔值、数字、字符串、符号等常见对象很快返回结果；快速路径失败时，它通过 `CALL_SIMPLE_METHOD` 重新进入 `opt_send_without_block`。`equal?` 在解释器里没有这种快速路径，要压入完整的方法帧。Ruby 团队对这一结果大体有预期。
+
+第二处意外是 YJIT 上情况正好相反。在 `object.c` 中，`BasicObject#==`、`BasicObject#equal?` 和 `TrueClass#==` 都定义为 `rb_obj_equal`，做的是指针相等检查。但 YJIT 是原始语义的第二种实现，并不直接沿用 C 实现。YJIT 处理 `opt_eq` 的 `gen_equality_specialized` 只有两条编译期快速路径：比较两个定长整数和比较两个字符串，其余情况回退到 `gen_opt_send_without_block`，经 `gen_send_general` 做完整的方法查找和分派，然后由 `gen_send_cfunc` 查找 C 方法的专门化代码生成。YJIT 为 `BasicObject#==` 和 `BasicObject#equal?` 登记了同一个快速处理函数 `jit_rb_obj_equal`，`TrueClass#equal?` 通过继承也被覆盖。问题在于 `reg_method_codegen` 依据方法对象，也就是可调用方法条目（CME）做专门化，而不是依据底层函数指针；每次 `rb_define_method` 都会生成新的 CME，因此每个 CME 都需要单独登记。
+
+用 `git blame` 追查发现，2026 年 10 月 17 日 Jean 提交了一个 PR，把 `opt_equality` 中检查 BOP 重定义的一连串位测试改为位掩码。为此他给 `TrueClass#==`、`FalseClass#==`、`NilClass#==` 新增了 BOP，而拥有 BOP 必须定义新方法，于是这三个类各自新增了 `==` 定义，覆写原本继承的方法。新定义仍指向 `rb_obj_equal`，却生成了新的 CME，YJIT 对这些方法失去了快速路径。作者是在写这篇文章时才发现这次回退的。修复 PR 增加三条方法登记，之后三种写法在 YJIT 上性能相当。
+
+第三处意外是 ZJIT 上 `true.equal?(value)` 更慢。ZJIT 把所有 `opt_ABC` 操作码当作普通 `send`，依据最终调用目标做专门化，并对知名 C 方法依据底层函数指针而不是 CME 做专门化，因此两者本应一样快。`BasicObject#==` 的 HIR 处理函数生成 `IsBitEqual` 和 `BoxBool`。两个小方法的 HIR 几乎相同，唯一差异是 `equal?` 多一条 `PatchPoint NoEPEscape`，而补丁点最多生成几条 nop，解释不了差距。作者转而查看基准测试代码本身的 HIR，发现两处真正的差异：`equal?` 多出 `BoxBool` 和 `PatchPoint NoEPEscape`，后者使前者得以保留，因为从 JIT 代码退出回解释器所用的不可见 Snapshot 指令会让它保持存活。
+
+补丁点本应插在每个可能有副作用的非 `leaf` 操作之后。ZJIT 的 HIR 构建器通过 `invalidates_locals` 判断是否插入，该函数最终查询 `insn_leaf`，而 `insn_leaf` 读取的是解释器操作码处理函数的 `leaf` 属性。在解释器中 `opt_eq` 是 leaf，`opt_send_without_block` 不是，因为 `opt_eq` 需要调用任意 Ruby 代码时会重新进入 `opt_send_without_block`。ZJIT 却把 `opt_eq` 当作 send 实现，没有在它周围插入相应的簿记，由此产生局部变量正确性 bug。复现代码让 `==` 指向 `eval` 并修改局部变量 `y`：解释器输出 2，ZJIT 输出 1。作者认为多出的 `BoxBool` 很可能是变慢的原因，并表示会修复这个 bug，修复后 `opt_eq` 在 ZJIT 下会稍微变慢。
+
+另一个办法是 Kevin 正在做的上提 PatchPoint 的 PR，其主要目的是把补丁点移出内联帧，以便更好地消除内联帧。如果补丁点被移到它原本引用的 Snapshot 之上，它会改用更早的 Snapshot，原来的 Snapshot 和它所引用的 `BoxBool` 都失去用途，可以删除，开销也随之消失。
+
+作者归纳了五点：针对常见类型的常见操作有专门指令，使解释器更快；YJIT 因一次解释器改动出现了意外的性能回退；基准测试相当于性能的单元测试，能比几个月的延迟更早发现这类问题；ZJIT 对解释器内部机制和 API 做了不成立的假设，因而产生 bug；把 IR 以文本或其他形式暴露出来，有助于理解系统内部。

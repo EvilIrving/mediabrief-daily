@@ -1,0 +1,603 @@
+https://bernsteinbear.com/blog/looking-at-ir-is-good-actually/
+
+# 看看中间表示，确实有用
+
+合著者：Hartley McGuire！
+
+*最初发表于 [Rails At Scale](https://railsatscale.com/2026-12-11-looking-at-ir-is-good-actually/)。*
+
+拿起铅笔，开工！
+
+我们在那个日渐衰亡的 Ruby 单体应用里查看一些古怪代码时，注意到一个 PR 添加了类似这样的代码：
+
+```ruby
+def do_a_thing(x)
+  if true.equal?(x)
+    do_something
+  else
+    do_something_else_idk
+  end
+end
+```
+
+`true.equal?(x)` 通常不被认为是符合惯例的 Ruby 代码。人们一般写 `if x`；如果确实在意那个值必须是 `true`，而不是其他某个真值对象，就写 `if true == x`。
+
+这在 Ruby 和 Rails 的聊天频道里引发了一场讨论：我们其实不应该写 `true.equal?(x)`，而且它*显然*比 `if x` 或 `if true == x` 都慢，对吧？
+
+Max 已经熟悉了 [John Hawthorn](https://railsatscale.com/authors/john-hawthorn/) 的 [IPS](https://github.com/jhawthorn/ips) gem，于是决定做基准测试，让[电脑](https://www.youtube.com/watch?v=fb-F5TxKwUI)在解释器、YJIT 和 ZJIT 上分别算出结果。
+
+解释器：
+
+```plaintext
+Calculating -------------------------------------
+true.equal?(value) [interp, true]     34.237M (± 2.5%) i/s   (29.21 ns/i) -    174.123M in   5.085763s
+     true == value [interp, true]     37.632M (± 1.9%) i/s   (26.57 ns/i) -    190.309M in   5.057163s
+          if value [interp, true]     46.942M (± 2.2%) i/s   (21.30 ns/i) -    237.129M in   5.051493s
+
+Comparison:
+          if value [interp, true]: 46942410.1 i/s
+     true == value [interp, true]: 37631553.5 i/s - 1.25x  slower
+true.equal?(value) [interp, true]: 34237326.4 i/s - 1.37x  slower
+```
+
+YJIT：
+
+```plaintext
+Calculating -------------------------------------
+true.equal?(value) [yjit, true]    859.468M (± 2.9%) i/s    (1.16 ns/i) -      4.299B in   5.002121s
+     true == value [yjit, true]    391.836M (± 0.9%) i/s    (2.55 ns/i) -      1.963B in   5.009499s
+          if value [yjit, true]      1.032B (± 2.0%) i/s    (0.97 ns/i) -      5.159B in   4.999870s
+
+Comparison:
+          if value [yjit, true]: 1031764896.9 i/s
+true.equal?(value) [yjit, true]: 859468417.5 i/s - 1.20x  slower
+     true == value [yjit, true]: 391836437.1 i/s - 2.63x  slower
+```
+
+ZJIT：
+
+```plaintext
+Calculating -------------------------------------
+true.equal?(value) [zjit, true]    836.710M (± 4.8%) i/s    (1.20 ns/i) -      4.185B in   5.001430s
+     true == value [zjit, true]    971.149M (± 4.0%) i/s    (1.03 ns/i) -      4.858B in   5.002704s
+          if value [zjit, true]      1.001B (± 3.5%) i/s    (1.00 ns/i) -      5.007B in   5.001521s
+
+Comparison:
+          if value [zjit, true]: 1001051448.1 i/s
+     true == value [zjit, true]: 971148753.0 i/s - same-ish: difference falls within error
+true.equal?(value) [zjit, true]: 836709806.0 i/s - 1.20x  slower
+```
+
+这里最多有三件令人意外的事，取决于你对 CRuby 虚拟机内部机制有多熟悉。
+
+**第一，**在解释器上，`true == value` 比 `true.equal?(value)` 更快！这很奇怪。根据你对 Ruby 语义的了解程度，你可能知道 `equal?` 本意是做“指针检查”，即比较对象身份，而 `==` 本意是更可被覆写的深度相等操作。两者都是普通方法。而深度相等理应比比较两个指针更慢。
+
+我们从字节码里找线索。下面是两个方法 `eq` 和 `dot_equal_p` 的 Ruby 代码，它们分别使用 `==` 和 `equal?`。
+
+```ruby
+def eq(x) = true == x
+
+def dot_equal_p(x) = true.equal?(x)
+```
+
+下面是解释器为这两个方法生成的字节码：
+
+```plaintext
+$ ruby --dump=insns ~/tmp/eq.rb
+... skipping the main method ...
+
+== disasm: #<ISeq:eq@/Users/emacs/tmp/eq.rb:1 (1,0)-(1,21)>
+local table (size: 1, argc: 1 [opts: 0, rest: -1, post: 0, block: -1, kw: -1@-1, kwrest: -1])
+[ 1] x@0<Arg>
+0000 putobject                              true                      (   1)[Ca]
+0002 getlocal_WC_0                          x@0
+0004 opt_eq                                 <calldata!mid:==, argc:1, ARGS_SIMPLE>[CcCr]
+0006 leave                                  [Re]
+
+== disasm: #<ISeq:dot_equal_p@/Users/emacs/tmp/eq.rb:3 (3,0)-(3,35)>
+local table (size: 1, argc: 1 [opts: 0, rest: -1, post: 0, block: -1, kw: -1@-1, kwrest: -1])
+[ 1] x@0<Arg>
+0000 putobject                              true                      (   3)[Ca]
+0002 getlocal_WC_0                          x@0
+0004 opt_send_without_block                 <calldata!mid:equal?, argc:1, ARGS_SIMPLE>
+0006 leave                                  [Re]
+$
+```
+
+里面有一堆我们现在不关心的元数据，真正起作用的区别是：`eq` 使用这条 `opt_eq` 操作码<sup>1</sup>，而 `dot_equal_p` 使用 `opt_send_without_block`。
+
+正如[第一篇 ZJIT 文章](https://bernsteinbear.com/blog/merge-zjit/#yarv)所讨论的，这些特殊的解释器操作码带有一条快速路径，不会压入方法调用帧。以 [`opt_eq`](https://github.com/ruby/ruby/blob/1d66e68010eb8cc3db5f724cb035f6d111d8171a/insns.def#L1479) 为例，它经过一连串曲折的 C 函数调用，相当快地返回 `true` 或 `false`，然后继续执行下一条操作码。
+
+如果它*没能*执行快速路径，就相当于重新尝试，或者说重新分派，当作这条操作码实际上是 `opt_send_without_block`（`CALL_SIMPLE_METHOD`）来处理。
+
+```c
+/* 优化后的 X==Y。 */
+DEFINE_INSN
+opt_eq
+(CALL_DATA cd)
+(VALUE recv, VALUE obj)
+(VALUE val)
+// attr bool zjit_profile = true;
+{
+    val = opt_equality(GET_CFP(), recv, obj, cd);
+
+    if (UNDEF_P(val)) {
+        CALL_SIMPLE_METHOD();
+    }
+}
+```
+
+相比之下，`equal?` 在解释器里没有这样的快速路径（它在 Ruby 代码里少见得多），因此会压入完整的方法帧。这就是第一件意外之事的解释：对于布尔值、数字、字符串和符号等许多常见对象，`==` 在解释器里比 `.equal?` 更快。
+
+这一点 Ruby 团队多少已经预料到了。
+
+**第二，**你可能会注意到，在 YJIT 下情况正好相反：`true == value` 比 `true.equal?(value)` *慢得多*。比它应有的速度慢了很多很多。
+
+我们说“应有”，是因为除非某个有进取心的元编程者另作安排，这两个方法被定义为做完全相同的事。如果查看这些类和方法在 [`object.c`](https://github.com/ruby/ruby/blob/47ae40a2c40bc933fcccd2cd4b2bd3c9a7423ef8/object.c#L4427) 中的定义来源，会看到 `BasicObject#==` 和 `BasicObject#equal?` 都被定义为 `rb_obj_equal`。`TrueClass` 也一样。而 `rb_obj_equal` 就是前面提到的指针相等检查。
+
+```c
+// BasicObject 的方法
+rb_define_method(rb_cBasicObject, "==", rb_obj_equal, 1);
+rb_define_method(rb_cBasicObject, "equal?", rb_obj_equal, 1);
+
+// 介于两者之间的 Object 类上没有发生什么有影响的事
+
+// TrueClass 的方法：
+// * 覆写 #==，但使用相同的函数指针
+// * （经由 Object）继承 #equal?
+rb_define_method(rb_cTrueClass, "==", rb_obj_equal, 1);
+
+// ...
+
+VALUE
+rb_obj_equal(VALUE obj1, VALUE obj2)
+{
+    return RBOOL(obj1 == obj2);
+}
+```
+
+但 YJIT 并不是根据方法的 C 实现原文来生成代码的：YJIT 和几乎所有其他 JIT 编译器<sup>2</sup>一样，是原始语义的*第二种实现*。所以我们去看看 YJIT 对这些语义的实现。
+
+调用 `==` 方法<sup>3</sup>的主要方式是 `a == b`，而（正如前面所见）字节码编译器会由此生成 `opt_eq` 操作码，所以我们也应该看看 YJIT 如何实现 `opt_eq`。
+
+请看 [`gen_opt_eq`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L3814)。和它在解释器里的对应实现很像，它有一条特殊的快速路径，以及一条回退到较慢路径的分支。
+
+```rust
+fn gen_opt_eq(
+    jit: &mut JITState,
+    asm: &mut Assembler,
+) -> Option<CodegenStatus> {
+    let specialized = match gen_equality_specialized(jit, asm, true) {
+        Some(specialized) => specialized,
+        None => // ...
+    };
+
+    if specialized {
+        jump_to_next_insn(jit, asm)
+    } else {
+        gen_opt_send_without_block(jit, asm)
+    }
+}
+```
+
+接着查看 [`gen_equality_specialized`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L3706)，可以看到它有两条编译期快速路径：比较两个定长整数（fixnum），以及比较两个字符串。其他所有情况都回退（返回 `false`）到 `gen_opt_send_without_block`。
+
+```rust
+fn gen_equality_specialized(
+    jit: &mut JITState,
+    asm: &mut Assembler,
+    gen_eq: bool,
+) -> Option<bool> {
+    let a_opnd = asm.stack_opnd(1);
+    let b_opnd = asm.stack_opnd(0);
+
+    let two_fixnums = match asm.ctx.two_fixnums_on_stack(jit) {
+        Some(two_fixnums) => two_fixnums,
+        None => return None,
+    };
+
+    if two_fixnums {
+        // ...
+    }
+
+    if !jit.at_compile_target() {
+        return None;
+    }
+    let comptime_a = jit.peek_at_stack(&asm.ctx, 1);
+    let comptime_b = jit.peek_at_stack(&asm.ctx, 0);
+
+    if unsafe { comptime_a.class_of() == rb_cString && comptime_b.class_of() == rb_cString } {
+        // ...
+    } else {
+        Some(false)
+    }
+}
+```
+
+于是我们接着查看 [`gen_opt_send_without_block`](https://github.com/ruby/ruby/blob/bb418d10b9277579ff1675fee292c192f76968e3/yjit/src/codegen.rs#L9671)，可以想见，它实现的是 `opt_send_without_block` 操作码。这个函数基本是一个包装，在少数情况下也支持完全动态的方法调用：
+
+```rust
+fn gen_opt_send_without_block(
+    jit: &mut JITState,
+    asm: &mut Assembler,
+) -> Option<CodegenStatus> {
+    // 如果可能，生成专门化代码
+    let cd = jit.get_arg(0).as_ptr();
+    if let Some(status) = perf_call! { gen_send_general(jit, asm, cd, None) } {
+        return Some(status);
+    }
+    // ...罕见的动态方法查找回退...
+}
+```
+
+而 [`gen_send_general`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L9174) 正是许多魔法发生的地方。它实现了虚拟机完整的方法查找和分派逻辑。这是一个很大的函数，为了这篇博文我们做了大量删减。重要的是，它处理多种不同的方法（Ruby 代码、`attr_reader`），也包括我们当前关注的对象：C 函数。
+
+```rust
+fn gen_send_general(
+    jit: &mut JITState,
+    asm: &mut Assembler,
+    cd: *const rb_call_data,
+    block: Option<BlockHandler>,
+) -> Option<CodegenStatus> {
+    // * 守卫：类没有改变
+    // * 查找方法
+    // * 检查方法可见性（public、private、protected）
+    // * 添加一个假设：没有人覆写该方法
+    // * 如果是 C 函数，调用 gen_send_cfunc
+    match def_type {
+        // ...
+        VM_METHOD_TYPE_CFUNC => {
+            return perf_call! { gen_send_cfunc(
+                jit,
+                asm,
+                ci,
+                cme,
+                block,
+                Some(comptime_recv_klass),
+                flags,
+                argc,
+            ) };
+        }
+        // ...
+    }
+}
+```
+
+最后，[`gen_send_cfunc`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L6918) 查找并执行专门化的代码生成快速路径，我们稍后会讲到它们。
+
+```rust
+fn gen_send_cfunc(
+// ...
+) -> Option<CodegenStatus> {
+    // ...执行一堆参数处理...
+    // 如果我们有 C 方法的代码生成，且调用点足够简单，就委托给它。
+    if kw_arg.is_null() &&
+            !kw_splat &&
+            flags & VM_CALL_OPT_SEND == 0 &&
+            flags & VM_CALL_ARGS_SPLAT == 0 &&
+            flags & VM_CALL_ARGS_BLOCKARG == 0 &&
+            (cfunc_argc == -1 || argc == cfunc_argc) {
+        let expected_stack_after = asm.ctx.get_stack_size() as i32 - argc;
+        if let Some(known_cfunc_codegen) = lookup_cfunc_codegen(unsafe { (*cme).def }) {
+            // 专门化的 cfunc 代码生成不会压入栈帧，因此生成的代码必须是 leaf。
+            // 不过，解释器在 opt_* 指令上也不会压入栈帧，所以我们允许
+            // 非 send 类指令作为例外打破这条规则。
+            let cfunc_codegen = if jit.is_sendish() {
+                asm.with_leaf_ccall(|asm|
+                    perf_call!("gen_send_cfunc: ", known_cfunc_codegen(jit, asm, ci, cme, block, argc, recv_known_class))
+                )
+            } else {
+                perf_call!("gen_send_cfunc: ", known_cfunc_codegen(jit, asm, ci, cme, block, argc, recv_known_class))
+            };
+
+            if cfunc_codegen {
+                assert_eq!(expected_stack_after, asm.ctx.get_stack_size() as i32);
+                gen_counter_incr(jit, asm, Counter::num_send_cfunc_inline);
+                // cfunc 代码生成已经生成了代码。终止该块，以免
+                // 同一个块里出现多个调用。
+                return jump_to_next_insn(jit, asm);
+            }
+        }
+    }
+    // ...
+    // 回退到调用任意 C 方法的常规路径
+}
+```
+
+如果它没有找到这样的代码生成函数，就会对 C 函数做一次慢得多的分派，包括一堆参数封送逻辑、打开一个栈帧、检查栈溢出、把你的狗的照片发到互联网上，最后返回。
+
+不过，希望我们能用上其中一条快速路径。它们是什么样的呢？
+
+在 [`yjit/src/codegen.rs`](https://github.com/ruby/ruby/blob/1d66e68010eb8cc3db5f724cb035f6d111d8171a/yjit/src/codegen.rs#L11042) 中，我们找到一些看起来非常相似的代码，它们为 `BasicObject#==` 和 `BasicObject#equal?` 注册 JIT 代码生成器。正如可以预料的那样，它们使用同一个处理函数，名字也很贴切，叫 [`jit_rb_obj_equal`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L5406)。它为 `BasicObject#==`、`BasicObject#equal?` 和 `TrueClass#equal?` 生成非常快的代码。
+
+```rust
+reg_method_codegen(rb_cBasicObject, "==", jit_rb_obj_equal);
+reg_method_codegen(rb_cBasicObject, "equal?", jit_rb_obj_equal);
+// 隐式覆盖，因为它是继承来的：TrueClass#equal?
+```
+
+但这对 `TrueClass#==` 没有帮助，因为 [`reg_method_codegen`](https://github.com/ruby/ruby/blob/992b948e258c803e61692de9f48e63e1f315ea92/yjit/src/codegen.rs#L11111) 是根据*方法对象*做专门化，而不是根据底层函数指针。每次 `rb_define_method` 都会创建自己的可调用方法条目（CME），所以每个 CME 都需要在 YJIT 中有自己的 `reg_method_codegen` 调用。
+
+我们开始问自己：那么 `TrueClass#==` 为什么不在这个列表里？人们大概会在意这条快速路径，因为解释器里实现了它。或者换个角度，`TrueClass#==` 为什么一开始就有自己专门的方法条目？我们用 `git blame` 查一下……
+
+*……有意思。* 2026 年 10 月 17 日，Jean 开了一个 [PR](https://github.com/ruby/ruby/pull/19410)，优化了我们前面看过的 `opt_equality` 函数中检查 BOP 重定义的方式。目标是用一个位掩码代替一连串不同的位测试。
+
+为了得到这个好用的位掩码，他为 `TrueClass#==`、`FalseClass#==` 和 `NilClass#==` 各自新增了 BOP。这需要<sup>4</sup>为它们各自新增方法定义，覆写原本继承来的 `==` 方法：
+
+```diff
++rb_define_method(rb_cNilClass, "==", rb_obj_equal, 1);
++rb_define_method(rb_cTrueClass, "==", rb_obj_equal, 1);
++rb_define_method(rb_cFalseClass, "==", rb_obj_equal, 1);
+```
+
+正如前面讨论的，每次 `rb_define_method` 调用虽然指向同一个底层函数指针，却会创建一个新的 CME……这意味着 YJIT 不再为这些方法提供快速路径覆盖。
+
+这是一次*出人意料地近期*的性能回退！我们确实是在写这篇文章时才发现的。幸好修复只有一行，并且完全恢复了 YJIT 在 10 月 17 日之前的性能：
+
+基准测试：
+
+```ruby
+require "benchmark/ips"
+
+mode = ENV.fetch("MODE")
+
+value = 1
+puts "=== value = #{value.inspect} [#{mode}]"
+Benchmark.ips do |x|
+  x.report("true.equal?(value) [#{mode}, #{value.inspect}]") do |times|
+    v = value
+    n = 0
+    i = 0
+    while i < times
+      n += 1 if true.equal?(v)
+      i += 1
+    end
+    n
+  end
+
+  x.report("true == value [#{mode}, #{value.inspect}]") do |times|
+    v = value
+    n = 0
+    i = 0
+    while i < times
+      n += 1 if true == v
+      i += 1
+    end
+    n
+  end
+
+  x.report("if value [#{mode}, #{value.inspect}]") do |times|
+    v = value
+    n = 0
+    i = 0
+    while i < times
+      n += 1 if v
+      i += 1
+    end
+    n
+  end
+
+  x.compare!
+end
+```
+
+[修复 PR](https://github.com/ruby/ruby/pull/20702) 很小，只有三条新的方法注册，并且完全修复了性能。现在三者在 YJIT 上的性能相当。
+
+**第三，**也是最后一点：在 ZJIT 上，`true.equal?(value)` 比 `true == value` 慢，尽管两者的实现方式相同。ZJIT 在这里的策略比 YJIT 还要简单：
+
+- 把所有 `opt_ABC` 操作码当作普通的 `send` 处理，并根据它们最终的调用目标做专门化
+- 对知名的 C 方法，根据其底层函数指针而不是 CME 做专门化
+
+所以这确实让我们感到意外。
+
+下面是那条[唯一的注解](https://github.com/ruby/ruby/blob/e102bffc969300308ec7c5f52d5694cbb88e97c3/zjit/src/cruby_methods.rs#L266)：
+
+```rust
+annotate!(rb_cBasicObject, "==", inline_basic_object_eq, types::BoolExact, no_gc, leaf, elidable);
+```
+
+以及它的[高层中间表示（HIR）处理函数](https://github.com/ruby/ruby/blob/e102bffc969300308ec7c5f52d5694cbb88e97c3/zjit/src/cruby_methods.rs#L1076)：
+
+```rust
+fn inline_basic_object_eq(
+  fun: &mut hir::Function, block: hir::BlockId, recv: hir::InsnId,
+  args: &[hir::InsnId], _state: hir::InsnId) -> Option<hir::InsnId> {
+    let &[other] = args else { return None; };
+    let c_result = fun.push_insn(block, hir::Insn::IsBitEqual { left: recv, right: other });
+    let result = fun.push_insn(block, hir::Insn::BoxBool { val: c_result });
+    Some(result)
+}
+```
+
+调试 ZJIT 性能时，首先应该看 HIR，所有优化魔法都发生在这里。我们查看了 `true == value` 和 `true.equal?(value)` 两者的 HIR。下面还是那段代码，这次加上了一些调用，用来预热 ZJIT：
+
+```ruby
+def eq(x) = true == x
+
+def dot_equal_p(x) = true.equal?(x)
+
+eq(1)
+eq(1)
+
+dot_equal_p(1)
+dot_equal_p(1)
+```
+
+下面是 HIR：
+
+```plaintext
+$ ~/Documents/code/ruby/build-dev/miniruby --zjit-dump-hir --zjit-call-threshold=2 ~/tmp/eq.rb
+Optimized HIR:
+fn eq@/Users/emacs/tmp/eq.rb:1:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  v2:CPtr = LoadSP
+  v3:BasicObject = LoadField v2, :x@-0x20
+  Jump bb3(v1, v3)
+bb2():
+  EntryPoint JIT(0)
+  v6:BasicObject = LoadArg :self@0
+  v7:BasicObject = LoadArg :x@1
+  Jump bb3(v6, v7)
+bb3(v9:BasicObject, v10:BasicObject):
+  v14:TrueClass = Const Value(true)
+  PatchPoint MethodRedefined(TrueClass@0x11aeb0c60, ==@0x8c, cme:0x11ae948f8)
+  v27:CBool = IsBitEqual v14, v10
+  v28:BoolExact = BoxBool v27
+  CheckInterrupts
+  Return v28
+
+Optimized HIR:
+fn dot_equal_p@/Users/emacs/tmp/eq.rb:3:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  v2:CPtr = LoadSP
+  v3:BasicObject = LoadField v2, :x@-0x20
+  Jump bb3(v1, v3)
+bb2():
+  EntryPoint JIT(0)
+  v6:BasicObject = LoadArg :self@0
+  v7:BasicObject = LoadArg :x@1
+  Jump bb3(v6, v7)
+bb3(v9:BasicObject, v10:BasicObject):
+  v14:TrueClass = Const Value(true)
+  PatchPoint MethodRedefined(TrueClass@0x11aeb0c60, equal?@0x10bf, cme:0x11ae92e90)
+  v28:CBool = IsBitEqual v14, v10
+  v29:BoolExact = BoxBool v28
+  PatchPoint NoEPEscape(dot_equal_p)
+  CheckInterrupts
+  Return v29
+$
+```
+
+你可能会注意到，两者的 HIR 几乎相同：主要都是围绕 `IsBitEqual` 和 `BoxBool` 的包装。两者的区别*非常细微*，只多了一条 `PatchPoint NoEPEscape(dot_equal_p)`。单凭这一点解释不了任何性能差异；补丁点（patchpoint）最多生成几条 nop 指令，而 nop 按定义除了占用空间什么也不做。
+
+于是我们决定在缩小问题之前，先实际看看基准测试代码的 HIR（得到的教训是：永远先看实际的 HIR）。它稍微大一些，但仍然可以处理。下面是新的 Ruby 代码：
+
+```ruby
+def test_eq(v)
+  n = 0
+  n += 1 if true == v
+end
+
+def test_equal_p(v)
+  n = 0
+  n += 1 if true.equal?(v)
+end
+
+test_eq(1)
+test_eq(1)
+
+test_equal_p(1)
+test_equal_p(1)
+```
+
+可以看看 [iongraph 查看器](https://bernsteinbear.com/assets/html/zjit_iongraph_86749.html)，在两个函数之间切换。
+
+如果你手动逐条查看 HIR（……别这么做），或者使用 `diff` 之类的工具，就会注意到：忽略细小差异之后，有两处真正的变化：
+
+1. `equal?` 会产生一个 `BoxBool`；
+2. `equal?` 会产生前面提到的 `PatchPoint NoEPEscape`，这一点也解释了第一处差异<sup>5</sup>
+
+```diff
+-  PatchPoint MethodRedefined(TrueClass@0x104df0c00, ==@0x8c, cme:0x104dd48e8)
+-  v57:CBool = IsBitEqual v21, v12
+-  CondBranch v57, bb5(), bb4()
++  PatchPoint MethodRedefined(TrueClass@0x104df0c00, equal?@0x10bf, cme:0x104dd2e80)
++  v58:CBool = IsBitEqual v21, v12
++  v59:BoolExact = BoxBool v58
++  PatchPoint NoEPEscape(test_equal_p)
++  CondBranch v58, bb5(), bb4()
+```
+
+令人费解的是这个 PatchPoint。我们会在每一个可能有副作用的（非 `leaf`）操作之后插入 PatchPoint，这样就可以假装局部变量很容易编译<sup>6</sup>。我们*刚刚*解释过，所有这些类似方法发送的操作码都被同样对待……为什么一个有 PatchPoint，另一个却没有？
+
+答案在 ZJIT 的 HIR 构建器中这段看起来平平无奇的[代码](https://github.com/ruby/ruby/blob/992b948e258c803e61692de9f48e63e1f315ea92/zjit/src/hir.rs#L11650-L11653)里：
+
+```rust
+// 在调用之后立即插入补丁点，而不是等到下一次访问局部变量时才惰性插入：
+// 惰性标志需要数据流分析才能在汇合点保持正确，并且可能生成重复项。
+if !ep_escaped && !state.locals.is_empty() && insn_idx < iseq_size
+    && invalidates_locals(opcode, unsafe { pc.offset(1) }) {
+    fun.gen_post_send_no_ep_escape_patch_point(block, &state, insn_idx);
+}
+```
+
+我们用这个 [`invalidates_locals`](https://github.com/ruby/ruby/blob/992b948e258c803e61692de9f48e63e1f315ea92/zjit/src/hir.rs#L9698) 函数判断一条字节码是否可能使我们关于局部变量的假设失效。忽略所有针对控制流的特殊情况（控制流在 ZJIT 中的运作方式与解释器略有不同），最终会回退到查询 `insn_leaf`，这个生成的函数检查的是……你猜对了……解释器操作码处理函数中的 `leaf` 属性。
+
+这是*又一个*那种奇怪的第二种（第三种！）实现带来的怪癖。解释器带有一个 `leaf` 注解，在调试模式下检查这类指令不会修改栈指针。在解释器中，`opt_send_without_block` *不是* leaf，但 `opt_eq` *是 leaf*。即使 `opt_eq` 最终可能分派到任意 Ruby 代码，它也是通过 `CALL_SIMPLE_METHOD` 重新进入 `opt_send_without_block` 处理函数来做到这一点的：
+
+```c
+#define CALL_SIMPLE_METHOD() do { \
+    rb_snum_t insn_width = attr_width_opt_send_without_block(0); \
+    ADD_PC(-insn_width); \
+    DISPATCH_ORIGINAL_INSN(opt_send_without_block); \
+} while (0)
+```
+
+这可真是回到了文章开头！
+
+然而，由于 ZJIT 把这些 `opt_eq` 指令*当作发送（send）来实现*，我们这里有一个 bug：我们没有在这些优化指令周围插入适当的簿记操作。这导致了一个非常真实的局部变量正确性问题。下面是这个 bug 的一个小型复现：
+
+```ruby
+class EvalEq
+  alias == eval
+  public :==
+end
+
+def test(a, b)
+  y = 1
+  a == b
+  y
+end
+
+30.times { test(1, 1); test("", "") }
+p test(EvalEq.new, "y = 2") # 解释器：2，--zjit：1
+```
+
+我们很快会修复它。
+
+无论如何，多出来的那个 `BoxBool` 给基准测试增加了一些额外指令，很可能就是变慢的原因。遗憾的是，为了修复这个 bug，我们不得不让 `opt_eq` 在 ZJIT 下稍微变慢一些。
+
+*……真的必须这样吗*？[Kevin](https://railsatscale.com/authors/kevin-menard/) 正在做一个[上提 PatchPoint 的拉取请求](https://github.com/ruby/ruby/pull/20034)。这个 PR 的主要动机是把 PatchPoint 移到内联帧之外，以便更好地消除内联帧，但它在这里也有帮助！
+
+这个 PR 确实会移动 PatchPoint；如果把它们上移到原本引用的 Snapshot 之上，还会给它们换上不同的 Snapshot 指令。例如，假设有下面这段虚构的 HIR：
+
+```plaintext
+v0 = Something
+v1 = Snapshot at opcode 4
+v2 = IsBitEqual a, b
+v3 = BoxBool v2
+v4 = Snapshot at opcode 6, referencing v3
+v5 = PatchPoint NoEPEscape (snapshot v4)
+```
+
+Kevin 的补丁可以把 `v5` 上移到 `v4` 之上，让它落在紧挨 `v1` 下方的新位置。这样我们就能去掉 `v4` 的唯一用途，进而也能去掉 `v3` 的唯一用途，也就是不再有 `BoxBool`！
+
+这样所有开销*应该*都会消失。
+
+## 我们到底学到了什么？
+
+我们了解了几点关于 CRuby 内部机制的事情：
+
+- 针对常见类型上的常见操作有专门的指令，它们让解释器更快
+- YJIT 因为一次解释器改动，意外出现了一次有意思的性能回退
+- 基准测试是性能的“单元测试”，能以远好于几个月的延迟发现这类问题
+- ZJIT 有一个“有趣的”bug，因为它对解释器内部机制和 API 做了一个并不成立的假设
+- 把系统的内部状态暴露出来（比如让 IR 以文本形式可读，或以其他方式可查看）是建立理解的好办法
+
+周五快乐。
+
+1. 这把我们带回 Matz 纪年 2006 年，也就是 Ruby 1.9 时期，当时 Koichi Sasada 合并了 [YARV](https://dl.acm.org/doi/pdf/10.1145/1094855.1094912)（PDF），这个新的、轻快的字节码解释器取代了原有的遍历 AST 的树遍历解释器。↩
+
+2. 有一大批出色的元编译器研究，让实现者只需把语义写一次，就能以多种不同方式对其进行变换和优化，但 CRuby 或大多数其他项目还没有到达那个未来。↩
+
+3. 你也可以做一些傻事，比如 `a.send(:==, b)` 和 `a.public_send(:==, b)`，但如果你事先就[知道方法名，我们真的不推荐这样做](https://bernsteinbear.com/blog/rails-is-a-jit-compiler/)。↩
+
+4. 不管是好是坏，要拥有一个 BOP，就必须定义一个新方法。如果不这样做，解释器有一项安全检查，会在虚拟机启动时使其崩溃。↩
+
+5. 为了能够从 JIT 代码退出回到解释器，我们有这些不可见的 Snapshot 指令，它们有时看起来像变魔术一样让某些指令保持存活。多出来的 `PatchPoints NoEPEscape` 正让 `v59 = BoxBool` 保持存活。↩
+
+6. 关于 Ruby 中局部变量的语义，以及我们在 ZJIT 中如何优化它们，参见[我们 2026 年的论文](https://dl.acm.org/doi/pdf/10.1145/3840562.3844969)（PDF）。↩

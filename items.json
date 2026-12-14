@@ -289,6 +289,84 @@
   "added_at": "2026-12-13T09:10+08:00"
  },
  {
+  "id": "cur-14b755c13309",
+  "kind": "curated",
+  "type": "article",
+  "source": "METR",
+  "title": "How do AI agents behave when facing human and AI adversaries?",
+  "link": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+  "date": "2026-12-11T16:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-14b755c13309.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-14b755c13309.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-14b755c13309.orig.txt"
+   }
+  ],
+  "title_zh": "当面对人类和人工智能对手时，人工智能代理会如何表现？",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-d0d8b9614503",
+  "kind": "curated",
+  "type": "article",
+  "source": "Max Bernstein",
+  "title": "Looking at IR is good, actually",
+  "link": "https://bernsteinbear.com/blog/looking-at-ir-is-good-actually/?utm_source=rss",
+  "date": "2026-12-11T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-d0d8b9614503.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-d0d8b9614503.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-d0d8b9614503.orig.txt"
+   }
+  ],
+  "title_zh": "其实，关注IR是件好事。",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-19117b5ea1d7",
+  "kind": "curated",
+  "type": "article",
+  "source": "Drew Breunig",
+  "title": "The Revenge of the Slow: Pace Layers & AI Progress",
+  "link": "https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html",
+  "date": "2026-12-11T06:55+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-19117b5ea1d7.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-19117b5ea1d7.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-19117b5ea1d7.orig.txt"
+   }
+  ],
+  "title_zh": "慢者的复仇：步伐层与人工智能的进步",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cx-267-zhuanshuo-rent",
   "kind": "curated",
   "type": "caixin",
@@ -379,6 +457,54 @@
   ],
   "title_zh": "形式化方法剧场",
   "added_at": "2026-12-14T15:07+08:00"
+ },
+ {
+  "id": "cur-0dde7744e969",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "The Pragmatic Engineer Podcast",
+  "title": "Building a bare-metal cloud provider with 48 people: Railway",
+  "link": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider",
+  "date": "2026-12-10T00:27+08:00",
+  "audio_url": "https://api.substack.com/feed/podcast/228357006/e2baba9783001fc349af741743425200.mp3",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-0dde7744e969.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-0dde7744e969.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-0dde7744e969.orig.txt"
+   }
+  ],
+  "title_zh": "48 人团队打造裸机云提供商：Railway",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-0dde7744e969.m4a",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-a28ade9deab9",
+  "kind": "curated",
+  "type": "article",
+  "source": "美团技术团队",
+  "title": "让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践",
+  "link": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+  "date": "2026-12-10",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-a28ade9deab9.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-a28ade9deab9.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-9567689201fd",
@@ -7414,6 +7540,27 @@
   "added_at": "2026-10-11T03:20+08:00"
  },
  {
+  "id": "cur-5c4e8eea5726",
+  "kind": "curated",
+  "type": "article",
+  "source": "正面连接（中国数字时代转载）",
+  "title": "德国华人迷奸案背后：跨越中德的女性接力，揭开一张罪恶之网",
+  "link": "https://chinadigitaltimes.net/chinese/731220.html",
+  "date": "2026-08-31",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-5c4e8eea5726.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-5c4e8eea5726.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-5a6e0cf4629c",
   "kind": "curated",
   "type": "podcast",
@@ -8146,6 +8293,32 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cur-7f7cd98b215e",
+  "kind": "curated",
+  "type": "article",
+  "source": "The Guardian",
+  "title": "Inside the Telegram ‘drug rape’ chat group that shocked Germany",
+  "link": "https://www.theguardian.com/global-development/2026/jul/06/telegram-chinese-men-germany-drugged-women-filmed-rape-court-chinese-diaspora-europe",
+  "date": "2026-07-06",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-7f7cd98b215e.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-7f7cd98b215e.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-7f7cd98b215e.orig.txt"
+   }
+  ],
+  "title_zh": "震惊德国的Telegram“迷奸”聊天群组内部情况",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-2bc4a920b1b3",
   "kind": "curated",
   "type": "article",
@@ -8326,6 +8499,27 @@
   ],
   "title_zh": "安克创新阳萌：消费电子的生死、第三类公司与产品哲学",
   "added_at": "2026-10-11T05:45+08:00"
+ },
+ {
+  "id": "cur-0d26cc6222b5",
+  "kind": "curated",
+  "type": "article",
+  "source": "正面连接（中国数字时代转载）",
+  "title": "德国华人性侵案受害者首度发声：“我真的很想问问他，到底为什么？”",
+  "link": "https://chinadigitaltimes.net/chinese/727775.html",
+  "date": "2026-06-05",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-0d26cc6222b5.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-0d26cc6222b5.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "VAuDJ3yrhDM",
@@ -8920,6 +9114,32 @@
   "added_at": "2026-10-11T05:45+08:00"
  },
  {
+  "id": "cur-7cc7bbef513a",
+  "kind": "curated",
+  "type": "article",
+  "source": "Balkan Insight",
+  "title": "As One Door Closes, Another Opens: Chinese Migrants Crossing the Balkans",
+  "link": "https://balkaninsight.com/2026/02/13/as-one-door-closes-another-opens-chinese-migrants-crossing-the-balkans/",
+  "date": "2026-02-13",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-7cc7bbef513a.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-7cc7bbef513a.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-7cc7bbef513a.orig.txt"
+   }
+  ],
+  "title_zh": "一扇门关上，另一扇门打开：中国移民穿越巴尔干半岛",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-4eb3668befb7",
   "kind": "curated",
   "type": "podcast",
@@ -9182,6 +9402,27 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cur-15e015ff7e75",
+  "kind": "curated",
+  "type": "article",
+  "source": "德国之声中文",
+  "title": "“润欧”的尽头是德国？中国走线人的自由与幻梦",
+  "link": "https://www.dw.com/zh/润欧的尽头是德国中国走线人的自由与幻梦/a-75157422",
+  "date": "2025-12-16",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-15e015ff7e75.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-15e015ff7e75.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "-sowOoOeQz4",
   "kind": "summary",
   "source": "张小珺",
@@ -9302,6 +9543,32 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cur-1767a976e500",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "This canal project aims to elevate Cambodia’s economy, but what does it mean for the Mekong?",
+  "link": "https://globalvoices.org/2025/11/13/this-canal-project-aims-to-elevate-cambodias-economy-but-what-does-it-mean-for-the-mekong/",
+  "date": "2025-11-13",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1767a976e500.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-1767a976e500.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1767a976e500.orig.txt"
+   }
+  ],
+  "title_zh": "该运河项目旨在提升柬埔寨的经济，但这对湄公河意味着什么？",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "HvMANU1yc0U",
   "kind": "summary",
   "source": "张小珺",
@@ -9392,6 +9659,32 @@
    }
   ],
   "added_at": "2026-10-19T05:47+08:00"
+ },
+ {
+  "id": "cur-26ea9d90153b",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "A grassroots collective is pushing back against the nickel mining industry in North Maluku, Indonesia",
+  "link": "https://globalvoices.org/2025/10/26/a-grassroots-collective-is-pushing-back-against-the-nickel-mining-industry-in-north-maluku-indonesia/",
+  "date": "2025-10-26",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-26ea9d90153b.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-26ea9d90153b.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-26ea9d90153b.orig.txt"
+   }
+  ],
+  "title_zh": "印度尼西亚北马鲁古省的一个基层团体正在抵制镍矿开采行业",
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-7bf82b8dcead",
@@ -9497,6 +9790,58 @@
   ],
   "title_zh": "渐进式图片渲染的现状与未来",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cur-d858989a2bf0",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Trade-offs behind the electric car boom in Southeast Asia",
+  "link": "https://globalvoices.org/2025/10/13/trade-offs-behind-the-electric-car-boom-in-southeast-asia/",
+  "date": "2025-10-13",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-d858989a2bf0.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-d858989a2bf0.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-d858989a2bf0.orig.txt"
+   }
+  ],
+  "title_zh": "东南亚电动汽车热潮背后的权衡",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-8c90bb06ea89",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "How Chinese automakers are reshaping the EV landscape in Southeast Asia",
+  "link": "https://globalvoices.org/2025/10/09/how-chinese-automakers-are-reshaping-the-ev-landscape-in-southeast-asia/",
+  "date": "2025-10-09",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-8c90bb06ea89.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-8c90bb06ea89.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-8c90bb06ea89.orig.txt"
+   }
+  ],
+  "title_zh": "中国汽车制造商如何重塑东南亚的电动汽车格局",
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-f61e677d50bc",
@@ -9698,6 +10043,32 @@
   "added_at": "2026-11-16T08:43+08:00"
  },
  {
+  "id": "cur-8b86861c5df2",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Soaking up the storm: Sponge cities and the future of flood-resilient Southeast Asia",
+  "link": "https://globalvoices.org/2025/09/22/soaking-up-the-storm-sponge-cities-and-the-future-of-flood-resilient-southeast-asia/",
+  "date": "2025-09-22",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-8b86861c5df2.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-8b86861c5df2.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-8b86861c5df2.orig.txt"
+   }
+  ],
+  "title_zh": "吸收风暴：海绵城市与具有抗洪能力的东南亚的未来",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-28a19bfcde1f",
   "kind": "curated",
   "type": "article",
@@ -9750,6 +10121,32 @@
   "added_at": "2026-10-11T05:11+08:00"
  },
  {
+  "id": "cur-37aa728a6721",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Tracing ‘waste colonialism’ in Southeast Asia",
+  "link": "https://globalvoices.org/2025/09/01/tracing-waste-colonialism-in-southeast-asia/",
+  "date": "2025-09-01",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-37aa728a6721.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-37aa728a6721.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-37aa728a6721.orig.txt"
+   }
+  ],
+  "title_zh": "追溯东南亚的“废物殖民主义”",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "91fmhAnECVc",
   "kind": "summary",
   "source": "张小珺",
@@ -9768,6 +10165,27 @@
   ],
   "title_zh": "Kimi 创始人杨植麟：K2、Agentic LLM、缸中之脑与《无穷的开始》",
   "added_at": "2026-10-11T05:45+08:00"
+ },
+ {
+  "id": "cur-b5529995fcf4",
+  "kind": "curated",
+  "type": "article",
+  "source": "端传媒",
+  "title": "走线美国遇挫之后，他们转战欧洲",
+  "link": "https://theinitium.com/20250811-international-chinese-on-europe-immigration-route-zh-hans/",
+  "date": "2025-08-11",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-b5529995fcf4.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-b5529995fcf4.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-6d3011a0c9c8",
@@ -9820,6 +10238,58 @@
   ],
   "title_zh": "范式转移与赢家诅咒",
   "added_at": "2026-10-11T05:20+08:00"
+ },
+ {
+  "id": "cur-7bc4f4ba089d",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Indonesia has a waste problem. Does China have a solution?",
+  "link": "https://globalvoices.org/2025/08/05/indonesia-has-a-waste-problem-does-china-have-a-solution/",
+  "date": "2025-08-05",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-7bc4f4ba089d.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-7bc4f4ba089d.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-7bc4f4ba089d.orig.txt"
+   }
+  ],
+  "title_zh": "印度尼西亚存在垃圾问题。中国有解决办法吗？",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-1fc682977be2",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "China has an insatiable appetite for durian. Is it a boon or a curse for Indonesia?",
+  "link": "https://globalvoices.org/2025/07/29/china-has-an-insatiable-appetite-for-durian-is-it-a-boon-or-a-curse-for-indonesia/",
+  "date": "2025-07-29",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1fc682977be2.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-1fc682977be2.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1fc682977be2.orig.txt"
+   }
+  ],
+  "title_zh": "中国对榴莲有着永不满足的胃口。这对印度尼西亚来说是福音还是诅咒？",
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cx-23-zongqinghou",
@@ -9944,6 +10414,53 @@
   ],
   "title_zh": "从零理解并实现 LLM 的 KV Cache",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cur-622ae5959886",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Will China’s new solar firms accelerate Indonesia’s green transition?",
+  "link": "https://globalvoices.org/2025/06/16/will-chinas-new-solar-firms-accelerate-indonesias-green-transition/",
+  "date": "2025-06-16",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-622ae5959886.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-622ae5959886.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-622ae5959886.orig.txt"
+   }
+  ],
+  "title_zh": "中国的太阳能新企业将加速印尼的绿色转型吗？",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cur-40435825cad6",
+  "kind": "curated",
+  "type": "article",
+  "source": "德国之声中文",
+  "title": "一本童书为何引发荷兰华人上街抗议",
+  "link": "https://www.dw.com/zh/一本童书为何引发荷兰华人上街抗议/a-72853388",
+  "date": "2025-06-10",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-40435825cad6.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-40435825cad6.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-f0762e98ea80",
@@ -10359,6 +10876,32 @@
   "added_at": "2026-10-11T05:45+08:00"
  },
  {
+  "id": "cur-10285f6b1889",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "Workplace risks loom over Indonesia’s Chinese-funded nickel and steel smelters",
+  "link": "https://globalvoices.org/2025/04/16/workplace-risks-loom-over-indonesias-chinese-funded-nickel-and-steel-smelters/",
+  "date": "2025-04-16",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-10285f6b1889.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-10285f6b1889.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-10285f6b1889.orig.txt"
+   }
+  ],
+  "title_zh": "印尼的中国资助镍冶炼厂和钢铁冶炼厂面临着工作场所风险",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-5699439df571",
   "kind": "curated",
   "type": "article",
@@ -10435,6 +10978,32 @@
   ],
   "title_zh": "权力归于大众：LLM 如何反转技术扩散的剧本",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cur-647ef33844f0",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "How China’s investment in Indonesia’s nickel industry is impacting local communities",
+  "link": "https://globalvoices.org/2025/04/07/how-chinas-investment-in-indonesias-nickel-industry-is-impacting-local-communities/",
+  "date": "2025-04-07",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-647ef33844f0.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-647ef33844f0.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-647ef33844f0.orig.txt"
+   }
+  ],
+  "title_zh": "中国对印度尼西亚镍矿行业的投资如何影响当地社区",
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-8399d45055a2",
@@ -10945,6 +11514,32 @@
   "added_at": "2026-11-14T11:27+08:00"
  },
  {
+  "id": "cur-2b8074dbbb72",
+  "kind": "curated",
+  "type": "article",
+  "source": "Rest of World",
+  "title": "Xiaohongshu has revolutionized Chinese tourism in Southeast Asia",
+  "link": "https://restofworld.org/2024/xiaohongshu-southeast-asia-tourism/",
+  "date": "2024-10-03",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-2b8074dbbb72.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-2b8074dbbb72.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-2b8074dbbb72.orig.txt"
+   }
+  ],
+  "title_zh": "小红书彻底改变了中国人在东南亚的旅游方式",
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-fb8757e9a46d",
   "kind": "curated",
   "type": "article",
@@ -11278,6 +11873,32 @@
   ],
   "title_zh": "逆向 Ticketmaster 的动态条形码",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cur-75bfbd8c8c93",
+  "kind": "curated",
+  "type": "article",
+  "source": "Al Jazeera",
+  "title": "Chinese risk perilous journey in search of ‘freedom’ in the United States",
+  "link": "https://www.aljazeera.com/news/2024/7/8/chinese-risk-perilous-journey-in-search-of-freedom-in-the-united-states",
+  "date": "2024-07-08",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-75bfbd8c8c93.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-75bfbd8c8c93.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-75bfbd8c8c93.orig.txt"
+   }
+  ],
+  "title_zh": "中国人为寻求美国的“自由”而踏上凶险的旅程",
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cur-f341118d2274",
@@ -12222,6 +12843,27 @@
   "added_at": "2026-11-16T08:36+08:00"
  },
  {
+  "id": "cur-2e44e59bd930",
+  "kind": "curated",
+  "type": "article",
+  "source": "BBC 中文",
+  "title": "追查痴汉",
+  "link": "https://www.bbc.com/zhongwen/simp/world-65840998",
+  "date": "2023-06-08",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-2e44e59bd930.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-2e44e59bd930.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-1f142b98463c",
   "kind": "curated",
   "type": "podcast",
@@ -12894,6 +13536,27 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cur-d381c8ce4209",
+  "kind": "curated",
+  "type": "article",
+  "source": "BBC 中文",
+  "title": "中国移民在纽约：被洪水淹没的美国梦",
+  "link": "https://www.bbc.com/zhongwen/simp/world-58804464",
+  "date": "2021-10-10",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-d381c8ce4209.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-d381c8ce4209.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
   "id": "cur-c811c8fa03ef",
   "kind": "curated",
   "type": "article",
@@ -13541,6 +14204,27 @@
   ],
   "title_zh": "AHA 编程",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cur-6cc82190d14c",
+  "kind": "curated",
+  "type": "article",
+  "source": "BBC 中文",
+  "title": "乔治·佛洛伊德之死：从“我会改变世界”到“我无法呼吸”的一生",
+  "link": "https://www.bbc.com/zhongwen/simp/world-52988524",
+  "date": "2020-06-10",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-6cc82190d14c.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-6cc82190d14c.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cx-07-volcano-painting",
@@ -15051,6 +15735,27 @@
    }
   ],
   "added_at": "2026-10-30T22:28+08:00"
+ },
+ {
+  "id": "cur-6af7d428c434",
+  "kind": "curated",
+  "type": "article",
+  "source": "端传媒（中国数字时代转载）",
+  "title": "“一不躲，二不藏”，美国红通嫌犯的公开生活",
+  "link": "https://chinadigitaltimes.net/chinese/538217.html",
+  "date": "2016-08-19",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-6af7d428c434.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-6af7d428c434.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T15:33+08:00"
  },
  {
   "id": "cx-124-silicon-comma",
