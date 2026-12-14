@@ -651,6 +651,27 @@
   "added_at": "2026-12-04T08:55+08:00"
  },
  {
+  "id": "cur-1cd70ebf9d8e",
+  "kind": "curated",
+  "type": "article",
+  "source": "美团技术团队",
+  "title": "从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践",
+  "link": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+  "date": "2026-12-03",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1cd70ebf9d8e.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1cd70ebf9d8e.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T14:24+08:00"
+ },
+ {
   "id": "cx-248-buffett-omaha",
   "kind": "curated",
   "type": "caixin",
@@ -807,6 +828,28 @@
    }
   ],
   "added_at": "2026-12-02T08:55+08:00"
+ },
+ {
+  "id": "cur-248ec7d99c83",
+  "kind": "curated",
+  "type": "article",
+  "source": "PortSwigger Research",
+  "title": "The bug bounty website that tried to hack me",
+  "link": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+  "date": "2026-11-30T23:41+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-248ec7d99c83.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-248ec7d99c83.orig.txt"
+   }
+  ],
+  "title_zh": "试图黑掉我的漏洞奖励网站",
+  "added_at": "2026-12-14T14:24+08:00"
  },
  {
   "id": "cur-b5b9f4583c4f",
