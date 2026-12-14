@@ -1074,6 +1074,27 @@
   "added_at": "2026-11-28T08:57+08:00"
  },
  {
+  "id": "cur-a80e1903847e",
+  "kind": "curated",
+  "type": "article",
+  "source": "美团技术团队",
+  "title": "从模仿到自我纠错：Keeta客服模型的RSI实践",
+  "link": "https://tech.meituan.com/2026/11/26/Agent-RSI-practice-in-meituan.html",
+  "date": "2026-11-26",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-a80e1903847e.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-a80e1903847e.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T13:08+08:00"
+ },
+ {
   "id": "cur-c9b66540c3c6",
   "kind": "curated",
   "type": "podcast",
