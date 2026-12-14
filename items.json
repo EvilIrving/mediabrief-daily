@@ -871,6 +871,32 @@
   "added_at": "2026-11-30T09:02+08:00"
  },
  {
+  "id": "cur-305bbf3807b7",
+  "kind": "curated",
+  "type": "article",
+  "source": "Max Woolf",
+  "title": "Opus 5.5 and Fable 5.2 made my overoptimized Rust code even more overoptimized",
+  "link": "https://minimaxir.com/2026/11/opus-fable/",
+  "date": "2026-11-28T04:10+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-305bbf3807b7.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-305bbf3807b7.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-305bbf3807b7.orig.txt"
+   }
+  ],
+  "title_zh": "Opus 5.5 和 Fable 5.2 让我的过度优化 Rust 代码变得更加过度优化",
+  "added_at": "2026-12-14T14:06+08:00"
+ },
+ {
   "id": "cx-236-phd-jobs",
   "kind": "curated",
   "type": "caixin",
@@ -957,6 +983,32 @@
    }
   ],
   "added_at": "2026-11-29T09:33+08:00"
+ },
+ {
+  "id": "cur-002663477f34",
+  "kind": "curated",
+  "type": "article",
+  "source": "우아한형제들 기술블로그",
+  "title": "[🎤인터뷰] 월 천만 명 방문 페이지, AI와 알잘딱하게 마이그레이션하기",
+  "link": "https://techblog.woowahan.com/28589/",
+  "date": "2026-11-27T14:09+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-002663477f34.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-002663477f34.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-002663477f34.orig.txt"
+   }
+  ],
+  "title_zh": "[🎤访谈] 月访问量达千万的页面，如何借助人工智能实现智能迁移",
+  "added_at": "2026-12-14T14:06+08:00"
  },
  {
   "id": "cx-235-hengdian-people",
