@@ -883,6 +883,33 @@
   "added_at": "2026-12-14T14:35+08:00"
  },
  {
+  "id": "cur-408e34ea7e7f",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "The Pragmatic Engineer Podcast",
+  "title": "How Ramp builds with AI",
+  "link": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+  "date": "2026-12-03T00:56+08:00",
+  "audio_url": "https://api.substack.com/feed/podcast/227231684/7143bb770b4eb1d6dbe3eb85f57638d0.mp3",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-408e34ea7e7f.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-408e34ea7e7f.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-408e34ea7e7f.orig.txt"
+   }
+  ],
+  "title_zh": "Ramp 如何借助人工智能构建系统",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-408e34ea7e7f.m4a",
+  "added_at": "2026-12-14T15:38+08:00"
+ },
+ {
   "id": "cx-247-hpv-vaccine",
   "kind": "curated",
   "type": "caixin",
@@ -1366,6 +1393,29 @@
   ],
   "title_zh": "教 AI 掌握工作窍门 2 代理式编码：为什么 AI 总是在寻找开发者？",
   "added_at": "2026-12-14T14:16+08:00"
+ },
+ {
+  "id": "cur-ca051043307b",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "张小珺Jùn｜商业访谈录",
+  "title": "159. 对数学家邓煜的3小时访谈：你会是最后的“纯人类”菲尔兹奖得主吗？我想恐怕是的",
+  "link": "https://www.xiaoyuzhoufm.com/episode/6b0b07524f8498e1dc57b4d1?utm_source=rss",
+  "date": "2026-11-30T08:00+08:00",
+  "audio_url": "https://media.xyzcdn.net/626b46ea9cbbf0451cf5a962/loLs66hqxRunGe7-o3BJiZn_5eVh.m4a",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-ca051043307b.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-ca051043307b.orig.txt"
+   }
+  ],
+  "title_zh": "对菲尔兹奖得主邓煜的三小时访谈：会不会是最后的“纯人类”得主",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-ca051043307b.m4a",
+  "added_at": "2026-12-14T15:38+08:00"
  },
  {
   "id": "cur-7eb99c054fc9",
@@ -10165,6 +10215,32 @@
   ],
   "title_zh": "Kimi 创始人杨植麟：K2、Agentic LLM、缸中之脑与《无穷的开始》",
   "added_at": "2026-10-11T05:45+08:00"
+ },
+ {
+  "id": "cur-275765a45b08",
+  "kind": "curated",
+  "type": "article",
+  "source": "Global Voices",
+  "title": "This Indonesian island is projected to be an ‘Eco-City,’ but at what cost?",
+  "link": "https://globalvoices.org/2025/08/21/this-indonesian-island-is-projected-to-be-an-eco-city-but-at-what-cost/",
+  "date": "2025-08-21",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-275765a45b08.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-275765a45b08.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-275765a45b08.orig.txt"
+   }
+  ],
+  "title_zh": "这座印度尼西亚岛屿预计将成为一座“生态城市”，但代价是什么？",
+  "added_at": "2026-12-14T15:38+08:00"
  },
  {
   "id": "cur-b5529995fcf4",
