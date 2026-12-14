@@ -939,6 +939,28 @@
   "added_at": "2026-12-14T14:16+08:00"
  },
  {
+  "id": "cur-7eb99c054fc9",
+  "kind": "curated",
+  "type": "article",
+  "source": "Doyensec",
+  "title": "Preinstalled but Not Safe. OnePlus OEM App Session Takeover Vulnerability",
+  "link": "https://blog.doyensec.com/2026/11/30/oneplus-session-takeover.html",
+  "date": "2026-11-30T07:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-7eb99c054fc9.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-7eb99c054fc9.orig.txt"
+   }
+  ],
+  "title_zh": "预安装但不安全。OnePlus OEM应用会话接管漏洞",
+  "added_at": "2026-12-14T14:21+08:00"
+ },
+ {
   "id": "cx-242-ai-shadow-bank",
   "kind": "curated",
   "type": "caixin",
