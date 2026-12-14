@@ -101,6 +101,84 @@
   "added_at": "2026-10-11T03:20+08:00"
  },
  {
+  "id": "cur-0f45732b90b4",
+  "kind": "curated",
+  "type": "article",
+  "source": "Sean Goedecke",
+  "title": "AI cyberattacks will be good for software engineers",
+  "link": "https://seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/",
+  "date": "2026-12-13T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-0f45732b90b4.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-0f45732b90b4.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-0f45732b90b4.orig.txt"
+   }
+  ],
+  "title_zh": "人工智能网络攻击将对软件工程师有利",
+  "added_at": "2026-12-14T15:11+08:00"
+ },
+ {
+  "id": "cur-b05432b95e6c",
+  "kind": "curated",
+  "type": "article",
+  "source": "Sean Goedecke",
+  "title": "Software bugs are socially constructed",
+  "link": "https://seangoedecke.com/software-bugs-are-socially-constructed/",
+  "date": "2026-12-13T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-b05432b95e6c.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-b05432b95e6c.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-b05432b95e6c.orig.txt"
+   }
+  ],
+  "title_zh": "软件漏洞是社会建构的产物",
+  "added_at": "2026-12-14T15:11+08:00"
+ },
+ {
+  "id": "cur-f2c1fc701501",
+  "kind": "curated",
+  "type": "article",
+  "source": "Armin Ronacher",
+  "title": "A Language For Nobody",
+  "link": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+  "date": "2026-12-13T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-f2c1fc701501.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-f2c1fc701501.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-f2c1fc701501.orig.txt"
+   }
+  ],
+  "title_zh": "一种无人使用的语言",
+  "added_at": "2026-12-14T15:11+08:00"
+ },
+ {
   "id": "cx-274-yulin-family-case",
   "kind": "curated",
   "type": "caixin",
