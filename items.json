@@ -101,6 +101,28 @@
   "added_at": "2026-10-11T03:20+08:00"
  },
  {
+  "id": "cx-274-yulin-family-case",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "特稿｜榆林家族杀人案疑云",
+  "link": "https://china.caixin.com/2026-12-13/102514980.html",
+  "date": "2026-12-13",
+  "author": "孙良滋",
+  "issue": "财新网 政经",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-274-yulin-family-case.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-274-yulin-family-case.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-14T08:46+08:00"
+ },
+ {
   "id": "cx-270-japan-women-labor",
   "kind": "curated",
   "type": "caixin",
