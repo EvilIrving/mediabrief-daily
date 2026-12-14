@@ -783,6 +783,84 @@
   "added_at": "2026-12-02T08:55+08:00"
  },
  {
+  "id": "cur-b5b9f4583c4f",
+  "kind": "curated",
+  "type": "article",
+  "source": "Stratechery",
+  "title": "Agentic Commerce and Cart Construction",
+  "link": "https://stratechery.com/2026/agentic-commerce-and-cart-construction/",
+  "date": "2026-11-30T19:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-b5b9f4583c4f.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-b5b9f4583c4f.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-b5b9f4583c4f.orig.txt"
+   }
+  ],
+  "title_zh": "代理商模式的商务和购物车构建",
+  "added_at": "2026-12-14T14:12+08:00"
+ },
+ {
+  "id": "cur-eb55b7b89497",
+  "kind": "curated",
+  "type": "article",
+  "source": "METR",
+  "title": "Measuring AI Uplift on a Fixed Research Task",
+  "link": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/",
+  "date": "2026-11-30T16:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-eb55b7b89497.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-eb55b7b89497.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-eb55b7b89497.orig.txt"
+   }
+  ],
+  "title_zh": "在固定研究任务上衡量人工智能的提升效果",
+  "added_at": "2026-12-14T14:12+08:00"
+ },
+ {
+  "id": "cur-3b376db0284f",
+  "kind": "curated",
+  "type": "article",
+  "source": "우아한형제들 기술블로그",
+  "title": "AI에게 일머리 가르치기 ① 지식저장소: AI는 왜 자꾸 그럴듯하게 틀릴까?",
+  "link": "https://techblog.woowahan.com/28663/",
+  "date": "2026-11-30T15:21+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-3b376db0284f.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-3b376db0284f.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-3b376db0284f.orig.txt"
+   }
+  ],
+  "title_zh": "教 AI 掌握工作窍门 1 知识库：为什么 AI 总能犯下看似合理的错误？",
+  "added_at": "2026-12-14T14:12+08:00"
+ },
+ {
   "id": "cx-242-ai-shadow-bank",
   "kind": "curated",
   "type": "caixin",
