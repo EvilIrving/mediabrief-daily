@@ -315,6 +315,33 @@
   "added_at": "2026-12-14T15:33+08:00"
  },
  {
+  "id": "cur-9934f0aa7bf1",
+  "kind": "curated",
+  "type": "podcast",
+  "source": "Software Engineering Radio",
+  "title": "SE Radio 750: José Valim on the Elixir Type System",
+  "link": "https://se-radio.net/2026/12/se-radio-750-jose-valim-on-the-elixir-type-system/",
+  "date": "2026-12-11T08:19+08:00",
+  "audio_url": "https://traffic.libsyn.com/secure/seradio/750-jose-valim-elixir-type-system.mp3?dest-id=23379",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-9934f0aa7bf1.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-9934f0aa7bf1.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-9934f0aa7bf1.orig.txt"
+   }
+  ],
+  "title_zh": "SE Radio 750：José Valim谈Elixir类型系统",
+  "audio": "https://github.com/EvilIrving/mediabrief-daily/releases/download/audio-2026-12/cur-9934f0aa7bf1.m4a",
+  "added_at": "2026-12-14T15:47+08:00"
+ },
+ {
   "id": "cur-d0d8b9614503",
   "kind": "curated",
   "type": "article",

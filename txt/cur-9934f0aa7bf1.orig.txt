@@ -1,0 +1,551 @@
+https://se-radio.net/2026/12/se-radio-750-jose-valim-on-the-elixir-type-system/
+
+Announcer: [00:00:00] This is Software Engineering Radio, the podcast for professional developers on the web at se-radio.net. SE Radio is brought to you by the IEEE Computer Society and by IEEE Software magazine, online at computer.org/software.
+
+Gavin Henry: [00:00:18] Welcome to Software Engineering Radio. I'm your host, Gavin Henry, and today my guest is José Valim. José is the creator of the Elixir programming language and Chief Adoption Officer at Dashbit, a company that focuses on sustainable open source and continuous adoption.
+
+[00:00:35] To boost the Elixir ecosystem he is also a seasoned speaker, the author of three programming books, and an active member of the open source community. José, welcome to Software Engineering Radio. Is there anything I missed in your bio that you'd like to add?
+
+José Valim: [00:00:54] That's a good introduction. Yeah, and thanks for having me.
+
+Gavin Henry: Our pleasure. We last chatted in 2023, which I can't believe—and it's actually the same bio. So we're still continuing the good work in the Elixir world, so it's excellent.
+
+[00:01:09] Do you remember what we talked about? Because one of the—
+
+José Valim: If you ask me what I have been working on in the last three years, a lot of it's going to be type systems.
+
+Gavin Henry: We were speaking mainly about Livebook and machine learning.
+
+José Valim: Oh yeah. So this is when all the machine learning stuff was peak—you're adding all the features to Livebook, and it was all about Bumblebee and Hugging Face and things like that.
+
+Gavin Henry: Yeah, it's come a long way, isn't it, in three years?
+
+José Valim: [00:01:45] Yeah, so I'll give a little bit of context.
+
+Gavin Henry: So I think about—maybe actually about 2012—you started this whole machine learning in Elixir effort.
+
+José Valim: [00:02:00] So today we have a notebook platform like Jupyter, but tailored to Elixir. You can write Elixir code, compile and run it on the GPU, and then we have a bunch of machine learning models that you can just implement and run in Elixir. So we started that, I think, about four years ago. Recently we released the 1.0 version of those libraries. And what is very curious is that the way it started was just a series of happy accidents. Like Sean Moriarity—he wrote a book on genetic algorithms in Elixir, and then we started talking and then things were happening, and I was like, "Okay, let's start working on this. We think there is a path forward to have Elixir running on the GPU." And it's really funny because after we started this work, two years later GPT came out. And sometimes people come to me and it's like, "Oh, you saw way back then that this was going to happen." I was like, "Nope, that's just a very funny coincidence that we started looking into those things about two years before the whole thing exploded."
+
+Gavin Henry: Yeah, it was episode 588, and you talked about it on there. So I've got a link in the notes here.
+
+[00:02:58] Just before we move forward, there are a couple of other shows to mention. We were very lucky—and I think I mentioned to you last time—we did speak to Joe Armstrong about Erlang back in episode 89, and Saša Jurić and Chris McCord,
+
+[00:03:14] and Parker Selbert and Shannon Selbert about the job processing—that's episode 620. So we've done a lot of Elixir, which is cool.
+
+[00:03:31] So in this show—I actually said what we're going to talk about—we're going to talk about what Elixir is like today in 2026, three years later, and in general. A big chunk of the show, most of it, will be on types and why they've been asked for and what they look like and the benefits they bring, and then a few other things as they come up. That's what I'd like to chat about, but since it's you we can talk about anything you like, because you're the Elixir master.
+
+José Valim: [00:03:47] So it'll come up, don't worry about that.
+
+Gavin Henry: So yeah—Elixir, the programming language: what is it today? Does it look the same as it did in 2023, or should we just do a refresher?
+
+José Valim: [00:04:03] Yeah, no, it does look the same and it is going to feel the same in many ways. So I'm just going to jump into the typing work, because I think that is going to be the more in-depth answer of why it looks the same. So we have explored adding types to Elixir for quite some time. It was never something that I was like, "No, we'll never add types to the language." I always felt that—look, if we can add types in a way that we believe is going to make the language better, it's going to benefit the community, it's going to benefit companies, we want to do it right. But finding a type system, or finding the way to tackle those problems, it's not
+
+[00:04:41] straightforward. In 2018 I built a prototype of adding intersection types to Elixir, and we're going to come back to intersections later on, because in Elixir a function can have multiple clauses as long as it matches on different arguments, right? So you can have one clause that deals with a string, the other can deal with a boolean, and one of the ways of modeling this is called intersection types. So in 2018 I found out about intersection types, which are quite old actually, and then I built a prototype, and two things became clear with the prototype. One, it was not very fast, and the other one is that if I wanted to add that particular type system to the language, a lot of the idioms in the Elixir code that was written would have to be rewritten. And then at that point it's like, "Well, the Elixir code that you wrote is no longer supported—is that really Elixir?" Right? Like, maybe I could say, "Oh, it's Elixir v2 or something," but is that really the language? So the big challenge in the work is exactly: well, we have an existing language with a bunch of code, a bunch of idioms that we enjoy and we appreciate and we think
+
+[00:06:00] allow us to write resilient software or extensible software, and how can we type that? That's the big question heading into all of these.
+
+Gavin Henry: [00:06:17] Just a step back there: when you say you prototype something, are you writing Elixir code there, or do you have a layer underneath? How does that work when you're adding something new?
+
+José Valim: [00:06:33] Yeah, almost all the time I'm working on Elixir—most of Elixir is written in Elixir. I think it's about 5% of the codebase is Erlang, or maybe a little bit less than that. So yeah, most of my work is on Elixir.
+
+Gavin Henry: So you might be writing a new function that can be called in the core language?
+
+José Valim: Yeah, so if you're talking about a type system, I am augmenting the compiler to implement a type system that is going to traverse the code representation and find information and type check that code—for example, at compile time.
+
+Gavin Henry: [00:07:06] Yeah. For people that are wondering about the drive and the ideas for types coming around, can you just give us a fundamental overview of what types are? It doesn't have to be Elixir-specific. And why there's a big drive for types in Elixir?
+
+José Valim: [00:07:24] Yeah, that's a very good question. I like to say that it's very funny, because we are in this process of adding types to Elixir, and if you go see my presentations, I'm talking a lot about types lately. And a lot of my presentations are like—I think types are, in general, an overhyped technology. And in the sense—not that they don't bring value—it's that people tend to
+
+[00:07:40] overestimate the value that they get from types. So I think in certain cases, when you look at Rust and borrow checking, the type system in that case is preventing bugs for sure, right? Like, you're not deallocating something—so that's great. But
+
+[00:07:56] most of the types—when it comes along, I'm adding a type signature because this function is going to accept inputs of this type, right? The validation that a type system gives you there, the guarantee that all the callers are going to comply to that—it's helpful, but it's a very weak validation. So I hear people saying like, "Oh, when I have types I can write fewer tests," or "types catch the huge majority of bugs," and I don't think those things are true. The example I like to give: if you get a boolean function
+
+[00:08:32] that if it receives true and false, it returns true, if it receives false and false it returns false, the type signature in most type systems is going to be boolean to boolean, returns boolean, which means that an implementation that just returns false
+
+[00:08:47] would be accepted by the type system, right? So I've been talking a lot about what is the value that we get from types, and I think for most type systems the benefit that we are getting is quick feedback
+
+[00:09:03] from when you are changing a large system, and then you have different modules, different parts of the system, they are talking to each other, they have to obey a contract, and the types can be a very cheap way of enforcing those contracts
+
+[00:09:18] and getting feedback quickly. But of course the types are not going to rule out the need for tests and other functionality—other functionality in the sense of other software verification techniques. So yeah, I think if I have to sum it up,
+
+[00:09:34] I think types are a useful way of getting feedback from your code quickly, especially as the code grows in complexity and moving parts, and that's the main benefit that we are going after.
+
+Gavin Henry: [00:09:55] Yeah, that's why I was going to say—it's when you get to refactoring your code, the types really help, because since you change something, if you don't keep that contract you get told about it. So if you can use types today—which we'll get onto later—what were the most common problems Elixir developers would hit that drove their need for types? Is it merely just working in large codebases, like you were saying, and the contracts?
+
+José Valim: [00:10:13] I would say that's the motivation. That's what I heard from the community, from companies—the general feeling that types would give them more confidence, right? And that's a bit separate from—giving confidence is a bit separate from
+
+[00:10:29] actually helping the software quality. But we are going to talk about it: as we started adding more and more typing features to Elixir, it is actually helping developers find the bugs in their codebase. So it is giving the confidence, but also helping find the bugs.
+
+Gavin Henry: [00:10:52] For example, I've got a codebase—it's open source—that powers a VoIP web portal and API. I think I put it live in 2023-ish. I keep redeploying it with security updates and the latest OTP and Elixir version; I think I'm on 1.18. So if I get on an Elixir 1.20 version,
+
+[00:11:10] will that compile the code and give me warnings, or do I need to switch stuff on to get some contract checked, or is it just going to be the same because I haven't really put anything in it yet?
+
+José Valim: [00:11:29] Yeah, so it will run a type checker on your code—that's the short answer. But in order to get to that,
+
+[00:11:38] there was a bunch of work and decisions and several milestones, so maybe we can jump into that.
+
+Gavin Henry: Okay. Let's just finish off the—because your bio, and you are the adoption officer—I just want to get the love for Elixir up front first before we do another deep dive. So what makes up Elixir as a language? It's the BEAM, OTP—is that correct?
+
+José Valim: [00:12:03] Yeah. Elixir runs on the Erlang virtual machine that was designed for building concurrent
+
+[00:12:10] and reliable software, right? So I'll give a quick pitch: Erlang was built by Ericsson, which is a telecommunication company, and you know, telecommunication is basic infrastructure, right? So you need to have reliable software that scales, that is concurrent.
+
+[00:12:20] Erlang was born in this context; Elixir exists within the same context, to fully leverage
+
+[00:12:28] everything the Erlang VM has to offer. And maybe we're going to talk about AI later on, and which role programming languages and AI have today.
+
+[00:12:37] But the other thing is that if you look at the systems that people have been building today, like with agents, right—an agent is basically a concurrent communicating system, right? Because you are integrating different systems, you're talking to different APIs.
+
+[00:12:52] So we continue to see Erlang and Elixir on those problems as well, because it was made to move information around, right? So that's the short elevator pitch.
+
+Gavin Henry: [00:13:08] Perfect. Thank you. When you speak to people that are like, "Oh well, who uses Elixir? Where do you use it?"—I've got to convince someone—do you have like a pitch deck for that, or is it unchanged?
+
+José Valim: [00:13:26] Yeah, so maybe three months ago—maybe May, it's more months ago I guess, then it's about five months ago—
+
+[00:13:30] we released a new version of the website, so I'm quite happy. Software Mansion helped us build that. So we talk about the different ways Elixir can be used: for web, machine learning, distributed systems, embedded software.
+
+[00:13:41] We have the usual logos of the companies using it, we have a section on use cases where we have interviews the Elixir team did with different companies like Supabase, Discord, and then we have cases that we found
+
+[00:13:58] around the internet, like BBC. I believe there is one from PagerDuty. So there are a lot of examples—it's not exhaustive, but there is a good trail on the website.
+
+Gavin Henry: [00:14:14] Elixir—I'll get the link in the show notes for everyone. Spent a bit of time reading through it. It's never been a better time for Elixir, really. When we say that every year...
+
+José Valim: [00:14:28] Yeah. The thing that we keep coming back to is like, how Erlang was built in the 80s, right, like four decades ago, and every time there is a new—let's say—paradigm shift, like, oh, cloud,
+
+[00:14:32] now everything is connected, and then IoT, everything is connected, even your fridge—like, we keep going back to the scene, like, oh, Erlang is great for this, right? So I think it's a really great testament to the original design that a platform that's four decades old
+
+[00:14:50] has gone through so many foundational shifts and the technology keeps on suiting those different problems really, really well.
+
+Gavin Henry: [00:15:05] Do you remember the Nerves project? Is that still going strong?
+
+José Valim: Yeah, it is.
+
+Gavin Henry: Yeah, the firmware stuff they did seemed to be all the news a couple of years ago, but the AI stuff has taken over all of that. Last bit of the section: we all love newer adopters. What top three things do you recommend I tell anyone new to Elixir to make them want to jump in?
+
+José Valim: [00:15:22] Again, it's a pitch deck. Yeah, no, that's a good question, but it's a hard question. Elixir—well, maybe that's the... Elixir, with time, grew to be good at so many different things, right? So you mentioned Nerves, we talked about machine learning—we should probably remind people what Nerves is, because I didn't
+
+[00:15:46] go into it.
+
+Gavin Henry: Yeah, so Nerves is for building embedded software using Elixir. And just very briefly—right, because it's nice when you talk to them and hear their story why they chose Elixir: it's exactly because if you're building embedded software, like, things are fragile and fail all the time.
+
+[00:16:04] The Bluetooth thing stops working and you need to reset that, the Wi-Fi—so you need to be able to build a system that allows you to reason about failures and recover from failures, which is one of the properties that Elixir got from Erlang. So yeah, so it's for embedded software.
+
+José Valim: [00:16:20] So it's very hard to do a pitch like, "Oh, use it for this, for that." We have the high-end stuff—we have web frameworks, we have machine learning tooling, notebooks, data and audio/video processing, all those things that are there.
+
+[00:16:38] So that would be definitely a reason to enjoy Elixir, because you can learn about those different domains. But I think if I had to tell—actually not three things—I think if I had to tell you one thing about Elixir or Erlang, that I think if you learn those languages, it's going to teach you very fundamental ways to reason about software that is very likely different than
+
+[00:16:57] the way you approach software and thinking today, right? So a lot of people talk about, like, event-driven development, or they would talk about writing distributed software, or you would have a specific category for writing fault-tolerant software, and in most ecosystems those are like
+
+[00:17:14] distinct disciplines that you join at some point. Elixir and Erlang, they make those things front and center, so when you get out of it, the way you look at software in any language—and you think about, well, how is this thing going to fail, how can I think about this in a concurrent or a distributed system?
+
+[00:17:34] It kind of opens your eyes for all those things, and I think it makes you a better engineer at the end of the day.
+
+Gavin Henry: Wow. Perfect. That's a really good chunk of thought process there. Thanks. Is there anything we didn't finish off there? Because I jumped around.
+
+José Valim: I don't think so. If we feel good, we can always come back to it.
+
+Gavin Henry: [00:17:55] Yeah, and just get a bit excited. Sorry. So my next section for types and Elixir 1.20 is just to try and pull bits of information out of your head about what's been happening since 2023. So I've got some things mainly from your blog post that I've pulled different things apart,
+
+[00:18:12] and some I got a bit lazy and used some AI summaries of what's happened since 1.14—I think that was out then, 2023. So I've got some bullet points here, I'll remind you of them just so there's no issues.
+
+[00:18:27] So we've got faster compilation since then, module definition options, one that I was quite curious about is built-in JSON support versus, you know, the community modules, official language server team—that was a big thing—and just general syntax and standard library updates.
+
+[00:18:45] And the last point is the gradual type system, which we'll jump onto after this. So go back to the start: faster compilation. In my project or a web project or whatever, what gets compiled and why is that slow, and why does it need to be sped up?
+
+José Valim: [00:19:01] Yeah, so I think for a regular Elixir project, the compilation times are going to be just fine for the huge majority of projects. But now we have Elixir projects with more than—I'm not going to remember the exact numbers; we have the case on the Elixir website, the Remote case, I think, we need to double check—they have more than 10,000 files, maybe way more than that, more than 10 million lines of code or something like that. So that puts some pressure on the compiler that you usually don't see elsewhere, right?
+
+[00:19:36] I do. So first example—we talked about Livebook last time—and I think throughout those improvements, maybe Livebook went from like six seconds to four seconds or something like that throughout the years, even though we added more code, so it's good, it's like 50% faster.
+
+[00:19:55] And we added code, so that's like great news. But those updates, they are really for those massive codebases where they saw sometimes like, oh, before things were taking like 20 minutes and now they take like four.
+
+José Valim: [00:20:10] —or five minutes now for a full from-scratch compilation, because we have incremental compilation, so you're not waiting for five minutes for small changes. So those improvements are really like, "Oh, you have a massive codebase."
+
+[00:20:26] And that's like the people that have been really happy. Because the other issue is just like, why we didn't do those things before: it's because we didn't have data, right? So at the moment the codebase started getting really, really big, some patterns started emerging, and you're like, okay, now we can optimize those things.
+
+Gavin Henry: [00:20:43] So a single file—he said there's 10,000 files—a single file might be compiled down to like a BEAM module that gets loaded, or it might just be one module, like loads of different things. What does that actually look like if you try and visualize it?
+
+José Valim: Yeah, so one file can have many modules, and those modules become bytecode, which is the BEAM file.
+
+[00:21:05] I mean, we improved the time to compile a single module—I can say that confidently—but I think most of the improvements were related to doing all of that in parallel. So well, it's both: doing things sequentially got faster, but
+
+[00:21:21] doing that in parallel got much faster. So people were able to see massive improvements on CI because they had a really beefy machine on CI. But I love the improvements as well: we have many files being compiled at once—how can we make sure that
+
+[00:21:37] there is no contention between those files, to make sure that all the cores can be spinning as quickly as they possibly can.
+
+Gavin Henry: Before we move on—is the parallel compilation using the parallelization of BEAM anyway, like how you'd write the software in the first place?
+
+José Valim: [00:21:57] Yes. It's using itself to compile it. Everything is built on top of BEAM.
+
+Gavin Henry: Yeah, okay. So next one was module definition options. What is this and how do I use it?
+
+José Valim: I think it's also related to compilation—like having an alternative approach to compile modules that may be faster in some codebases.
+
+[00:22:16] So it's part of that same exploration. It's short—I think the pull request was like 40 lines of code. I'm curious that it got picked up, but yeah, it's a small change also about compilation. And I think most of Elixir has been stable for quite some time,
+
+[00:22:32] and most of the improvement is just like making your life better, right—making things faster, smoother.
+
+Gavin Henry: Yeah, I haven't had any issues moving between any releases other than like a warning saying this is deprecated or going to be, and then you just look at the documentation to see what
+
+[00:22:48] changed in the changelog, which is really, really well documented. So thank you for that. The next one I wanted to cover—and feel free to mention something else that's happened in the past three years that isn't on this list that you'd like to talk about—but we've now got built-in JSON support. I can't remember what module I used before that, or if I've switched, but most likely Jason.
+
+[00:23:10] Did that just come into the core project, or did you do it from scratch?
+
+José Valim: So actually Erlang—so we were talking about Erlang, and Erlang is used for telecommunication, and it's still used for a bunch of things, but still for telecommunication especially, and I believe they started there.
+
+[00:23:27] And I think—just another note—I think the majority of European network traffic goes through machines running Erlang, for example. But I think the story there is that one of the new versions of the internet protocols, the lower-level ones like ASN.1 or something like that—
+
+[00:23:47] I believe they now support JSON payloads. So they're like, well, we are going to need to have JSON built into the language. So the Erlang team actually added it and they implemented it, and the creator of the JSON library—I believe he's the one
+
+[00:24:02] who has done most of the work of bringing that into Erlang. And Elixir just exposes that. So that's the story behind it.
+
+Gavin Henry: Yeah, it's not bad to be maintained in Erlang really, the core.
+
+José Valim: Yeah, I mean we could have added it through Elixir as well, but yeah, I think it would have had a very similar result.
+
+[00:24:22] But since it's part of Erlang, then it becomes a no-brainer for us.
+
+Gavin Henry: And so the next thing on my bullet point is the official language server team—are they still going strong?
+
+José Valim: Yes. We had a few competing language server implementations, and
+
+[00:24:39] they agreed that they should unify and get together. So that was the announcement of the team working on it, and we did some improvements on Elixir itself to make their lives easier. So they are going strong. But curiously enough now—so we have that team,
+
+[00:24:56] and we have now a new implementation of another language server for Elixir, I believe called Expert, but in that case they are taking a completely different approach. So yeah, there is a lot of exploration and activity on
+
+[00:25:11] that side of things as well.
+
+Gavin Henry: And this would be the language server—this is my understanding anyway, so please correct me—where your IDE sends the code to the language server, it replies with suggestions and changes?
+
+José Valim: Yeah, so the Language Server Protocol aims—so before we had the Language Server Protocol,
+
+[00:25:29] you kind of had to do each editor with its own integration for each programming language. So that's an M-per-N problem, right: you have M editors that have N languages, and there's a lot of code for each pair. And then the Language Server Protocol standardizes that.
+
+[00:25:47] The Language Server Protocol: I wait to say, hey, on this file here, on this column, on this line, when the user mouses over, we want to show like, I don't know, completion, hover, suggestion—that becomes an entry in the Language Server Protocol, and then the languages just need to implement this protocol,
+
+[00:26:06] and that's going to work across a bunch of different editors.
+
+Gavin Henry: Yeah, I remember everyone in the programming world was adding LSP, weren't they, a couple years ago. Cool, thank you. So is there any particular syntax or standard library updates that you remember of note that you'd like to mention?
+
+José Valim: [00:26:24] I mean there are likely some, but none come to mind at the moment. I think that's just the main grind of keeping a programming language going, isn't it—the same tax.
+
+[00:26:43] Yeah, in my head all those things are very blurry. I can tell you which version this thing is added—the versions all get blurry in my head, especially because I always use the main, the latest version, the one that is on my machine, the development branch, always. I never use one particular version, which makes it even harder
+
+[00:26:59] for me to pin anything at all.
+
+Gavin Henry: Yeah—what does that add a ton of weight for stability, if you're using the development branch all the time, doesn't it?
+
+José Valim: Yeah. Every project—I mean we work on projects at my company and everything—I'm always on the dev branch, so if there is a bug I can always catch it quite early.
+
+Gavin Henry: And when you deploy things you just go to the latest release?
+
+José Valim: [00:27:17] Yeah, no—so I don't impose that insanity on my coworkers. So we still have, you know, CI going to a particular version, and if my coworkers don't want to run main, there is a version that we pin.
+
+[00:27:33] So this also helps, because if things pass on my machine and then I push to CI and something breaks, that's also a divergence—maybe a change of behavior that I need to address. So no, I'm not deploying latest, but for development, yeah.
+
+Gavin Henry: [00:27:49] How much of this Elixir is on your plate? You know, say you said, "Oh I want to go away for three months"—it's pretty autonomous now, isn't it?
+
+José Valim: Surprisingly, things have not—well, maybe not surprisingly—things have changed a lot right because of AI.
+
+[00:28:05] I mean I still think me taking holidays for three months would be completely fine. There's a team behind the language; it's very stable; releases every six months. So I think we have plenty of space to deal with those things. But I think the biggest thing is just AI now, right? So historically the issue tracker—
+
+[00:28:25] so if you go today, if you go right now as we are recording, we have 22 open issues, about five pull requests open, which is really, really, really great for software at this scale of Elixir. So we have always been very active on maintaining the project.
+
+[00:28:43] Right, but with AI, there is definitely more work now, because there is the security vulnerabilities angle; there are now people using coding agents to find opportunities for performance improvements or for finding bugs.
+
+[00:29:00] So there's definitely more activity now. So I think right now if I leave for three months, or let's say the whole team leaves for three months, issues are going to pile up very quickly. But that's because we also hold ourselves to a very high standard when it comes to the issue tracker and being up to date.
+
+[00:29:17] On top of everything, like last week I got a report from someone with several entries, and I think it led to about 50 fixes in Elixir—not security related, just "oh, there is this bug in this very specific scenario," and so on.
+
+[00:29:34] So there is definitely more work happening right now, but I'm hoping this is transient and we'll be able to restabilize within the next six to 12 months.
+
+Gavin Henry: Yeah, I think the general feeling in the open source community anyway—
+
+[00:29:50] the peak is coming for all these reports. I followed Daniel too from the curl project, and just the sheer volume of security reports. And I've had one myself the other day for my small telecoms open source project about an old check that was missing from a bit of C code that I had.
+
+[00:30:09] But it ballooned into this whole security report and a CVE request, and it was like, it's just a null check, you know, but it actually did crash something. But that was pure AI—the pull request came from AI, the person speaking to me was using AI to write the emails. You know, so just you know yourself and Daniel saying,
+
+[00:30:29] if you get an email from an AI system, an agent, or a pull request, there's so much text to read because it just goes on and on and on. So most of the time spent I think today is just wading through this stuff.
+
+José Valim: Yeah, we have been very lucky that I think the majority of the reports that we get—so we have the Erlang Ecosystem Foundation—
+
+[00:30:49] they have been really helpful in going through those reports and making sure they are sensible, they are not spam. And I think the community has been mindful—like we are all learning how to use those tools, but many of the pitfalls are very apparent.
+
+[00:31:06] So the community has been very mindful. But at the same time, the rate where I am blocking people from organizations and repositories has also increased a lot. We had someone sending a bunch of security reports to Livebook, and the rate was atrocious—like they sent about almost 20,
+
+[00:31:26] and I think three were actual vulnerabilities but small ones, and that's a very bad rate, right? It's almost spam at this level. And the funny thing is that I blocked them, and then I'm pretty sure it was all agent, it was all automated.
+
+[00:31:42] Then the agent started sending emails—it was like, I could not open up issues anymore, maybe GitHub is down, so I'm sending this through email.
+
+Gavin Henry: Yeah, I think I saw the curl project opted to make all the security reports public that aren't deemed high,
+
+[00:31:59] just for the volume as well. So there is progress being made across the community. All right—let me move us on to the big meaty part of the show. So the last bullet point of that section is called the gradual type system, but we might as well just jump into types again like we did at the start. So Elixir 1.20—
+
+[00:32:15] I think we're at 1.20.4 now—and types. So what did Elixir 1.20 bring to us in June this year that made you write a big blog post?
+
+José Valim: Yeah, so as I said, our big challenge is
+
+[00:32:32] finding a type system that supports most of Elixir constructs, right? Because we don't want to add types and force rewrite. We have software that we have written—in the Erlang case often written for decades—
+
+[00:32:48] and it works. We have proved it should be correct through a bunch of other techniques: through tests, through model checkers. And we don't want a type system that now is going to be like, no, you cannot write that because the type system is not expressive enough
+
+[00:33:04] to understand those language constructs. Right? So the one thing is that all type systems reject valid programs—that's something that all type systems do. When there's a program where that should work, the type system cannot understand it, cannot prove that thing should be correct, and so the types say no, you cannot write that, even though for all intents and purposes it should work.
+
+[00:33:23] So we want to minimize that for Elixir.
+
+Gavin Henry: Hold on a second—give me an example of it. I'm a bit lost. So you want to take your existing program, flick a switch, and it still works?
+
+José Valim: Yes. So what a type system is going to do is that it's going to prove some properties of your program.
+
+[00:33:40] And in order to prove those properties, it needs to understand—it needs to capture everything that program does. It needs to understand those constructs. And when you have existing languages that you know without type systems—so they are dynamic languages—
+
+[00:33:55] they tend to be more expressive. So anyone that jumps between a dynamic and a static language, you know you can use—so for example, one of the things is: so many type systems don't have unions, or they have unions, but the unions
+
+[00:34:12] are discriminated. So for example, if you get Rust for example, you have the Result type, and I think the Result type is Ok or Error in Rust, or Option is Some or None. Let's go with Option, right? So you have the Option type, and that's
+
+[00:34:28] a discriminated union between Some and None. But if I want to create—and then you have the Result type as well—I cannot union those. Like you just say, oh, this function is going to accept a Result or Option.
+
+[00:34:44] Now I need to create a separate type. If I need, for example, if I want to extend Option to have a third possibility between Some and None, I cannot do that, right? So far so good on the unions example in Rust.
+
+[00:34:59] Okay, but if you take Python, right—like in Python, you can have a function where you're passing an integer, and now you're like, hey, I'm going to pass a string as well to that function, and then you change your Python code to maybe check what is the type of that object. Or in JavaScript, and you can create
+
+[00:35:15] unions of whatever existing object, right? You don't have to structure them using existing unions. Right? So this is an example, for example, of—because Elixir is dynamic, we do that all the time. Like so we have some functions that
+
+[00:35:32] accept integer in one clause and booleans in another. So I need a type system that can represent those arbitrary unions. If I pick a type system that does not allow me to do that, then it basically breaks all the Elixir code
+
+[00:35:48] that has functions that want to work with different types. So that's one example of why I need a type system that can express those properties. Another one, for example, is maps and dictionaries, right? So going through the same examples of unions, right?
+
+[00:36:04] Like in Python, I believe, or in Elixir, you can create a dictionary, you can create a map, and you can kind of put almost everything as a key in that dictionary or as a value, right? And once again you can create arbitrary unions, so you can say, look, the key
+
+[00:36:20] can be integer or a string, right? We cannot do the same type of things in most static type systems. So those are examples of the existing idioms in the language and how we need to find a type system that supports those.
+
+Gavin Henry: [00:36:37] Yeah, because depending on the type of data you're processing, it might not fit that shape so you can't static-type it, and some types might not be able to be extended, so you can't just create a simple struct where one bit of it is a certain type and then the other one may or may not be another type.
+
+José Valim: [00:36:55] Yeah, and that's like—so for example, if you watch Rich Hickey's presentation, I believe that's one of his main criticisms of how—and to be clear, I'm saying static typing in general; there are typing disciplines that allow us to express those things.
+
+[00:37:13] So when I'm saying about typing, think about mainstream type systems, right? That's what I mean, right? So for most mainstream type systems the things that I'm saying are true. And so Rich, when he's talking about types, that's one of his
+
+[00:37:30] criticisms, for example, right? Because we add types to a system—like can say, oh we are using the Option type here. So imagine I do—you launch a library—I'm actually going to tell you a true story. So as part of the whole Elixir for machine learning effort,
+
+[00:37:45] there is this Arrow standard, Apache Arrow, which is a standard for exchanging data between languages and between systems. And the standard—I think the implementation provided by the developers of this standard is in C—
+
+[00:38:01] and there is a wrapper on the C library in Rust. Okay? So if you're sending data around, you think about database data—so one of the things that you send when you do a query in the database, you get a result set; the result set has columns and columns have names, right? So all this is good.
+
+[00:38:21] And in the standard they define—in the C standard, it is there that the column name can be a string or null, okay? In C it can be a string or null. So when they did the Rust binding, they did so—in Rust we would have modeled that as potentially the Option type.
+
+[00:38:39] So it's None if it's null, and then Some binary if it's a string. And for some reason when they were modeling the Rust library, they didn't see it could potentially be null, so they modeled it just as a string—so the column name type is a string.
+
+[00:38:56] And this library got used by several other projects like foundational libraries, but they have a bug in the specification. So I found this bug while I was working on it, because one of the databases that I was integrating with was sending null column names.
+
+[00:39:12] And I reported to the Rust library and they were like, yes, this is a bug, but we can't fix this because if we fix this, we have to change the type of column name, and this is going to literally break the whole ecosystem, right? Everybody that is
+
+[00:39:29] doing anything with the column name—the type changes, now they have to check for the Option, and it's not just going to compile, right? So we have to force all the libraries that consume this to update, and you know some libraries they're not going to update, so it basically causes a rift.
+
+[00:39:47] So there's this irony where we often—so again, we're talking about mainstream type systems—where we're like, oh, it helps you make your software easier when you want to change your software, it gives you more confidence, but at the same time it makes your software more rigid
+
+José Valim: [00:40:05] and makes it harder to evolve in cases like that, right? And again it goes back to what I was saying: that I have been talking a lot about types, that I have been implementing types for Elixir, but at the same time sometimes I'm very critical about them, because sometimes they make things actually harder to change and harder to evolve.
+
+Gavin Henry: [00:40:23] Sorry, that was a tangent.
+
+José Valim: No, that was perfect.
+
+Gavin Henry: The type system, when you come into any language that's strongly typed or statically typed, it forces you to think up front a lot harder, you know, and there are ways to write, for example, Rust without thinking about that too much,
+
+[00:40:41] and other ways in other languages. So that has led you on to gradually typed, doesn't it—so not statically typed?
+
+José Valim: Yeah, it's part of the reason, because you're not inventing Elixir today—you've got existing Elixir out there—so you can't just say, hey, by the way—
+
+[00:40:58] So going back to Elixir, right—like so in Elixir, if I have a function today that accepts integers and I want to change that function to accept strings, we can do that. So we need a type system that supports it. And I found—so we were talking about intersection types—and then I eventually found set-theoretic type systems.
+
+[00:41:18] When I found set-theoretic type systems, it felt that with them I could model a lot of Elixir semantics, right? So this is great. It means that if we start using that to type Elixir, when you feel like there is a mismatch—there's this impedance mismatch between the types—
+
+[00:41:37] a bunch of the idioms that we write today we are going to be able to translate them.
+
+Gavin Henry: Could you just say what type system that was again?
+
+José Valim: Set-theoretic type systems. Yeah, so I just gave a talk at Code BEAM in Europe and also at ElixirConf called "Set-Theoretic Types from Scratch,"
+
+[00:41:57] where I literally live-code a very lightweight implementation of set-theoretic types. So if you are interested in how does this work and what does it mean, I recommend checking out those presentations.
+
+Gavin Henry: Perfect. I've actually got a lot of links to get off you already. We need to get that Rich Hickey talk link, we need to get the Apache Arrow project and all the other websites.
+
+[00:42:21] You're gonna get hit by me after this—just send me those short descriptions. And so that's a good thought that explains about it.
+
+José Valim: So that was one of the bigger lucks, because you know we want to be able to model as much as we can. And I was able to partner with Giuseppe Castagna, who is a researcher on set-theoretic types, and he has been
+
+[00:42:40] publishing papers on these for decades—a very known and respected researcher. So we got a PhD student—because now we have Elixir, we have an existing language, we have an existing type system—so we had Guillaume, a PhD student, to translate the semantics, to map the Elixir semantics to the types,
+
+[00:42:59] so we can implement them, right? But as I was saying, even if we get a very good type system that maps a lot of Elixir, we are not going to be able to map everything. Ideally we would map everything, but that's not true, that's not feasible. So
+
+[00:43:16] in my mind, I like we should be able to map like 95% of the language or something like that.
+
+Gavin Henry: So what do you mean by map? Do you mean so that—story like, well, we have the language idioms—can the type system understand them, or will the type system say that they cannot understand it? Yeah, because you've got existing idioms like you said of this is how you do this in Elixir, but it might not fit types.
+
+José Valim: [00:43:39] Yeah, so we want to do as much as we possibly can. We're not going to be able to do it all, right? And the other thing though is that we are still developing the type system, right? So there are things that we know—like, oh, we are literally writing papers on how to deal with that particular construct—
+
+[00:43:55] but we haven't implemented it yet. So how can we balance all those things? So I say jokingly that we have like a gradual gradual type system. I say gradual twice because what we are doing is that we start with a gradual type system, so it's not fully static. So basically the goal of the gradual type system is that
+
+[00:44:14] we can represent the dynamism of the code. And our gradual type system is implemented in a way that's very different from how TypeScript works—even though TypeScript is going to be the main reference. The way we do gradual types means that they can be refined and then they can still be used for finding certain bugs in your codebase.
+
+Gavin Henry: [00:44:35] Most—odd—so let me do a parenthesis here and explain this again. Yeah, I think we need to define what types we have and what they look like, because we haven't actually done that.
+
+José Valim: Yeah, it's starting to get too abstract, and I don't think there is an easy way out, so I'm going to give an example.
+
+[00:44:51] So in most gradual type languages—mainstream gradual type languages—so for example TypeScript, when we have the dynamic type: so there is the thing called the dynamic type, which sometimes is called dynamic, sometimes it's called any. It's kind of a black box. So if you say, look, this argument here, the type is any,
+
+[00:45:08] and then in the same function you use it as an integer—like maybe you divide that thing by something else—and then you use it as a string, you call a function on it—most type systems they'll be like, oh, it's any and it's a black box, anything goes.
+
+[00:45:24] Even in the same function you can use it in very clearly inconsistent ways, and those type systems are going to accept it. Our gradual types, they can be refined—I'm going to leave it at that. So basically the way—the presentations I mentioned—
+
+[00:45:40] they are going to jump more into this, but the idea is that our gradual type is not this black hole as it's used. The program keeps being refined and it can find certain bugs in your codebase. So if there's something that it knows is always going to fail, it's going to tell you about it.
+
+Gavin Henry: So what would it look like if I were to define a value,
+
+[00:46:03] and it equals dynamic(something)—that's how you define it, is that correct?
+
+José Valim: Yeah. So in Elixir, we don't have type signatures yet, but our dynamic types can be refined exactly like that. So you can say, oh, this is a dynamic type,
+
+[00:46:19] but I know it's going to be a float or a binary. So if I try to use it in a place that expects a list, it's still going to crash. So that's the idea behind our gradual types. So I feel I'm going deep in the hole here, so I'm going to wrap this up. So what we have done is that we got set-theoretic types.
+
+[00:46:40] In particular we adopted gradual set-theoretic types, and we have modeled all the Elixir language constructs and implemented that in the type system. So when you are on Elixir 1.20 and you compile your code today, the type system is going through all your code and it's finding bugs.
+
+[00:46:58] That is—unless it's a bug in the type system, but the huge majority of the reports you're going to get is that it is definitely a bug in your codebase. It's either a bug or it's dead code. So that's the deal that you are getting with Elixir 1.20, right? So it's a gradual set-theoretic type system
+
+[00:47:17] that is going to tell you: look, this codebase has—if it emits a warning, that thing is a bug for sure. What is in the future for us is, as we continue refining and improving the type system—so that's so we are gradually implementing a gradual set-theoretic type system—we are going to keep on finding more bugs. And when we get to a point where we can type
+
+[00:47:38] 95% of the language, we are going to add actual type signatures. And when you put that type signature, if that type signature doesn't have a dynamic on it, it's going to behave as a static type system. So that's the whole summary of what is happening there.
+
+Gavin Henry: [00:47:55] Perfect. That's what I was going to ask, because we keep mentioning Rust—how in Elixir with the type system, how would you define that that function returns another function—that would be your type signature, wouldn't it, for your function soon?
+
+José Valim: Yeah, so eventually we are going to get to function signatures and being able to
+
+[00:48:10] type them, and that's going to behave—if you don't put dynamic in there—as a statically typed language, but with a very expressive type system that hopefully will feel right at home for existing Elixir programs and developers.
+
+Gavin Henry: [00:48:25] I guess there's situations in Elixir like there are in JavaScript where depending on how you've created that value and you use it, the result changes on what you're doing on it, and the type system will help catch that. So we hold on a minute—you're doing whatever calculation and it's going to change because it thinks it's a different value now.
+
+José Valim: [00:48:45] Yeah, so that's something that comes with inference, right? So if you have type inference and then you change how the program works—because the way, as we are saying, we have unions of types, so a method or a function can return integer or a string, right, but maybe it returns integers only when the argument is a specific argument.
+
+[00:49:07] So you know, the type system needs to understand all those constructs. So if the type system can understand all of it, it will be smart enough to say, oh, when you give this particular argument, I know that you return an integer, and for this particular argument, I know it returns a binary—so the type system can be precise and tell exactly what it is.
+
+[00:49:25] But if the type system cannot capture everything, it's just going to say, oh, for all of the arguments, I return integer or binary, so now the caller needs to deal with both possibilities. And I also gave a talk about this called "Precision in Type System Design" at ElixirConf this year, exactly exploring like why—
+
+[00:49:47] saying like, oh, what if we make the type system like the smartest type system in the world, right—like very expressive, it can capture everything—you may feel that that's a goal you want to have, but that actually comes with tradeoffs on performance, ergonomics, right? So it is—
+
+[00:50:02] like implementing a type system—it is balancing, like juggling all those balls, you know, and making the tradeoffs that you believe is going to suit the language in the way you want.
+
+Gavin Henry: Perfect. Thank you. So I think we've covered all the bullet points that I haven't got to yet, but I'm just gonna summarize them here. So we've covered what is a gradually typed language.
+
+[00:50:23] We don't have statically typed Elixir yet—we're working towards it. One of my questions is: what types do we have, and we have 95% coverage of existing Elixir idioms—is that correct?
+
+José Valim: Yeah, so I need one clarification on that: that in Elixir 1.20 the type system understands all the data types and understands all the language constructs, right? But
+
+[00:50:45] we can always make them more precise and carry more information about those cases. I will say, depending on the way this function is implemented, we want to be able to carry the relationship between inputs and outputs. So we understand everything, but our work is on how to understand—so we got the width, and now our work is on depth. We want to understand things as much as we can.
+
+Gavin Henry: [00:51:09] So the next one was: do we have type annotations? And I think we do, but we don't have function annotations yet.
+
+José Valim: No. For the current type system, everything is happening behind the scenes, which has been one of the appeals. So you upgrade to Elixir 1.20—
+
+[00:51:25] you don't change any line in your codebase, and we are going to find bugs for free. You literally just update the Elixir version.
+
+Gavin Henry: Yeah, you don't have to define what that type is as you're defining the variable. Yeah, and then in the future we have the annotations and everything else.
+
+[00:51:42] And the dynamic() function is just exactly that—this thing can change. That's what that means?
+
+José Valim: Yeah, and annotating something as dynamic in other languages usually means it's a black hole, nothing checked. And in ours it is like, oh, you don't know what it is, or you specify that you don't know what it is within a range—oh, I know this is going to be float or binary and I'm not sure which—and then we are going to look at violations
+
+[00:52:07] within that boundary that we specified, right? So we can still find bugs even if you use dynamic, while most other type systems they don't do that.
+
+Gavin Henry: Isn't dynamic just an escape hatch to make it be a dynamic language again?
+
+José Valim: Yes and no. So dynamic means—so we can go back a little bit to unions, right?
+
+[00:52:25] If you have a union—so imagine that you have in your program you say, look, this can be integer or float—everywhere where you pass that type would pass. Like so imagine that you have an argument that says it's integer or float, and now you are calling another method or function—you need to prove,
+
+[00:52:43] in a static type system, that anything you call with that can handle both integer or float. And if you cannot handle both integer or float, it's going to emit a type violation, right? So this can lead to some—the precision—I'll have a link for the "Precision in Type System Design" because it goes into this—but the static type system requires you to prove that it can handle all the values.
+
+[00:53:06] And the dynamic in our case—it's basically you have to prove that you can deal with at least one of the values. And why do we do that? Because sometimes those values are refined at runtime, right? So yes, dynamic is a way to say, look, you know at runtime I'm sure it's those two types, but I cannot statically know
+
+[00:53:26] which one it is, so I don't want to enforce it to be both. So yes, it's pushing things to runtime, but there's a lot of nuance in there.
+
+Gavin Henry: Perfect. I think I understand that. My next question is: what are type guards? But I don't know if we have enough time to explore that. It's pretty simple to explain, isn't it?
+
+José Valim: [00:53:44] So it depends on what you mean by type guards. I think in the context of the Elixir type system, one of the things that we do is that we have pattern matching and we have guards, and what we do is that we run our type checker for those to raise type information
+
+[00:53:59] from your programs. So this is all part of this work I'm saying—like, look, we literally have a type system that tries to get as much information as you can from your codebase to give you bugs—things that are certain bugs—and one of the places we get those informations from are from patterns and guards.
+
+Gavin Henry: Yeah, that's how I understood what you're talking about in the blog post. That's good.
+
+[00:54:22] So a couple more questions and then we wrap up. So one of my questions was: how do we get started with types? We don't need to do anything—we just need to get onto Elixir 1.20 and go from there—is that correct?
+
+José Valim: Yes.
+
+Gavin Henry: And are there some nice examples we can read about?
+
+José Valim: [00:54:37] I think in the blog posts we have examples of it finding bugs in projects like Phoenix, LiveView, even in the type system itself. So there are examples around—yeah, the announcements share some of those.
+
+Gavin Henry: Yeah, I'll put that link in the show notes too.
+
+José Valim: [00:54:54] And I think most people who have migrated—at ElixirConf, I asked, I believe during my presentation, if the type system had found bugs, and we had a really good show of hands in there. So I think most people are experiencing—
+
+[00:55:10] even in the current version, which we are constantly working on—bugs are being found. About a couple months ago we had, for the first time, the type system was able to—as I was working on it—it was able to find a bug in the type system implementation itself. So that's always really nice, but it comes full circle.
+
+Gavin Henry: [00:55:27] Yeah, it starts fixing itself. Yeah, I just double-checking—I'm on Elixir 1.19.6, so I'll bite the bullet, whatever you say, and get on that in the next couple of weeks. I think that's the last question—maybe one more. How do types help with the new developer tools out there
+
+[00:55:44] that are powered by AI or agents? Do they know about this yet—have they ingested all of the type system in the docs?
+
+José Valim: I don't know about the models, because they don't have type signatures right now. The agents are in the same situation as humans in the sense that they don't have to learn anything, they don't have to do anything, and then they get warnings in the terminal that they fix.
+
+Gavin Henry: [00:56:04] What a sentence that is—that question—the agents don't have to—I mean, what a time to be in when we're using the word agents. It's so crazy.
+
+José Valim: Yeah, especially they don't have to learn anything. Everyone that watched The Matrix in 1999—because I'm an old guy—it's just like, yeah, the agents are fine.
+
+[00:56:22] Yeah, but you know, I have been publishing—as we could see from these—I have been publishing a lot of materials, a lot of doing talks, writing. And even before you can write types, we have a section in the documentation about gradual set-theoretic types and how they work. So I'm hoping that by the time—and you know the set-theoretic
+
+[00:56:40] types literature is quite well established—so I'm hoping that by the time when we add type signatures, it will be a smooth transition for everybody, right—humans, agents—because part of my work is exactly talking about those things and making sure that people understand the tradeoffs, the bugs that they're going to find.
+
+[00:57:01] I think I can wrap this up to the beginning of the conversation, which is, you know, like I tell people: look, if you—we are adding—Elixir is finding bugs everywhere with the new type system and it's improving every version, but like,
+
+[00:57:16] very, very, very rarely is it used to remove tests. Like it finds something and my conclusion is like, oh, I can remove tests now. So I tell people: look, if when we add types you say like, if you think that oh you can write fewer tests now, you're going to have worse software.
+
+[00:57:33] And it's not because about the Elixir type system, right—it's just in general, right? So that's what I tell people: look, we're going to have types, but that doesn't mean you have to write fewer tests, because tests are going to exercise your program in ways that types are not going to exercise. I don't want to hear people saying like, oh now that we have types,
+
+[00:57:49] we can write less documentation. I don't think it works like that. We still need to keep our very high standards for documentation.
+
+Gavin Henry: I think we've done a great job of covering Elixir 1.20 and types. There's going to be a lot of links in the show notes, listeners, so feel free to explore anything there.
+
+[00:58:06] A lot of homework, yeah—and just roll up your sleeves and switch to 1.20 and see what happens. There's a question I always like to ask my guests: if there's one thing you'd like a software engineer to remember from our show, what would you like it to be?
+
+José Valim: I'm not going to say two things. One
+
+[00:58:21] is that you give Elixir a try. I really stand by—and if you talk by what I said, and if you talk to people who learned it, I think many of them are going to confirm that it's going to change different ways you can approach a problem as a software engineer, which I think is very valuable. And the other one, wrapping up with this whole AI conversation, is:
+
+[00:58:40] I think it is very clear that, you know, when you're working on a problem, and many of the different problems that we tackle on the day-to-day are, in the long term, a mixture of tradeoffs, right? And we still need to be responsible to understand those tradeoffs and how they are going to impact our software, our decisions, in the short term and in the long term. And we need to keep our
+
+[00:59:04] teeth sharp, I guess. And when it comes to those problems, if we are just delegating those decisions to AI—to coding agents, right—we don't really reason about the tradeoffs. Sometimes the agent doesn't reason about them either. And then we don't understand how the different parts of our system connect and what that means for the long term of software development.
+
+Gavin Henry: [00:59:27] Thank you. Is there anything we missed that you'd like to mention, and what's next for you?
+
+José Valim: Yeah, so I guess—what's next—the type system is going to be still the next several years of my life, which I'm not complaining. I'm enjoying. I don't think I have learned this much since—
+
+Gavin Henry: That's what I was going to say—you've been learning so much every day.
+
+José Valim: [00:59:46] Things you never wanted to learn, potentially. Yeah, so it has been fun. And I think there are tons we didn't talk about, especially we just hinted now at the end about the impact of AI on the day-to-day. But I didn't know—
+
+Gavin Henry: It's the Phoenix project, or shipping an agent—and you're working on an AI thing, aren't you?
+
+José Valim: [01:00:05] Yeah, I'm working—there is a product people can research called Tidewave, which is about a more integrated developer experience when it comes to building web applications. But yeah, we can come back to it later, especially because in six months from now everything will have changed anyway, I suppose.
+
+Gavin Henry: So it can be a future conversation. I look forward to getting you on hopefully sooner than three years.
+
+[01:00:28] The way things go, so much will happen. Where can people connect with you?
+
+José Valim: GitHub mostly, email, through the Elixir blog and the Dashbit blog—the different places I post. I think those are the best ways.
+
+Gavin Henry: Yeah. Yeah, you're one of the most open project founders and adoption—I forget the name—adoption officers out there in my experience. So thank you for that.
+
+José Valim: Thank you.
+
+Gavin Henry: [01:00:49] I say thank you for coming on the show. It's been a real pleasure. This is Gavin Henry for Software Engineering Radio.
+
+Announcer: [01:01:06] Visit se-radio.net to provide feedback. You can comment on each episode on the website or reach us on LinkedIn, Facebook, Twitter, or our Slack channel. You can email us at team@se-radio.net.
+
+[01:01:25] This and all other episodes of SE Radio are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 2.5. Thanks for listening.
