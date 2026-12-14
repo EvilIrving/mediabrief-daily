@@ -325,6 +325,32 @@
   "added_at": "2026-12-11T07:26+08:00"
  },
  {
+  "id": "cur-46e8f7dd82c6",
+  "kind": "curated",
+  "type": "article",
+  "source": "NAVER D2",
+  "title": "에이전트, 개념부터 같이 정리해봐요 - 워크플로와 하네스, 도구",
+  "link": "https://d2.naver.com/helloworld/3643442",
+  "date": "2026-12-08T15:18+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-46e8f7dd82c6.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-46e8f7dd82c6.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-46e8f7dd82c6.orig.txt"
+   }
+  ],
+  "title_zh": "Agent，让我们从概念开始一起梳理一下——工作流、Harness 和工具。",
+  "added_at": "2026-12-14T14:52+08:00"
+ },
+ {
   "id": "cur-c24a355f97c9",
   "kind": "curated",
   "type": "article",
