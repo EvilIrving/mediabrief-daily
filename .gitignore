@@ -1,0 +1,18 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+
+
+# 本机 Agent 工具状态与工作记录（不进版本库）
+.agents/
+.claude/
+.codex/
+.cursor/
+.pi/
+.grok/
+.opencode/
+.impeccable/
+.windsurf/
+decisions.tsv
