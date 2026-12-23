@@ -1,5 +1,72 @@
 [
  {
+  "id": "2135050853451178475",
+  "kind": "summary",
+  "source": "YouTube 总结",
+  "title": "2135050853451178475",
+  "link": "要让 AI 智能体 24 小时不间断地工作，关键在于把高目标的提示词与可执行的证明结合起来，让多个智能体以只交接代码产物的方式接力，把运行环境搬到云端或常开机，把大部分推理交给便宜模型和本地模型，用低延迟语音层下达指令，并把不可逆操作集中到一个决策收件箱里由人审批。Avid（@Av1dlive）的这篇指南把这套做法分成七个部分，每部分附带可直接使用的提示词、配置或命令。",
+  "date": "2026-12-23T11:07",
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/2135050853451178475.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/2135050853451178475.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/2135050853451178475.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-23T11:12+08:00"
+ },
+ {
+  "id": "cx-281-myanmar-armed-groups",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "连载｜缅北“民地武”的来时路①：从军区到特区武装",
+  "link": "https://china.caixin.com/2026-12-22/102517766.html",
+  "date": "2026-12-22",
+  "author": "覃建行",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-281-myanmar-armed-groups.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-281-myanmar-armed-groups.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-23T11:12+08:00"
+ },
+ {
+  "id": "cx-282-leniency-criminal-policy",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "田文昌：宽严相济刑事政策的价值内核与实现路径",
+  "link": "https://opinion.caixin.com/2026-12-22/102517758.html",
+  "date": "2026-12-22",
+  "author": "田文昌",
+  "issue": "观点频道",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-282-leniency-criminal-policy.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-282-leniency-criminal-policy.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-23T11:12+08:00"
+ },
+ {
   "id": "cx-278-benin-bronzes",
   "kind": "curated",
   "type": "caixin",

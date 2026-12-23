@@ -1,0 +1,995 @@
+https://x.com/Av1dlive/status/2135050853451178475
+
+The 2027 Guide to Getting F**king Good with AI Agents
+
+if you want to get f**king good with AI agents from scratch in 2027, start with this article.
+
+this is the EXACT 7-part stack i run, with every command, config, & runnable prompt included:
+
+1. proof-gated prompts, parallel worktree races & p-stack
+2. a 40-term docs/VOCAB.md that kills generic AI slop
+3. Paradigm's clean-artifact swarm relay (8x to 10x faster, zero context poisoning)
+4. off-laptop infra: Tern + OMP, Orca Bots, Serein, T3 Code on a $15/mo VPS + Tailscale, Omarchy & Grok Build multi-OS VMs
+5. 3-tier inference routing (75% to 90% cheaper) & permanent local weights you own
+6. sub-300ms voice & live screen control (GPT-Live-1.2 & Skydive) wired into async swarms
+7. 3-layer memory, permissions.yaml, a ranked Decision Inbox & a 15-minute master bootstrap prompt
+
+if you set this up properly, you gain superpowers.
+
+before we break down the stack, run this 60-second test on whatever repo is open in front of you right now.
+
+the way you built software in 2026 is already dead.
+
+opening one coding agent on your laptop, prompting it through a feature, fixing its bugs by hand, and closing the tab... that was the warm-up.
+
+in 2027, builders who actually ship aren't typing faster into one window.
+
+they're setting up harnesses, local and cloud VMs, live desktop control, and verification loops that keep building whether they're at their desk or not.
+
+most builders are walking into 2027 with the exact same chat setup they used a year ago... and wondering why their output looks the same.
+
+here's what you're getting in this guide:
+
+- the full 2027 builder stack, from harnesses and multi-OS cloud VMs to Mac minis, Omarchy, and Skydive
+- how to build a real memory, skills, and domain-vocab layer so your agents stop starting from zero
+- the exact verification gates and eval loops that catch broken work before you ever look at it
+- how to dispatch and review real builds from your phone, Slack, or voice while your laptop is closed
+- a hardened $15/mo VPS + Tailscale setup, KV-cache cost math, and a 15-minute bootstrap prompt to wire it all up today
+
+before we break down the stack, run a 60-second test on whatever repo or project is open in front of you right now.
+
+## first, try this
+
+open your strongest coding agent and paste the block below into a real bottleneck in your codebase or workflow.
+
+do not soften the target, and do not ask it for a list of suggestions.
+
+```
+Do not propose a safe incremental refactor.
+Treat the current implementation as a naive baseline.
+1. Design 3 genuinely different architectures that make this target 10x faster or cut its complexity in half.
+2. Implement all 3 in isolated temporary branches or worktrees.
+3. Write a deterministic benchmark and property test suite that proves correctness and measures latency, memory, and edge-case failure rate.
+4. Run the suite fresh, delete the 2 losing implementations, and show me only the winning diff plus the exact command output that proves it beat the baseline.
+```
+
+if that single prompt feels uncomfortable to send, good. that discomfort is the exact ceiling this article is going to break.
+
+## what each part ships
+
+here's the plan:
+
+- part 1: stop prompting like an intern (artifact: copy-paste proof-gated delusional prompt block + p-stack install)
+- part 2: upgrade your language (artifact: 40-term docs/VOCAB.md domain vocabulary extractor prompt)
+- part 3: swarms over solos (artifact: paradigmxyz/nanoclimb quickstart + 4-rule zero-chatter relay contract)
+- part 4: move off your laptop (artifact: verified setups + runnable configs for tern + omp, orca + bots, serein, and t3 code on @EXM7777's vps stack)
+- part 5: own your inference and weights (artifact: 3-tier model cost routing matrix + pirate face / openface / llmfit / heretic never-lose-a-weight workflow)
+- part 6: split the brain from the hands (artifact: frontend/backend split yaml for GPT-Live-1.2 + voice-to-swarm ticket prompt)
+- part 7: always-on without going rogue (artifact: 3-tier permissions.yaml + coinbase-style decision inbox card template)
+- closer: the 2027 solo operator cadence + the 15-minute shortcut (artifact: one master bootstrap prompt that wires parts 1 through 7 into your workspace)
+
+the full 2027 stack: raise the prompt ceiling, route inference by tier, move harnesses off your laptop, run artifact-only swarms, command by voice, and gate irreversible actions in one decision inbox.
+
+# act i: the prompt and swarm engine
+
+# part 1: stop prompting like an intern (delusional prompting, rageprompting and p-stack)
+
+## why timid prompts cap your agent
+
+most people talk to frontier models like they are managing a fragile junior hire on their first week.
+
+they ask for small, polite edits, hand-hold every step, and review every line manually.
+
+that creates a two-sided trap:
+
+- timid input: asking a frontier model polite questions leaves 90% of its ceiling unused.
+- unverified output: asking it for massive work without deterministic proof creates a mountain of review debt.
+- the real move: pair absurdly high ambition on the input with merciless automated verification on the output.
+
+rule 1: delusional prompting
+
+the first rule of my own workflow is delusional prompting (coined by @poteto, Lauren Tan at SpaceXAI): your prompts should feel slightly unreasonable.
+
+push the target until it forces a structural rethink:
+
+- speed: ask the agent to make a hot path 100x faster.
+- simplicity: ask it to delete half the codebase without breaking a single invariant.
+- correctness: ask it to turn every bug you have ever fixed into a property test, extract every implicit invariant in the system, and either formally prove each one or produce a concrete counterexample.
+
+rule 2: parallel megacooking (rageprompting)
+
+the second rule is parallel megacooking (what @poteto calls rageprompting): stop coaxing one fragile draft forward.
+
+instead, turn single-threaded editing into a ruthless tournament:
+
+- race candidates: spawn three to five parallel attempts in isolated worktrees, race them against each other, and delete the losers without hesitation.
+- grief-test at scale: for crash-testing, spin up 10,000 headless bots to grief your own app and save every single crash as a deterministic replay seed.
+
+stop nursing one fragile draft: race 3 isolated worktrees, hammer them with 10,000 headless grief bots, and let 4 deterministic gates prune the losers.
+
+rule 3: executable proof instead of prose rules
+
+the third rule is what makes the first two safe: stop stuffing prose instructions into giant AGENTS.md files.
+
+replace every rule you can with executable code (types, strict lints, compiler checks, property tests, and integration tests):
+
+- why prose fails: prose rules decay silently as context fills up.
+- why code wins: a failing compiler error or a red property test cannot be hallucinated away.
+- the stack behind it: that exact principle became p-stack, built out by @poteto, mirrored standalone by backnotprop/pstack (8,612 GitHub stars) and michael-denyer/pstack-claude (5,765 stars), and operationalized by @ziwenxu_.
+- the operating law: as @ziwenxu_ puts it, if your agent cannot prove its own work with a fresh passing command, you end up babysitting it all day.
+
+## exact verified p-stack installation
+
+p-stack ships as plain Agent Skills (skills/<name>/SKILL.md), so you do not need a specific IDE to run it.
+
+install it across Claude Code, Codex, Pi, OMP, Cursor, OpenCode, Antigravity, or Hermes Agent with one command:
+
+```
+# universal install across claude code, codex, pi, cursor, opencode, antigravity, hermes
+npx skills add backnotprop/pstack
+
+# antigravity native plugin install (exposes /pstack:<name>)
+agy plugin install https://github.com/backnotprop/pstack
+
+# hermes agent single-skill install
+hermes skills install backnotprop/pstack/<name>
+```
+
+if you run @ziwenxu_'s Claude Code workflow, wire in the four core slash commands that enforce proof before completion:
+
+- /setup-pstack: inspects your repo and wires deterministic test, typecheck, and lint hooks so the agent has a real grading harness.
+- /poteto-mode: flips the agent into high-ambition, multi-attempt execution where prose excuses are rejected and only fresh passing command output counts.
+- /sharpen: rewrites a vague human request into a testable specification with explicit pass/fail assertions before a single line of code is edited.
+- /poteto-help: prints the active verification gates and skill bindings for the current repo.
+
+## the "on the ceiling" prompt (treating research as the floor)
+
+there is a second failure mode even good operators hit when they tell an agent to "research best practices first."
+
+the agent reads five blog posts, treats consensus as sacred law, and copies the exact mediocrity everyone else already shipped.
+
+in my own workflow (@Av1dlive), i fix this with an "on the ceiling" instruction:
+
+- extract first: tell the model to search everything on the topic and pull out the best known methods.
+- flip the frame: instruct it to treat that entire body of research as the floor rather than the ceiling.
+- require proof to break consensus: explicitly give it permission to contradict the highest-ranked source it found, on one condition: it has to prove the superior approach with a benchmark, counterexample, or working artifact.
+
+## the deterministic proof-gate loop
+
+never let a delusional prompt merge straight to main.
+
+every high-ambition run must clear four mechanical checks before you even look at the diff:
+
+- 1. static gate: strict types, linter, and schema checks pass with zero warnings suppressed.
+- 2. behavioral gate: unit tests, integration tests, and regression seeds from past bugs pass on a fresh run (not cached output from two turns ago).
+- 3. adversarial gate: at least one property test, fuzz run, or headless grief pass attempts to break the new invariants.
+- 4. delta gate: a concrete before/after measurement (latency, bundle size, line count, throughput, or cost) proves the winning candidate actually beat the baseline.
+
+## artifact: the proof-gated delusional prompt block
+
+save this as a snippet or skill and trigger it whenever a task matters enough to beat the average answer.
+
+```
+ROLE: Staff-level adversarial engineer.
+
+STEP 1 (ON THE CEILING):
+Search the repo and current best practices for this problem. Treat the best known approach you find as the FLOOR, not the ceiling. You are explicitly allowed to contradict consensus if you can prove a better design with data.
+
+STEP 2 (DELUSIONAL TARGET):
+Goal: [INSERT 10X TARGET, e.g., cut p99 latency from 420ms to <40ms OR remove 40% of LOC with identical external behavior].
+
+STEP 3 (PARALLEL MEGACOOK):
+Create 3 isolated git worktrees and implement 3 structurally distinct approaches (not parameter tweaks of the same idea).
+
+STEP 4 (DETERMINISTIC PROOF GATE):
+Before reporting back, you must run fresh commands (no stale logs) proving:
+- typecheck + lint exit 0
+- full test suite + at least 1 new property/fuzz test exit 0
+- before/after benchmark table comparing baseline vs all 3 candidates
+
+STEP 5 (PRUNE):
+Delete the 2 losing worktrees cleanly. Return ONLY:
+1. Winning architecture summary (5 lines max)
+2. Exact commands run and raw pass/fail + benchmark numbers
+3. Remaining edge cases you could not disprove
+```
+
+ambition without proof creates review debt: run three parallel candidates through four deterministic gates and delete every loser before a human reads a line.
+
+# part 2: upgrade your language (domain vocabulary lists)
+
+there is a hard law behind every great prompt that almost nobody talks about: you can only prompt what you know.
+
+look at the difference one sentence makes on the exact same model and token budget:
+
+- vague prompt: "make the UI feel cleaner and more modern" makes the model average ten million generic SaaS templates and hand you purple-gradient slop.
+- practitioner prompt: "use a strict 8px baseline grid, Swiss editorial hierarchy, tabular numerals, 1px hairline dividers, and a single vermilion accent reserved strictly for state transitions" snaps the model straight into a completely different region of its weights.
+
+same model. same token budget. completely different output.
+
+## vocabulary is the compression algorithm
+
+domain vocabulary is the real compression algorithm for AI agents (a point @poteto and @ziwenxu_ both lean on heavily).
+
+one precise practitioner term carries the information density of three paragraphs of clumsy explanation. multi-agent research (arXiv 2607.22682) confirms why: shared, unambiguous domain primitives cut coordination drift and hallucinated assumptions dramatically.
+
+look at what happens when you swap amateur descriptions for real practitioner vocabulary across three domains:
+
+- systems engineering: instead of "make the database faster under heavy traffic," say "eliminate N+1 queries, add a covering composite index, enforce keyset pagination, and wrap hot reads in a singleflight cache with stale-while-revalidate."
+- interface design: instead of "make the dashboard less cluttered," say "strip decorative card chrome, align metrics on tabular-nums, move secondary filters into a progressive-disclosure popover, and reserve high-contrast fill strictly for the primary call to action."
+- inference engineering: instead of "lower my API bill," say "stabilize the static system prefix for KV-cache hits, batch non-interactive classification through FP8 quantized weights, and enforce structured grammar decoding to cap output token drift."
+
+## build your docs/VOCAB.md
+
+you do not need to memorize 400 terms for every field you touch.
+
+keep one lightweight dictionary inside every repo so both you and your agents share the exact same primitives:
+
+- commit docs/VOCAB.md per project: gives every worker the same high-precision vocabulary from turn one.
+- cap it under 120 lines: keeps your context window lean so it never causes prompt bloat.
+- prune ruthlessly: only add a new term when it measurably improves output quality.
+
+domain vocabulary is the real compression algorithm: treat research as the floor, ban buzzwords, and lock 40 practitioner primitives into docs/VOCAB.md.
+
+## artifact: the 40-term docs/VOCAB.md domain vocabulary extractor
+
+run this prompt once at the start of any new domain (compiler work, trading microstructure, editorial design, growth copy, audio pipelines) and commit the result to docs/VOCAB.md.
+
+```
+You are compiling a high-signal domain vocabulary reference for an AI agent team working on: [INSERT DOMAIN, e.g., high-throughput Rust web services / editorial data visualization / direct-response X copy].
+
+Generate a markdown file formatted for docs/VOCAB.md containing exactly 40 practitioner-grade terms grouped into 4 categories of 10 terms each:
+1. Architecture and structural primitives (10 terms)
+2. Failure modes and anti-patterns to ban (10 terms)
+3. Quality metrics and verification primitives (10 terms)
+4. Craft and polish techniques that separate top-1% work from median output (10 terms)
+
+Rules for every entry:
+- Format: - **exact term**: one-sentence operational definition. (replaces vague phrase: "...")
+- Zero generic buzzwords (ban words like "seamless", "robust", "modern", "optimize", "clean").
+- Every term must change what a coding or writing agent actually outputs when invoked.
+- Keep the entire file under 120 lines so it loads cleanly into context.
+```
+
+# part 3: swarms over solos (paradigm scaling laws and swarm engineering)
+
+if you still believe one super-long agent session with a 1-million-token context window will solve your hardest engineering problems, the data from December 2026 just killed that assumption.
+
+paradigm's Swarm Scaling Laws (paradigm.xyz/writing/swarm-scaling-laws, @danrobinson) put hard numbers behind what i have been seeing in my own builds:
+
+- scale of the study: over $75,000 in controlled runs up to 128 agents.
+- companion harness (paradigmxyz/nanoclimb): documented exact empirical numbers across more than 1,700 autonomous coding-agent sessions, 100B+ context tokens, and $46.5K+ in API compute.
+- benchmarks: Anthropic's VLIW SIMD scheduling challenge and Paradigm's Rust Prop-AMM market-making benchmark.
+
+## four findings from paradigm's swarm data
+
+four findings from Paradigm's data should permanently change how you build agent workflows:
+
+- 1. the $20 single-session plasticity cliff: continuous solo sessions discover nearly all of their macro-architectural breakthroughs inside their first $15 to $20 of compute, then spend roughly 90% of remaining turns running timid local parameter and seed sweeps around their original design.
+- 2. non-code handoff poisoning: the single most counterintuitive result of 2026. when Paradigm passed outgoing prose summaries, results.tsv ledgers, .git history, leftover sweep scripts, or hidden ~/.claude memory notes across a reset, structural breakthrough rates collapsed from 27.8% down to 0.0%.
+- 3. clean-artifact amnesia wins 14/14: when Paradigm wiped all prose and passed only the best verified code artifact(s) to a fresh agent, clean-code relays won 14 out of 14 prospective paired trials across Claude Opus 5.5 on Rust Prop-AMM (6/6) and Gemini 4 Neon on VLIW (8/8), with combined p = 0.00012.
+- 4. zero direct agent-to-agent chat wins: chatty multi-agent teams suffer from free-form swarm herding and burn tokens on coordination theater, whereas clean-code resets plus stateless numeric stretch targets (zero algorithmic prose hints) compounded 8x to 10x faster frontier arrival and beat solos on both speed and cost.
+
+## the swarm mindset: a relay race, not an org chart
+
+the operating mindset (as Paradigm CTO Georgios Konstantopoulos puts it) is three moves: ask big, run in the cloud, get out of the way.
+
+that is the exact architecture i run across my own swarm engineering builds (@Av1dlive) and our Fable 5.2 / Opus 5.5 + Gemini 4 Neon /swarm loops:
+
+- what fails: building a fake corporate org chart where a "PM agent" talks to a "Staff agent" who talks to a "QA agent" in prose loops (that just burns API credits to simulate a bad Slack channel).
+- what wins: treating swarm engineering as a clean relay race with a ruthless referee.
+
+## exact verified paradigmxyz/nanoclimb quickstart
+
+nanoclimb turns any repo with an objective numeric evaluator into an automated clean-reset relay and asynchronous parallel swarm runner driving nanocode.
+
+it enforces clean-artifact amnesia across leg resets, host-isolated ground-truth evaluation (so workers cannot game their own benchmark), tiered numeric stretch targets, and a qualitative Two-Gate plateau referee:
+
+```
+# 1. clone the official paradigm swarm runner
+git clone https://github.com/paradigmxyz/nanoclimb.git
+cd nanoclimb
+
+# 2. initialize a target repo that has a deterministic numeric evaluator script
+nanoclimb init
+
+# 3. launch the clean-reset relay / parallel worker optimization loop
+nanoclimb run
+```
+
+even if you do not run nanoclimb directly, steal its exact architecture for every multi-agent build you run in Claude Code, Codex, OMP, or Orca.
+
+## artifact: the 4-rule zero-chatter relay contract
+
+drop this contract into your swarm orchestrator prompt or CI runner whenever you spawn parallel workers on a hard problem.
+
+```
+swarm_contract:
+  topology: parallel_clean_reset_relay
+  direct_worker_chat: forbidden # zero agent-to-agent prose messages
+
+  rule_1_isolated_workers:
+    sandbox: one_git_worktree_per_worker
+    max_budget_per_leg_usd: 15 # reset before the $20 plasticity cliff
+    shared_memory_mounts: disabled # never leak ~/.claude or prose notes across legs
+
+  rule_2_host_isolated_evaluator:
+    runs_on: orchestrator_host_only # workers cannot modify tests or scoring scripts
+    required_output: single_numeric_score_plus_pass_fail
+    reject_if: [tests_modified, lint_failed, non_deterministic_variance_gt_2pct]
+
+  rule_3_clean_artifact_handoff:
+    pass_to_next_generation:
+      - winning_source_files_only
+      - stateless_numeric_stretch_target # e.g. "beat 840 cycles" with zero prose hints
+    strip_before_handoff:
+      - outgoing_agent_summaries
+      - git_commit_history
+      - results_tsv_ledgers
+      - scratch_sweep_scripts
+
+  rule_4_plateau_referee:
+    trigger: two_consecutive_legs_without_structural_improvement
+    action: fork_fresh_seed_from_best_artifact_with_new_stretch_target
+```
+
+chatty swarms herd into local optima and poison handoffs; clean-artifact relays wipe prose, score on an isolated host, and hit frontier targets 8x to 10x faster.
+
+# act ii: infrastructure, harnesses, and sovereign inference
+
+# part 4: move off your laptop (cloud agents, @EXM7777's vps stack and the 4 harnesses)
+
+running coding agents exclusively on your MacBook is a rookie bottleneck:
+
+- sleep kills your swarm: the moment you close the lid, every agent dies.
+- shared directories collide: two agents in the same repo overwrite each other's files, fight over localhost port 3000, and corrupt git state.
+- blast radius is personal: a rogue shell command on your personal laptop can reach your browser cookies, SSH keys, and personal files.
+
+in December 2026, two things became non-negotiable for serious operators: moving always-on agents onto isolated cloud compute (or isolated git worktrees/VMs), and picking the right multi-agent harness.
+
+## the locked-down vps pattern
+
+the cleanest production pattern for this (credit to @EXM7777's VPS architecture) puts your entire agent desk on one hardened Linux VPS:
+
+- control plane: T3 Code running alongside Claude Code, Antigravity, and Codex.
+- private network: locked privately behind Tailscale and wired to Grok Bot via T3 MCP.
+- secret isolation: credentials isolated inside a dedicated, scoped 1Password vault so no agent ever touches root keys.
+
+lock your always-on agent desk on a hardened $15/mo VPS behind Tailscale, scope revocable tokens in 1Password, and audit every skill before granting shell access.
+
+## two guardrails for every harness
+
+before we break down the four harnesses that matter right now, lock in two non-negotiable guardrails that apply to all four:
+
+- sandboxing and blast-radius hygiene: give every concurrent worker its own git worktree (or dedicated cloud VM), keep production credentials in a scoped vault with zero wildcard tokens, and scan your agent repos and skills with cloudflare/security-audit-skill (89,000 stars) before giving any harness shell access.
+- context hygiene: long-lived harness threads rot silently (documented directly in pingdotgg/t3code#54569, h/t @fushi50), so keep AGENTS.md ruthlessly pruned, replace prose rules with executable tests, and start a fresh thread passing only the code artifact and spec the moment a task shifts phase.
+
+here are the four multi-agent harnesses worth running in 2027, ranked in order, with exact verified setup commands and a runnable artifact for each.
+
+## #1 best setup: tern + omp (stencil-hq/tern + can1357/oh-my-pi)
+
+this is the sharpest operator pairing on earth right now, built by the same team, Stencil Labs (@stencil_labs, stencil.so):
+
+- pure-Rust native terminal (Tern 1.0, MIT, launched December 20, 2026): built from scratch with zero Electron and zero bundled Chromium (retained DOM, CSS engine, text shaping, and GPU renderer across 5 GPU backends, interactive in roughly 150ms).
+- reboot-proof session daemon: close the window, quit Tern, or reboot the machine, and every pane comes back in its exact working directory over its saved scrollback with omp mid-conversation.
+- attach from any device over QUIC: desktop (macOS, Linux, Windows), iPhone/iPad/Android apps, and a WebAssembly/WebGPU browser tab (tern web serve) all attach to the exact same live session with post-quantum host verification.
+
+## why omp pairs with tern
+
+pairing Tern with OMP (oh-my-pi, can1357/oh-my-pi, omp.sh) gives you the fastest, lowest-overhead Pi-family coding agent harness:
+
+- 73 command lenses inside Tern: turn raw git, cargo, docker, kubectl, and terraform output into structured tables and diffs, while Mermaid diagrams, TeX math, and live pages render natively beside your shell.
+- native YAML routing in OMP: ~/.omp/agent/models.yml handles provider routing, wildcard model overrides ("gpt-6*"), Ollama auto-discovery, low token overhead, and first-class native rendering inside Tern.
+
+exact verified setup:
+
+```
+# 1. install tern 1.0 on macos or linux (verifies signed release manifest)
+curl -fsSL https://stencil.so/tern.sh | sh
+
+# 2. install omp (prebuilt binary, or via brew / bun >= 1.4.4)
+curl -fsSL https://omp.sh/install | sh
+# alternatives:
+# brew install can1357/tap/omp
+# bun install -g @oh-my-pi/pi-coding-agent
+
+# 3. push tern to your cloud vps over ssh (never uses sudo) and serve over quic
+tern remote setup user@your-vps-ip
+# on the vps:
+tern remote serve
+
+# 4. optional: expose the same live session to any webgpu browser tab
+tern web serve
+```
+
+## artifact: production ~/.omp/agent/models.yml routing config + tern bootstrap
+
+OMP loads ~/.omp/agent/models.yml (or ~/.omp/profiles/<name>/agent/models.yml for named profiles). save this exact schema to route frontier planning, fast OpenRouter cloud workers, and local Ollama fallback cleanly:
+
+```
+# ~/.omp/agent/models.yml
+providers:
+  openrouter:
+    baseUrl: https://openrouter.ai/api/v1
+    apiKey: OPENROUTER_API_KEY
+    api: openai-completions
+    models:
+      - id: anthropic/claude-opus-5.5
+        name: Opus 5.5 Planner
+        api: openai-completions
+        reasoning: true
+        input: [text, image]
+        contextWindow: 200000
+        maxTokens: 32000
+        compat:
+          supportsReasoningEffort: true
+          openRouterRouting:
+            only: [anthropic]
+      - id: deepseek/deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash Worker
+        api: openai-completions
+        reasoning: true
+        input: [text]
+        contextWindow: 256000
+        maxTokens: 16384
+
+  local-ollama:
+    baseUrl: http://127.0.0.1:11434/v1
+    apiKey: ollama
+    api: openai-completions
+    discovery:
+      type: ollama
+      timeoutMs: 10000
+    models:
+      - id: qwen4-35b-a3b-uncensored
+        name: Local Qwen4 35B Uncensored
+        api: openai-completions
+        reasoning: false
+        input: [text]
+        cost:
+          input: 0
+          output: 0
+          cacheRead: 0
+          cacheWrite: 0
+        contextWindow: 128000
+        maxTokens: 16384
+```
+
+launch omp inside a Tern workspace pane, close your laptop, and pick up the exact same live trace from your phone or browser tab without dropping a single process.
+
+## #2 orca + its bots (stablyai/orca, 200,801 stars)
+
+if Tern + OMP is the ultimate terminal-native weapon, Orca (github.com/stablyai/orca, MIT) is the complete visual multi-agent IDE:
+
+- bring-your-own-everything: drive your own Claude Code, Codex, OpenCode, or OMP subscriptions across local machines, SSH hosts, Remote Orca Servers, or dedicated cloud VMs per git worktree.
+- fluid UI + CLI switching: switch any live conversation between the Chat UI and raw terminal CLI without losing context, inspect UI changes in an embedded browser, and let a coordinator agent split a big task across parallel worker workspaces.
+
+## orca bots: dispatch from slack, linear and github
+
+what makes Orca genuinely lethal for 2027 is Orca Bots (orca.dev/bots): native Slack, Linear, and GitHub bots (plus the Orca mobile app) wired straight into your agent IDE.
+
+you drop a bug or feature request in Slack, tag a Linear ticket, or comment on a GitHub issue. Orca spins up an isolated worktree, runs your own Claude Code or Codex workers, opens a tested pull request, and only pings you under Needs you when a human decision is required.
+
+exact verified setup:
+
+- 1. install Orca: download for macOS, Windows, or Linux from https://orca.dev/download (or inspect https://github.com/stablyai/orca).
+- 2. connect repos and CLIs: connect your local git repositories and sign in to your existing CLI agents (Claude Code, Codex, or OMP).
+- 3. isolate every task: enable one isolated git worktree per task (or attach a Remote Orca Server / SSH host / cloud VM per worktree so agents survive laptop sleep).
+- 4. wire Bots: open Settings -> Bots (docs at https://orca.dev/docs/bots and security guide at https://orca.dev/docs/bots/security) and connect your Slack workspace, Linear team, and GitHub repo webhooks.
+- 5. add mobile approvals: install the Orca mobile app so any Needs you escalation can be reviewed and unblocked from your phone.
+
+## artifact: orca bot dispatch playbook
+
+pin these three trigger rules in your team or solo Slack/Linear workspace so every bot dispatch stays deterministic and bounded:
+
+```
+ORCA BOT DISPATCH RULES (SLACK / LINEAR / GITHUB)
+
+1. BUGFIX DISPATCH (Slack or GitHub issue comment):
+   "@orca-bot reproduce this in an isolated worktree, write a failing regression test first, fix the root cause, run full CI locally, and open a draft PR. Escalate to 'Needs you' ONLY if schema migration or billing logic is touched."
+
+2. LINEAR TICKET AUTOPILOT (Label: orca-ready):
+   Trigger: Issue moved to Ready with explicit acceptance criteria + test command.
+   Behavior: Coordinator splits into <=3 parallel worker worktrees -> merges winning diff -> links PR back to Linear ticket -> waits for human merge.
+
+3. HARD STOP GUARDRAIL:
+   - Never auto-merge to main.
+   - Never push secrets or modify .env* / auth configs without explicit 'Needs you' approval.
+   - Kill any worker run exceeding 20 minutes without a passing test delta.
+```
+
+## #3 serein (serein.pro / github.com/codejunkie99/Serein-Bot)
+
+most coding harnesses only live inside your repo, while real solo-founder work spills across email, Safari tabs, Notes, research, travel, projects, and the Mac itself.
+
+Serein (MIT, free, open-source, zero Serein account required, zero telemetry) is a personal assistant for macOS 14+ (Apple Silicon and Intel) that unifies every AI plan you already pay for into one fast Mac-native control surface.
+
+press ⌘E, type in plain language, pick the model and thinking level, and Serein routes the request across Claude Code, Codex, Cursor Agent, Gemini CLI, OpenCode, Grok, Pi, Oh My Pi, Ollama, or LM Studio.
+
+## why serein is safe to delegate to
+
+three engineering details make Serein unusually safe for real-world delegation:
+
+- up to 3 concurrent tasks: each runs isolated in its own process with its own permission scope.
+- undo any turn: Serein snapshots every single turn of a project inside a private Git ref, so one click rolls back a bad agent turn cleanly.
+- explicit permission tiers: choose Every step, Only risky steps, or Allow all (and even on Allow all, Serein will only pay sites you explicitly named unless you add a rule to ask), with all history, projects, and conversations stored strictly in your Mac Library folder.
+
+exact verified setup:
+
+- 1. download Serein: grab the signed, notarized macOS 14+ build from https://serein.pro/#download (or build from source at https://github.com/codejunkie99/Serein-Bot).
+- 2. link your agents: launch Serein and connect the CLI agents or local runtimes you already have signed in (Claude Code, Codex, Cursor, Oh My Pi, Ollama, or LM Studio).
+- 3. set permission defaults: open Settings -> Permissions and set your default policy to Only risky steps (asks before sending messages, deleting files, spending money, or mutating external state).
+- 4. dispatch anywhere: press ⌘E anywhere on your Mac to dispatch up to 3 parallel tasks and watch each turn snapshot cleanly.
+- 5. extend with plugins: add custom skills or tools via docs/PLUGINS-GUIDE.md inside the repo when you need repeatable workflows.
+
+## artifact: serein human-in-the-loop handoff checklist
+
+```
+serein_permission_policy:
+  default_mode: "Only risky steps"
+  max_concurrent_tasks: 3
+  rollback_safety: "private_git_ref_snapshot_every_turn"
+
+  run_autonomously:
+    - research_across_open_tabs_and_notes
+    - draft_email_replies_without_sending
+    - local_repo_refactors_with_git_turn_undo
+    - local_ollama_or_lm_studio_summarization
+
+  always_require_human_approval:
+    - sending_email_slack_or_external_messages
+    - any_payment_checkout_or_billing_action
+    - deleting_files_or_mutating_production_state
+    - password_entry_2fa_and_oauth_consent
+```
+
+## #4 t3 code (pingdotgg/t3code, 107,079 stars) + @EXM7777's locked-down vps stack
+
+T3 Code (github.com/pingdotgg/t3code, MIT, t3.codes) is the cleanest lightweight control plane for running multiple coding agents side by side on a remote server:
+
+- multi-agent handoff: drives your own subscriptions across Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, and any ACP agent, letting you switch models mid-thread or hand a task straight from Claude to Codex.
+- isolated worktrees everywhere: every thread gets its own git worktree, and one server syncs cleanly to desktop, web (app.t3.codes), iOS, and Android over Tailscale or T3 Connect.
+
+## t3 code on a locked-down vps
+
+this is the exact control plane @EXM7777 used in his December 11, 2026 VPS architecture: one hardened Linux VPS, T3 Code driving Claude Code + Antigravity + Codex, private remote access over Tailscale, and secrets isolated in a scoped 1Password vault.
+
+if you want a minimal remote command deck that you can approve from your phone while walking outside, T3 Code on a $15/mo VPS is the fastest path from zero to always-on.
+
+exact verified setup:
+
+```
+# 1. install t3 code desktop on macos
+brew install --cask t3-code
+
+# 2. or install the t3 cli on your linux vps (runs server + web app)
+curl -fsSL https://t3.codes/install.sh | sh
+
+# 3. one-off trial without permanent install
+npx t3@latest
+```
+
+pair that CLI install with @EXM7777's 5-step locked-down VPS launch checklist:
+
+```
+@EXM7777'S 5-STEP LOCKED-DOWN VPS + T3 CODE CHECKLIST
+
+[ ] 1. HARDEN THE VPS:
+       Provision a dedicated Ubuntu/Debian VPS (e.g. Hetzner / DigitalOcean).
+       Disable password SSH, enforce ed25519 keys only, enable ufw (deny all inbound except Tailscale).
+
+[ ] 2. PRIVATE NETWORKING (TAILSCALE / T3 CONNECT):
+       Install Tailscale on the VPS, your laptop, and your phone.
+       Bind t3 strictly to the Tailscale interface (never expose port to 0.0.0.0).
+
+[ ] 3. INSTALL AGENTS + T3 CODE:
+       Install Claude Code, Codex, and curl -fsSL https://t3.codes/install.sh | sh.
+       Enable one git worktree per thread inside T3 Code.
+
+[ ] 4. SCOPED 1PASSWORD VAULT (BLAST-RADIUS LOCK):
+       Create a dedicated "Agent-VPS" 1Password vault containing ONLY revocable project tokens.
+       Never store personal banking, root AWS, or main GitHub admin keys on the VPS.
+
+[ ] 5. HOURLY BACKUPS + CONTEXT ROT RESET:
+       Schedule hourly git push / encrypted snapshot backups off-box.
+       Start a fresh thread per milestone to avoid long-thread context rot (pingdotgg/t3code#54569).
+```
+
+pick your harness by job: tern + omp for raw speed and reboot-proof remote sessions, orca for slack/linear/github bot dispatch, serein for mac-wide personal tasks, and t3 code for a lightweight vps control plane.
+
+## grok build: one cloud agent fleet across macos, ubuntu and windows
+
+for most of 2026, cloud coding agents lived on linux only, locking out iOS builds, Windows desktop apps, and legacy .NET projects.
+
+in December 2026, Grok Build closed that gap. its Cloud Agents now run on isolated VMs across three operating systems:
+
+- ubuntu (the default): general builds, tests, and linux services, plus nested virtualization for the android emulator, QEMU, Firecracker, and Kata Containers (nested virtualization docs).
+- windows (beta since December 16): each agent gets its own Windows Server 2022 VM to compile the app, run its tests, and drive windows desktop software with computer use (windows docs).
+- macos (beta since December 17): each agent gets an Apple silicon VM on macOS 26 Tahoe with Xcode and the iOS Simulator preinstalled, and simulator runs need no Apple account or signing (grok build news).
+
+pick the OS right in the agents window (the OS button next to Cloud shows Ubuntu by default), or commit it to the repo as "platform": "ubuntu", "windows", or "macos" inside .cursor/environment.json.
+
+## what each grok build vm ships back
+
+each target OS delivers verified artifacts instead of blind guesses:
+
+- macOS VM: builds your app, tests its change in the iOS Simulator, and comes back with screenshots and recordings attached to the pull request.
+- Windows VM: covers desktop software and legacy .NET work that used to need a separate Windows PC sitting on your desk.
+
+## why multi-os vms change the operator job
+
+the real unlock is parallelism across platforms.
+
+one prompt to a Grok Build Project (started from your phone, a Slack thread, or a Linear issue) kicks off a cross-OS fleet working in parallel:
+
+- native OS verification: tests run on the actual target OS, with GUI and desktop workflows driven by computer use.
+- separate PRs while your laptop is closed: cross-platform builds land cleanly as independent pull requests.
+- new hardware math: you no longer need to buy a Mac just to compile an iOS app, because the agent can rent one by the task.
+
+## the honest limit of cloud vms
+
+these cloud machines are built for coding tasks that start and finish, not as your always-on home server.
+
+when your agents need persistent state, local services, or your own files 24/7, you still want your own box... which is where Mac minis, dev boxes, and Omarchy come in.
+
+## mac minis and dedicated dev boxes
+
+the always-on home box never went away, it just got a new job.
+
+across X this December, operators keep converging on the same local topology:
+
+- the Mac mini pattern: a Mac mini running 24/7 as the always-on agent server, reached remotely over Tailscale from a laptop or phone.
+- real-world ceiling: one builder put it bluntly on December 11, running a Mac mini 24/7 with Grok Bot in the background plus T3 with Claude and Codex on the same box until the mini hit RAM and storage limits (@zilvestro).
+- when to upgrade: once your agents outgrow the mini, step up to a dedicated Linux dev box with more RAM so your local models can run right on the base machine while cloud VMs absorb burst and OS-specific builds.
+
+## omarchy linux: the agentic os for your dev box
+
+this is where Omarchy comes in (DHH's opinionated Arch + Hyprland Linux), and i expect a lot more agent builders on it in 2027:
+
+- built for agents from boot: omarchy's own site calls it "beautiful, fun & agentic Linux by DHH" and "the malleable OS for the age of agents" (omarchy.org), sitting at 48,844 GitHub stars (omacom/omarchy, MIT).
+- system-level skills: on first boot it invites you to set up a default agent and ships skills so your agent can understand, fix, and shape the whole OS, including diagnosing app crashes from the crash dump.
+- fast and keyboard-first: tiling by default, installs in as little as 2.51 seconds on fast hardware (the 4.6 record), and runs in a VM on Mac or Windows if you want to test it first.
+
+## what omarchy shipped for agents in late 2026
+
+the late-2026 releases made the agent angle explicit:
+
+- 4.5 "Quattro RS" (November 5): the agents panel grew from 6 to 23 agents and providers, with Grok as a full provider, plus a native installer for M1, M2, M3 and Neo macbooks.
+- 4.6 (December, patch 4.6.1 on December 10): local models for your agents. the agents panel (Super + Ctrl + X) lists the open models that fit your exact machine and installs the recommended one on the spot.
+- local model sharing: a Tailscale button shares one beefy box's local model with every other omarchy machine on your tailnet.
+
+the 2027 local stack is clean: an Omarchy dev box or Mac mini as your always-on base, local models routed through your tailnet, and Grok Build's multi-OS cloud VMs for burst work and native Mac and Windows builds.
+
+split compute by job: always-on Mac mini or Omarchy 4.6 dev box over Tailscale for local state and models, plus Grok Build Ubuntu, Windows, and macOS VMs for burst cross-platform PRs.
+
+# part 5: own your inference and weights (inference engineering, pirate face, local, uncensored and fine-tuned models)
+
+if every step in your swarm hits the default frontier API dropdown, you will burn through $200/month ceilings in an afternoon, hit silent provider regressions, and trip pointless refusals on legitimate security or red-team tasks.
+
+in 2027, serious operators treat inference like a supply chain and split their stack into three lanes:
+
+- 1. tier 1 (frontier planners, 10% of tokens): Claude Opus 5.5, GPT-6.3 Astra, or Gemini 4 Neon strictly for architecture, hard debugging, and final adversarial review.
+- 2. tier 2 (high-throughput cheap cloud workers, 50% of tokens): DeepSeek V4.1 Flash or fine-tuned specialist models for parallel implementation legs, test generation, and structured refactors.
+- 3. tier 3 (local, uncensored, and permanent weights, 40% of tokens): $0 marginal-cost local models running on your own GPU or Apple Silicon via vllm (99K stars), sglang (40K stars), llama.cpp (140K stars), or ollama (191K stars).
+
+do the real dollar math on a 10-worker swarm running 100 iterations per week:
+
+- all-frontier baseline: routing 100% of steps through a frontier model burns roughly $400 to $800/week in uncached tokens.
+- 3-tier + KV-cache routing: stabilizing your static system prefix for KV-cache hits (never put dynamic timestamps at the top of your system prompt) and routing 80% of worker steps to DeepSeek V4.1 Flash + local/fine-tuned lanes drops that exact workload by 75% to 90% with equal or higher pass rates.
+
+## fine-tuning and uncensored local media
+
+the fine-tuning and local media math just crossed a massive threshold:
+
+- TinkerBench distillation: Thinking Machines (@thinkymachines) demonstrated on TinkerBench that agents fine-tuning smaller models improve task performance by +28% while running at roughly 1% of frontier model cost.
+- local LoRA/QLoRA training: unslothai/unsloth (84,848 stars) handles fast local fine-tuning across GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, and FLUX.
+- uncensored local media: Comfy-Org/ComfyUI (152,273 stars) runs local FLUX image checkpoints and LTX-2.5 video weights headlessly with zero cloud safety-filter lockouts or per-render API taxes.
+
+local media pipeline: run uncensored FLUX image checkpoints and LTX-2.5 video generation inside ComfyUI for zero marginal cost.
+
+## permanent open weights: pirate face, openface and drforbin.ai
+
+here is the sovereign backup layer almost nobody sets up until a model hub deletes or gates the weights they rely on:
+
+- Pirate Face (https://pirateface.co/, @thepirateface): "Turn AI into torrents that live forever." immortalizes open-weight, uncensored/abliterated, GGUF, and MLX models as magnet links with a weekly downloadable Magnet Index (including deepseek-ai/DeepSeek-V4.1-Flash-1214, MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored, and AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF), so your local index resolves the swarm forever even if a hub takes a repo down.
+- OpenFace (https://openface.co/): MIT-licensed, zero-central-storage permanent archive built on BitTorrent v2 swarms, HTTP WebSeeds, and drop-in HF_ENDPOINT mirrors, letting you pull SHA-256 verified weights straight into your Hugging Face cache or cross-seed weights from Pirate Face, Ollama, LM Studio, or ComfyUI with zero extra disk space.
+- drforbin.ai (https://drforbin.ai/): public BitTorrent magnet index for frontier open weights verified byte-for-byte against official model cards, including DeepSeek-V4.1-Flash quantized FP8/FP4 at 510.31 GB, GLM-5.3, LTX-2.5, and the Mistral 5 "NemoChonk" bare magnet drops.
+
+## exact verified local, permanent and uncensored spin-up
+
+three commands wire the whole local weight pipeline without guessing VRAM limits:
+
+- fit first (llmfit): let AlexsJones/llmfit (41.8K stars) inspect your exact VRAM/RAM so you never waste an hour downloading a quant that OOMs.
+- pull and cross-seed: fetch SHA-256 verified weights via OpenFace / Pirate Face and run local inference with ollama or vllm.
+- strip refusals surgically: run p-e-w/heretic (49K stars, benchmarked as the most surgical abliteration tool on Gemma 4 and Qwen) on any dense or MoE model.
+
+```
+# 1. check which models fit your exact gpu/ram with llmfit
+brew install AlexsJones/llmfit/llmfit
+# linux alternative: curl -fsSL https://llmfit.axjns.dev/install.sh | sh
+llmfit
+
+# 2. pull permanent sha-256 verified weights via openface (and cross-seed pirateface/ollama weights)
+pip install openface-ai
+openface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed
+openface cross-seed --auto --daemon
+
+# 3. grab a magnet link from https://pirateface.co/ or https://drforbin.ai/ for sovereign GGUF/MLX storage
+
+# 4. strip refusals surgically on any local model with heretic (python 3.10+ & pytorch 2.6+)
+pip install -U heretic-llm
+heretic Qwen/Qwen3-4B-Instruct-2507
+```
+
+stabilize static system prefixes for >80% KV-cache hit rates and distill repeat worker loops with TinkerBench LoRA to slash weekly swarm burn by 75% to 90%.
+
+## artifact: 3-tier model routing matrix + prefix-cache checklist
+
+```
+inference_routing_policy:
+  tier_1_frontier_planner:
+    share_of_tokens: "10%"
+    models: [claude-opus-5.5, gpt-6.3-astra, gemini-4-neon]
+    jobs: [architecture_design, hard_root_cause_debug, final_pr_audit]
+
+  tier_2_cloud_swarm_workers:
+    share_of_tokens: "50%"
+    models: [deepseek-v4.1-flash, tinkerbench_distilled_specialists]
+    jobs: [parallel_worktree_legs, property_test_generation, bulk_refactors]
+
+  tier_3_local_sovereign_weights:
+    share_of_tokens: "40%"
+    runtime: [ollama, llama.cpp, vllm, sglang]
+    sources: [pirateface.co, openface.co, drforbin.ai]
+    models: [qwen4-35b-a3b-uncensored, gemma-4-12b-heretic, deepseek-v4.1-flash-uncensored]
+    jobs: [private_repo_indexing, red_team_security_checks, offline_drafting, comfyui_media]
+
+  prefix_cache_checklist:
+    - keep_system_prompt_and_tool_schemas_byte_identical_across_turns
+    - move_timestamps_and_dynamic_git_status_to_the_user_message_tail
+    - cap_output_drift_with_json_schema_or_grammar_decoding
+    - log_cache_hit_ratio_every_swarm_run_target_gt_80pct
+```
+
+own your margins and your weights: route 90% of swarm tokens to cheap cloud and local tiers, stabilize KV-cache prefixes, and back up open weights via permanent torrent indexes.
+
+# act iii: command, control, and always-on autonomy
+
+# part 6: split the brain from the hands (interaction models, decision models and voice agents)
+
+trying to make one giant reasoning model handle live voice or live screen sharing breaks the physics of both:
+
+- reasoning models pause: 3 to 15 seconds of thinking destroys a live call, where anything over 300ms feels sluggish.
+- typing caps your bandwidth: a keyboard caps you at 60 words per minute while you can speak at 150+ words per minute on a walk.
+
+## the two-layer split
+
+the 2027 architecture splits the system into two specialized layers (the pattern championed by Thinking Machines' real-time multimodal interaction model, Soniox Omnio, and the frontend/backend split popularized by @tommaxxing and @implabinash):
+
+- 1. the interaction layer (the hands and voice, <300ms latency): handles full-duplex speech, barge-in interruptions, live video/screen parsing, clarifying questions, and instant status updates without ever trying to write a 400-line migration itself.
+- 2. the decision layer (the brain, async background): receives clean, structured JSON tickets from the interaction layer and executes deep reasoning, multi-worktree swarms, and proof-gated PRs asynchronously.
+
+## gpt-live-1.2 as the interaction layer
+
+my current interaction layer is OpenAI's GPT-Live-1.2 (openai.com/index/introducing-gpt-live-1-2/):
+
+- multimodal reach: native full-duplex audio plus live video and screen sharing across 41 voices and 11 languages.
+- pricing: API pricing at $0.05/min ($3/hr) for live audio (44% cheaper than Gemini Live Duplex 1 at $0.09/min) and $0.07/min ($4.20/hr) with live video, plus GPT-Live-1.2 Quip for lightweight tiers.
+- outdoor tuning note (h/t @DatumFoundryAI): raise your barge-in VAD (voice activity detection) threshold before deploying outdoors so wind or street noise does not interrupt the agent mid-sentence.
+- open-source bridges: pair GPT-Live-1.2 or Soniox Omnio with pipecat-ai/pipecat (18,006 stars), livekit/agents (15,933 stars), or walidboulanouar/freefall (37,346 stars) to build your own voice-to-swarm bridge in code.
+
+## skydive: the new human-computer interaction layer
+
+on December 14, 2026, OpenAI shipped Skydive, the clearest sign yet that the interface itself is moving past the chat box.
+
+OpenAI calls it "a new interface for your computer that turns words into actions" (openai.com/index/meet-skydive). the real shift is in how it sees:
+
+- continuous video over screenshots: old computer use looped screenshot, think, click, screenshot again; skydive streams a live video feed of the entire desktop, so the model sees the screen continuously while its own actions run.
+- streaming voice control: your spoken instructions reach the model directly, and it often starts the first step while you are still describing the rest.
+
+## skydive talks back on your screen
+
+skydive does not just click blindly in the background:
+
+- live visual overlays: draws directly on top of your screen, circles the exact button you should click, or annotates an app while you work together (like teaching you layer masks in a photo editor).
+- measured speed: OpenAI clocked response times at 17x faster on Default and 26x faster on Fastest than the same model's existing computer use, cutting OSWorld 2.1 runs from 11 minutes down to about 2 minutes per task at similar accuracy.
+- instant human override: watch it work, redirect it mid-task, move your mouse to take over, or hit escape twice to stop, with sensitive actions pausing for review.
+
+## the open-source skydive wave
+
+clones showed up within 24 hours, partly because launch access was gated (Mac-only at launch for ChatGPT Pro and Business Premium with 5 to 25 hour weekly caps; Windows arrived December 18 alongside one free hour a week for Plus users until January 2).
+
+the two open-source alternatives that took off:
+
+- walidboulanouar/freefall (MIT, 37,631 stars today): a macOS voice and screen agent that works with any model, defaults to a background mode instead of grabbing your mouse, and ships an MCP server so Claude Code, Codex, or Cursor can drive your screen.
+- saadkamal/opensky (MIT, 6,875 stars): voice or text desktop control on macOS, Windows, and Linux, with ChatGPT or Gemini Live, or fully offline with Ollama and Whisper (including an Omarchy path using grim for capture).
+- the honest latency gap: independent timing found Skydive reacting to a screen change in about 500ms, while open routes (local small models or Gemini Live, whose video input caps at 1 fps) sat above 1 second.
+
+continuous desktop video control flips the interface from typing into a box to speaking outcomes while open-source clones like Freefall and OpenSky bring MCP screen control to any model.
+
+## where skydive fits in your 2027 stack
+
+treat Skydive-style voice and screen control strictly as your interaction layer: speak the outcome, let it drive GUI apps that have no API, and keep heavy reasoning and proof gates in the background swarm.
+
+## artifact: frontend/backend split yaml + voice-to-swarm ticket prompt
+
+wire your voice agent with this split config so you can talk on a 10-minute walk and come back to verified draft PRs instead of a messy transcript.
+
+```
+voice_swarm_architecture:
+  interaction_layer:
+    model: gpt-live-1.2
+    mode: full_duplex_audio_plus_screen
+    latency_budget_ms: 300
+    vad_barge_in_threshold: 0.65 # tuned for outdoor walking noise
+    transport: livekit_agents # or pipecat
+    allowed_actions:
+      - ask_one_clarifying_question_if_ambiguous
+      - read_concise_status_from_decision_inbox
+      - emit_structured_swarm_ticket_json
+    forbidden_actions:
+      - direct_shell_execution
+      - editing_repo_files_synchronously
+
+  decision_layer:
+    dispatcher: tern_plus_omp # or orca_bots
+    mode: async_background_worktrees
+    input_contract: swarm_ticket_json
+    verification: proof_gate_required_before_notification
+```
+
+give your interaction model this exact system instruction so every voice command compiles into a runnable background ticket:
+
+```
+You are my real-time voice chief of staff. Keep spoken replies under 2 sentences.
+Never attempt deep coding or long research inline.
+When I describe a task, bug, or idea, extract a strict JSON ticket with:
+{
+  "title": "short action title",
+  "repo_or_workspace": "target repo",
+  "delusional_target": "measurable 10x or concrete outcome",
+  "acceptance_tests": ["exact command or verifiable check"],
+  "risk_tier": "tier_0_auto | tier_1_notify | tier_2_decision_inbox"
+}
+Read back ONLY the title and risk tier in 1 sentence for confirmation, then dispatch asynchronously to the decision layer.
+```
+
+# part 7: always-on without going rogue (persistent modes and the decision inbox)
+
+once your agents run 24/7 in the cloud, you hit the final boss of autonomous operations:
+
+- without persistence: agents wake up with amnesia every 5 minutes and repeat yesterday's mistakes.
+- without structured permissions: always-on agents either spam your phone with 100 useless yes/no prompts or silently execute an irreversible mistake (emailing a client, deploying a broken migration, or burning $500 in API retries).
+
+December 2026 gave us the two missing primitives that solve both halves cleanly.
+
+## 1. persistent execution + 3-layer memory hygiene
+
+two tools handle long-horizon continuity out of the box:
+
+- GPT-6.3 Astra Persistent Mode (/persistent or ∞ in Codex, h/t @ArchiveExplorer): keeps your agent alive across multi-hour engineering cycles.
+- thedotmack/claude-mem (123,662 GitHub stars): gives Claude Code and local harnesses structured cross-session persistence.
+
+the key is 3-layer memory hygiene so persistence never turns into context poisoning:
+
+- layer 1 (ephemeral scratchpad): current turn reasoning and raw logs, wiped aggressively at every leg reset (Paradigm's clean-artifact rule).
+- layer 2 (verified project state): executable tests, schema files, docs/VOCAB.md, and git commits (the only truth passed between swarm workers).
+- layer 3 (durable operator memory): short, dated preferences, hard permission boundaries, and past post-mortems (kept concise and audited weekly).
+
+three-layer memory hygiene: wipe ephemeral scratchpads every phase reset, keep project truth in git and executable tests, and audit durable operator memory weekly.
+
+## 2. the decision inbox (brian armstrong + @gokulr)
+
+the cleanest human-in-the-loop pattern i use is the Decision Inbox (modeled on Coinbase CEO Brian Armstrong's operator setup).
+
+instead of living inside ten Slack threads and agent terminals, every always-on lead agent feeds one prioritized queue:
+
+- self-contained decision cards: every item arrives with screenshots, short video demos, diffs, and a recommended call.
+- clear in minutes: approve, reject, or defer the whole queue using voice commands or keyboard shortcuts.
+
+## rank the inbox, never clear it in order
+
+in a multi-agent setup, your context-switching cost is the real bottleneck (a point @gokulr framed sharply).
+
+never review approvals in chronological order:
+
+- sort by leverage: rank every Decision Card by priority_score = blocked_agents_count * urgency_weight * blast_radius_weight.
+- batch human decisions: clear the top cards in two 15-minute windows per day, and let everything below Tier 2 run automatically with rollback safety.
+
+sort approvals by blocked workers times urgency times blast radius so you spend 30 minutes a day on Tier-2 calls and zero time babysitting Tier-0/Tier-1 work.
+
+## artifact: 3-tier permissions.yaml + coinbase-style decision card template
+
+save permissions.yaml at the root of your operator workspace so every harness (Tern + OMP, Orca Bots, Serein, T3 Code) enforces the exact same blast-radius law:
+
+```
+permissions:
+  tier_0_auto_run:
+    description: "Read-only or strictly isolated worktree actions; zero human ping."
+    actions:
+      - read_files_and_search_code
+      - run_unit_integration_and_property_tests
+      - create_and_delete_local_git_worktrees
+      - run_local_ollama_or_vllm_inference
+      - run_cloudflare_security_audit_skill
+
+  tier_1_reversible_notify:
+    description: "Reversible mutations; execute and log in daily digest."
+    actions:
+      - open_draft_pull_request_with_passing_ci
+      - create_gmail_or_slack_draft_without_sending
+      - update_linear_issue_status_and_attach_benchmark_proof
+      - snapshot_and_backup_vps_state
+
+  tier_2_decision_inbox_hard_stop:
+    description: "Irreversible or externally visible actions; pause and emit Decision Card."
+    actions:
+      - merge_to_main_or_deploy_to_production
+      - send_any_email_tweet_slack_or_customer_message
+      - spend_money_buy_domain_or_start_paid_gpu_instance
+      - rotate_secrets_modify_auth_or_delete_persistent_data
+```
+
+require every Tier 2 pause to emit this exact Decision Card format so you can approve or reject in under 15 seconds:
+
+```
+## DECISION CARD [PRIORITY: SCORE 92 | BLOCKS: 4 WORKERS]
+- **Action requested:** Merge PR #418 (replace webhook queue with zero-copy ring buffer)
+- **Risk tier:** Tier 2 (Production deploy)
+- **Reversibility:** 1-click rollback via previous container digest
+- **Proof attached:**
+  - Tests: `cargo test --all` (148 passed, 0 failed, fresh run 11:42 IST)
+  - Benchmark: p99 latency 310ms -> 24ms (-92.2%)
+  - Security: `security-audit-skill` 0 critical / 0 high findings
+  - Visual/demo: `artifacts/pr-418-demo.mp4`
+- **Recommended call:** APPROVE
+- **One-key response:** `[A] Approve` | `[R] Reject + reason` | `[D] Defer to 18:00`
+```
+
+speak at 150 wpm to a sub-300ms voice layer, let persistent cloud swarms run asynchronously, and touch only ranked tier-2 decision cards twice a day.
+
+# the 2027 solo operator cadence
+
+when all seven parts are wired together, your day stops looking like "chatting with an AI" and starts looking like running a trading desk:
+
+- 1. morning (15 minutes): open your Decision Inbox and clear the top ranked Tier 2 cards (approve tested PRs, send drafted outreach, kill stalled experiments), with every card already carrying fresh proof.
+- 2. midday walk (10 minutes): talk into your GPT-Live-1.2 voice layer, speaking three ambitious targets using your docs/VOCAB.md terms so your interaction model compiles structured JSON tickets and dispatches them into isolated Tern + OMP or Orca worktrees on your VPS.
+- 3. afternoon (deep human work): spend zero time babysitting terminals while swarms run clean-artifact relays below the $20 plasticity cliff, scoring on host-isolated evaluators and routing 80%+ of tokens through DeepSeek V4.1 Flash and local weights backed up from Pirate Face / OpenFace.
+- 4. evening (10 minutes): clear the second Decision Inbox window, merge the winning diffs, and let persistent mode run overnight regression sweeps and security audits.
+
+one person. zero chat-box babysitting. full proof on every merge.
+
+# the 15-minute shortcut
+
+do not try to build all seven parts from scratch over a month.
+
+paste the single master bootstrap prompt below into your coding agent inside your main workspace repo to audit your setup and generate the starter files for Parts 1 through 7 in one pass.
+
+```
+Act as my 2027 AI Agent Systems Architect. Audit this repository and my local environment, then bootstrap the full 7-part operator stack without modifying production code yet:
+
+1. PROOF GATE (Part 1): Inspect my test, typecheck, and lint commands. Create a single deterministic ./scripts/proof-gate.sh script that exits non-zero if any static, unit, or property check fails, and print the exact npx skills add backnotprop/pstack install command.
+2. VOCABULARY (Part 2): Generate a starter 40-term docs/VOCAB.md (<120 lines) tailored strictly to this repo's domain, banning generic buzzwords.
+3. SWARM CONTRACT (Part 3): Write .agents/swarm-contract.yaml enforcing isolated git worktrees, a $15/leg reset cap, zero worker-to-worker chat, and clean-artifact-only handoffs.
+4. HARNESS CONFIG (Part 4): Generate a clean ~/.omp/agent/models.yml template (do not overwrite if one exists; save as .agents/models.example.yml) with Tier 1 planner, Tier 2 DeepSeek V4.1 Flash worker, and Tier 3 local Ollama discovery.
+5. INFERENCE & WEIGHTS (Part 5): Check my hardware specs and output the exact llmfit, openface, and prefix-cache audit recommendations for this project.
+6. VOICE TICKET SCHEMA (Part 6): Create .agents/voice-ticket.schema.json for sub-300ms interaction models to dispatch async background tasks cleanly.
+7. DECISION INBOX (Part 7): Create .agents/permissions.yaml with Tier 0 auto-run, Tier 1 reversible notify, and Tier 2 Decision Inbox hard-stop rules plus the Decision Card markdown template.
+
+At the end, run ./scripts/proof-gate.sh fresh and show me the exact pass/fail output plus the 3 highest-leverage gaps remaining in my setup.
+```
+
+one bootstrap pass generates your proof gate, docs/VOCAB.md, swarm contract, OMP model config, voice ticket schema, and permissions.yaml in 15 minutes.
+
+# tldr
+
+- raise the ceiling, enforce the proof: delusional prompts + parallel megacooks + executable tests (@poteto, @ziwenxu_, backnotprop/pstack) beat timid prompting every single time.
+- upgrade your vocabulary: one exact specialist term in docs/VOCAB.md beats three paragraphs of vague prose.
+- swarms beat solos when they shut up: Paradigm's December 2026 data proved solo sessions hit a $20 plasticity cliff and prose handoffs poison breakthroughs (27.8% to 0.0%); clean-artifact relays with zero direct agent chat win 14/14 and arrive 8x to 10x faster.
+- get off your laptop: run Tern + OMP (#1 for raw Rust speed, reboot-proof QUIC daemons, and ~/.omp/agent/models.yml routing), Orca + its bots (#2 for Slack/Linear/GitHub PR dispatch), Serein (#3 for Mac-wide personal tasks with git-ref turn undo), or T3 Code on @EXM7777's locked-down VPS + Tailscale + scoped 1Password stack (#4), backed by Omarchy 4.6 dev boxes and Grok Build multi-OS cloud VMs.
+- own your inference and weights: route 90% of swarm tokens to cheap cloud + local/fine-tuned lanes (TinkerBench +28% at ~1% frontier cost), stabilize KV-cache prefixes, and back up open weights permanently with Pirate Face (pirateface.co), OpenFace (openface.co), and drforbin.ai.
+- split voice from reasoning, gate irreversible risk: run GPT-Live-1.2 (<300ms hands/voice) and Skydive-style desktop control into async persistent swarms, and clear only ranked Tier 2 Decision Inbox cards twice a day.
+
+the 2027 top 1% ai agent stack cheat sheet: all 10 layers, exact configs, benchmarks, and first moves on one page.
+
+start with the 60-second prompt at the top and wire one proof gate today... the rest of the stack only works once the agent can't lie to you.

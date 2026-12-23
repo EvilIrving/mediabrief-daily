@@ -1,0 +1,995 @@
+https://x.com/Av1dlive/status/2135050853451178475
+
+2027 年精通 AI 智能体指南（The 2027 Guide to Getting F**king Good with AI Agents）
+
+如果你想在 2027 年从零开始精通 AI 智能体，就从这篇文章开始。
+
+这正是我在用的 7 部分技术栈，包含每一条命令、每一份配置和每一个可直接运行的提示词：
+
+1. 以证明为门槛的提示词、并行 worktree 竞赛与 p-stack
+2. 一份 40 个术语的 docs/VOCAB.md，消除千篇一律的 AI 劣质产出
+3. Paradigm 的纯产物群体接力（快 8 到 10 倍，零上下文污染）
+4. 离开笔记本电脑的基础设施：Tern + OMP、Orca Bots、Serein、部署在每月 15 美元 VPS + Tailscale 上的 T3 Code、Omarchy 与 Grok Build 多操作系统虚拟机
+5. 三层推理路由（便宜 75% 到 90%）以及你自己掌控的永久本地权重
+6. 低于 300 毫秒的语音与实时屏幕控制（GPT-Live-1.2 与 Skydive），接入异步群体
+7. 三层记忆、permissions.yaml、按优先级排序的决策收件箱，以及一个 15 分钟的主引导提示词
+
+如果配置得当，你会获得超能力。
+
+在拆解这套技术栈之前，先在你面前打开的任意仓库上做一个 60 秒测试。
+
+你在 2026 年构建软件的方式已经过时了。
+
+在笔记本电脑上打开一个编程智能体，通过提示词引导它完成一个功能，亲手修它的 bug，然后关掉标签页……那只是热身。
+
+在 2027 年，真正能交付成果的构建者并不是在一个窗口里打字更快。
+
+他们搭建的是执行框架（harness）、本地和云端虚拟机、实时桌面控制以及验证循环，无论他们是否坐在桌前，这些系统都在持续构建。
+
+大多数构建者带着一年前那套一模一样的聊天配置走进 2027 年……然后奇怪为什么自己的产出还是老样子。
+
+以下是这份指南会带给你的内容：
+
+- 完整的 2027 构建者技术栈，从执行框架、多操作系统云端虚拟机，到 Mac mini、Omarchy 和 Skydive
+- 如何建立真正的记忆、技能和领域词汇层，让你的智能体不再每次从零开始
+- 在你查看之前就能拦截损坏成果的具体验证关卡和评估循环
+- 如何在笔记本电脑合上时，通过手机、Slack 或语音分派和审阅真实的构建任务
+- 一套加固的每月 15 美元 VPS + Tailscale 配置、KV 缓存成本计算，以及一个今天就能把一切接好的 15 分钟引导提示词
+
+在拆解这套技术栈之前，先在你面前打开的任意仓库或项目上做一个 60 秒测试。
+
+## 先试一下
+
+打开你最强的编程智能体，把下面这段内容粘贴进去，针对你代码库或工作流中的一个真实瓶颈。
+
+不要降低目标难度，也不要让它给出一份建议清单。
+
+```
+Do not propose a safe incremental refactor.
+Treat the current implementation as a naive baseline.
+1. Design 3 genuinely different architectures that make this target 10x faster or cut its complexity in half.
+2. Implement all 3 in isolated temporary branches or worktrees.
+3. Write a deterministic benchmark and property test suite that proves correctness and measures latency, memory, and edge-case failure rate.
+4. Run the suite fresh, delete the 2 losing implementations, and show me only the winning diff plus the exact command output that proves it beat the baseline.
+```
+
+如果发出这一条提示词让你感到不舒服，那就对了。这种不适正是这篇文章要打破的上限。
+
+## 每一部分交付什么
+
+计划如下：
+
+- 第 1 部分：别像实习生一样写提示词（产物：可直接复制、以证明为门槛的“妄想式”提示词块 + p-stack 安装）
+- 第 2 部分：升级你的语言（产物：40 个术语的 docs/VOCAB.md 领域词汇提取提示词）
+- 第 3 部分：群体优于单打独斗（产物：paradigmxyz/nanoclimb 快速上手 + 4 条规则的零闲聊接力契约）
+- 第 4 部分：离开你的笔记本电脑（产物：经过验证的配置方案，以及 tern + omp、orca + 其机器人、serein，和部署在 @EXM7777 的 VPS 技术栈上的 t3 code 的可运行配置）
+- 第 5 部分：掌控你的推理和权重（产物：三层模型成本路由矩阵 + pirate face / openface / llmfit / heretic 永不丢失权重的工作流）
+- 第 6 部分：把大脑和手脚分开（产物：GPT-Live-1.2 的前端/后端拆分 yaml + 语音转群体任务单提示词）
+- 第 7 部分：全天候运行而不失控（产物：三层 permissions.yaml + Coinbase 风格的决策收件箱卡片模板）
+- 收尾：2027 年独立操作者的日常节奏 + 15 分钟捷径（产物：一个把第 1 到第 7 部分接入你工作区的主引导提示词）
+
+完整的 2027 技术栈：提高提示词上限，按层级路由推理，把执行框架搬离笔记本电脑，运行只交接产物的群体，用语音指挥，并在一个决策收件箱里把关不可逆操作。
+
+# 第一幕：提示词与群体引擎
+
+# 第 1 部分：别像实习生一样写提示词（妄想式提示、rageprompting 与 p-stack）
+
+## 为什么胆小的提示词会限制你的智能体
+
+大多数人跟前沿模型说话的方式，就像在管理一个入职第一周、不堪一击的初级员工。
+
+他们要求小而客气的修改，手把手引导每一步，再逐行人工审查。
+
+这就造成了一个两面夹击的陷阱：
+
+- 胆小的输入：向前沿模型提出客气的问题，会让它 90% 的能力上限闲置。
+- 未经验证的输出：让它做大量工作却没有确定性的证明，会堆出一座审查债务的大山。
+- 真正的做法：在输入端提出高得离谱的要求，同时在输出端进行毫不留情的自动验证。
+
+规则 1：妄想式提示（delusional prompting）
+
+我自己工作流的第一条规则是妄想式提示（由 @poteto，即 SpaceXAI 的 Lauren Tan 提出）：你的提示词应该让人觉得有点不讲道理。
+
+把目标推高，直到它迫使智能体重新思考结构：
+
+- 速度：让智能体把一条热点路径提速 100 倍。
+- 简洁：让它删掉一半代码库，同时不破坏任何一条不变量（invariant）。
+- 正确性：让它把你修过的每一个 bug 都变成一个性质测试（property test），提取系统中每一条隐含的不变量，并对每一条要么给出形式化证明，要么给出具体的反例。
+
+规则 2：并行“大锅炖”（parallel megacooking，即 rageprompting）
+
+第二条规则是并行“大锅炖”（@poteto 称之为 rageprompting）：别再小心翼翼地推进一份脆弱的草稿。
+
+相反，把单线程编辑变成一场残酷的锦标赛：
+
+- 让候选方案竞赛：在相互隔离的 worktree 中启动三到五个并行尝试，让它们互相竞赛，并毫不犹豫地删掉输家。
+- 大规模“捣乱”测试：做崩溃测试时，启动 10,000 个无头机器人去捣乱你自己的应用，并把每一次崩溃都保存为一个确定性的重放种子。
+
+别再呵护一份脆弱的草稿：让 3 个隔离的 worktree 竞赛，用 10,000 个无头捣乱机器人猛攻它们，再让 4 道确定性关卡淘汰输家。
+
+规则 3：用可执行的证明代替文字规则
+
+第三条规则让前两条变得安全：别再往庞大的 AGENTS.md 文件里堆文字说明。
+
+把每一条能替换的规则都换成可执行代码（类型、严格的 lint、编译器检查、性质测试和集成测试）：
+
+- 文字规则为何失效：随着上下文被填满，文字规则会悄悄失效。
+- 代码为何有效：一个编译失败的报错或一个变红的性质测试，无法靠幻觉糊弄过去。
+- 背后的技术栈：这一原则后来变成了 p-stack，由 @poteto 构建完善，backnotprop/pstack（8,612 个 GitHub star）和 michael-denyer/pstack-claude（5,765 个 star）做了独立镜像，并由 @ziwenxu_ 付诸实践。
+- 运行法则：正如 @ziwenxu_ 所说，如果你的智能体不能用一次新跑出来的通过命令证明自己的工作，你就会整天守着它。
+
+## 经过验证的 p-stack 安装方法
+
+p-stack 以普通的 Agent Skills 形式发布（skills/<name>/SKILL.md），所以运行它不需要特定的 IDE。
+
+用一条命令即可在 Claude Code、Codex、Pi、OMP、Cursor、OpenCode、Antigravity 或 Hermes Agent 中安装：
+
+```
+# 在 claude code、codex、pi、cursor、opencode、antigravity、hermes 上通用安装
+npx skills add backnotprop/pstack
+
+# antigravity 原生插件安装（提供 /pstack:<name>）
+agy plugin install https://github.com/backnotprop/pstack
+
+# hermes agent 单个技能安装
+hermes skills install backnotprop/pstack/<name>
+```
+
+如果你使用 @ziwenxu_ 的 Claude Code 工作流，接入下面四个核心斜杠命令，它们会强制要求在完成之前先给出证明：
+
+- /setup-pstack：检查你的仓库，接入确定性的测试、类型检查和 lint 钩子，让智能体拥有真正的评分框架。
+- /poteto-mode：把智能体切换到高目标、多次尝试的执行模式，拒绝文字借口，只认新跑出来的通过命令输出。
+- /sharpen：在改动任何一行代码之前，把模糊的人类请求改写成带有明确通过/失败断言的可测试规格。
+- /poteto-help：打印当前仓库启用的验证关卡和技能绑定。
+
+## “站在上限之上”提示词（把调研当作下限）
+
+即使是优秀的操作者，在让智能体“先调研最佳实践”时，也会遇到第二种失败模式。
+
+智能体会读五篇博客文章，把共识当作神圣法则，然后照搬其他人早已交付的那种平庸做法。
+
+在我自己的工作流中（@Av1dlive），我用一条“站在上限之上”（on the ceiling）的指令来解决这个问题：
+
+- 先提取：让模型搜索该主题的所有资料，并提炼出已知的最佳方法。
+- 翻转框架：指示它把这些调研成果整体当作下限，而不是上限。
+- 突破共识需要证明：明确允许它反驳自己找到的排名最高的来源，条件只有一个：它必须用基准测试、反例或可运行的产物证明更优的方案。
+
+## 确定性证明关卡循环
+
+绝不要让一个妄想式提示词直接合并进 main。
+
+每一次高目标运行，都必须在你查看 diff 之前通过四项机械检查：
+
+- 1. 静态关卡：严格的类型、linter 和 schema 检查全部通过，没有屏蔽任何警告。
+- 2. 行为关卡：单元测试、集成测试以及来自过往 bug 的回归种子在一次新运行中通过（而不是两个回合前缓存的输出）。
+- 3. 对抗关卡：至少有一次性质测试、模糊测试或无头捣乱测试尝试打破新的不变量。
+- 4. 增量关卡：一项具体的前后对比测量（延迟、打包体积、代码行数、吞吐量或成本）证明胜出的候选方案确实优于基线。
+
+## 产物：以证明为门槛的妄想式提示词块
+
+把它保存为代码片段或技能，在任务重要到必须超越平均水平的答案时触发它。
+
+```
+ROLE: Staff-level adversarial engineer.
+
+STEP 1 (ON THE CEILING):
+Search the repo and current best practices for this problem. Treat the best known approach you find as the FLOOR, not the ceiling. You are explicitly allowed to contradict consensus if you can prove a better design with data.
+
+STEP 2 (DELUSIONAL TARGET):
+Goal: [INSERT 10X TARGET, e.g., cut p99 latency from 420ms to <40ms OR remove 40% of LOC with identical external behavior].
+
+STEP 3 (PARALLEL MEGACOOK):
+Create 3 isolated git worktrees and implement 3 structurally distinct approaches (not parameter tweaks of the same idea).
+
+STEP 4 (DETERMINISTIC PROOF GATE):
+Before reporting back, you must run fresh commands (no stale logs) proving:
+- typecheck + lint exit 0
+- full test suite + at least 1 new property/fuzz test exit 0
+- before/after benchmark table comparing baseline vs all 3 candidates
+
+STEP 5 (PRUNE):
+Delete the 2 losing worktrees cleanly. Return ONLY:
+1. Winning architecture summary (5 lines max)
+2. Exact commands run and raw pass/fail + benchmark numbers
+3. Remaining edge cases you could not disprove
+```
+
+只有雄心而没有证明，只会制造审查债务：让三个并行候选方案通过四道确定性关卡，并在任何人读到一行之前删掉所有输家。
+
+# 第 2 部分：升级你的语言（领域词汇表）
+
+每一条优秀提示词背后都有一条几乎没人谈论的铁律：你只能提示出你所知道的东西。
+
+看看在完全相同的模型和 token 预算下，一句话能带来多大差别：
+
+- 模糊提示词：“让 UI 看起来更干净、更现代”，会让模型把一千万个千篇一律的 SaaS 模板取个平均值，交给你一堆紫色渐变的劣质产出。
+- 从业者提示词：“使用严格的 8px 基线网格、瑞士编辑风格的层级、等宽数字、1px 细分割线，以及一种只用于状态切换的朱红色强调色”，会让模型直接进入其权重中一个完全不同的区域。
+
+同一个模型。同样的 token 预算。完全不同的输出。
+
+## 词汇就是压缩算法
+
+领域词汇是 AI 智能体真正的压缩算法（@poteto 和 @ziwenxu_ 都非常看重这一点）。
+
+一个精确的从业者术语，其信息密度相当于三段笨拙的解释。多智能体研究（arXiv 2607.22682）证实了原因：共享、无歧义的领域基本概念能大幅减少协作偏移和凭空臆造的假设。
+
+看看在三个领域中，把外行描述换成真正的从业者词汇会发生什么：
+
+- 系统工程：不要说“让数据库在高流量下更快”，而要说“消除 N+1 查询，添加覆盖复合索引，强制使用键集分页（keyset pagination），并用带 stale-while-revalidate 的 singleflight 缓存包裹热点读取”。
+- 界面设计：不要说“让仪表盘不那么杂乱”，而要说“去掉装饰性的卡片外框，让指标按 tabular-nums 对齐，把次要筛选器移入渐进披露的弹出层，并把高对比度填充只留给主行动按钮”。
+- 推理工程：不要说“降低我的 API 账单”，而要说“稳定静态系统前缀以提高 KV 缓存命中率，把非交互式分类任务批量交给 FP8 量化权重处理，并强制使用结构化语法解码来限制输出 token 的漂移”。
+
+## 建立你的 docs/VOCAB.md
+
+你不需要记住你接触的每个领域的 400 个术语。
+
+在每个仓库里保存一份轻量词典，让你和你的智能体共享完全相同的基本概念：
+
+- 每个项目提交一份 docs/VOCAB.md：让每个工作智能体从第一回合起就使用同一套高精度词汇。
+- 控制在 120 行以内：保持上下文窗口精简，避免造成提示词膨胀。
+- 严格删减：只有当一个新术语能明显提升输出质量时，才把它加进去。
+
+领域词汇是真正的压缩算法：把调研当作下限，禁用流行空话，并把 40 个从业者基本概念固定写进 docs/VOCAB.md。
+
+## 产物：40 个术语的 docs/VOCAB.md 领域词汇提取器
+
+在进入任何新领域（编译器开发、交易微观结构、编辑设计、增长文案、音频管线）之初运行一次这个提示词，并把结果提交到 docs/VOCAB.md。
+
+```
+You are compiling a high-signal domain vocabulary reference for an AI agent team working on: [INSERT DOMAIN, e.g., high-throughput Rust web services / editorial data visualization / direct-response X copy].
+
+Generate a markdown file formatted for docs/VOCAB.md containing exactly 40 practitioner-grade terms grouped into 4 categories of 10 terms each:
+1. Architecture and structural primitives (10 terms)
+2. Failure modes and anti-patterns to ban (10 terms)
+3. Quality metrics and verification primitives (10 terms)
+4. Craft and polish techniques that separate top-1% work from median output (10 terms)
+
+Rules for every entry:
+- Format: - **exact term**: one-sentence operational definition. (replaces vague phrase: "...")
+- Zero generic buzzwords (ban words like "seamless", "robust", "modern", "optimize", "clean").
+- Every term must change what a coding or writing agent actually outputs when invoked.
+- Keep the entire file under 120 lines so it loads cleanly into context.
+```
+
+# 第 3 部分：群体优于单打独斗（Paradigm 扩展定律与群体工程）
+
+如果你仍然相信一个拥有 100 万 token 上下文窗口的超长智能体会话能解决你最难的工程问题，那么 2026 年 12 月的数据已经推翻了这个假设。
+
+Paradigm 的《群体扩展定律》（Swarm Scaling Laws，paradigm.xyz/writing/swarm-scaling-laws，@danrobinson）为我在自己的构建中一直看到的现象给出了确凿的数字：
+
+- 研究规模：超过 75,000 美元的受控运行，最多扩展到 128 个智能体。
+- 配套执行框架（paradigmxyz/nanoclimb）：记录了 1,700 多次自主编程智能体会话中的确切实证数据，涉及 1000 亿以上上下文 token 和 46,500 美元以上的 API 计算费用。
+- 基准测试：Anthropic 的 VLIW SIMD 调度挑战，以及 Paradigm 的 Rust Prop-AMM 做市基准。
+
+## Paradigm 群体数据的四项发现
+
+Paradigm 数据中的四项发现应该会永久改变你构建智能体工作流的方式：
+
+- 1. 单会话 20 美元可塑性断崖：持续运行的单打独斗会话，几乎所有宏观架构层面的突破都发生在最初 15 到 20 美元的计算量之内，之后大约 90% 的剩余回合都花在围绕最初设计进行的、缩手缩脚的局部参数和种子扫描上。
+- 2. 非代码交接污染：这是 2026 年最反直觉的一项结果。当 Paradigm 在重置时把前一个智能体输出的文字总结、results.tsv 记录、.git 历史、遗留的扫描脚本或隐藏的 ~/.claude 记忆笔记传给下一个智能体时，结构性突破率从 27.8% 跌到 0.0%。
+- 3. 纯产物“失忆”以 14/14 获胜：当 Paradigm 清除所有文字、只把经过验证的最佳代码产物传给一个全新的智能体时，纯代码接力在 14 场前瞻性配对试验中赢了全部 14 场，这些试验涵盖 Rust Prop-AMM 上的 Claude Opus 5.5（6/6）和 VLIW 上的 Gemini 4 Neon（8/8），合并 p = 0.00012。
+- 4. 智能体之间零直接对话获胜：爱聊天的多智能体团队会陷入自由形式的群体从众，并把 token 浪费在协调表演上；而纯代码重置加上无状态的数值拉伸目标（不含任何算法层面的文字提示），叠加后让到达前沿解的速度快了 8 到 10 倍，并在速度和成本上都胜过单打独斗。
+
+## 群体思维：一场接力赛，而不是一张组织架构图
+
+这种操作思维（如 Paradigm 首席技术官 Georgios Konstantopoulos 所说）包含三个动作：提出大目标，在云端运行，然后放手不管。
+
+这正是我在自己的群体工程项目（@Av1dlive）以及我们的 Fable 5.2 / Opus 5.5 + Gemini 4 Neon /swarm 循环中采用的架构：
+
+- 失败的做法：搭建一张虚假的公司组织架构图，让“PM 智能体”跟“Staff 智能体”对话，“Staff 智能体”再跟“QA 智能体”对话，陷入文字循环（这只是在烧 API 额度来模拟一个糟糕的 Slack 频道）。
+- 成功的做法：把群体工程当作一场有无情裁判的干净接力赛。
+
+## 经过验证的 paradigmxyz/nanoclimb 快速上手
+
+nanoclimb 能把任何带有客观数值评估器的仓库，变成一个自动化的干净重置接力和异步并行群体运行器，驱动 nanocode。
+
+它在每一棒重置时强制执行纯产物“失忆”，在主机端隔离真实评估（这样工作智能体无法操纵自己的基准测试），设置分级的数值拉伸目标，并配备一个定性的双关卡平台期裁判：
+
+```
+# 1. 克隆官方的 paradigm 群体运行器
+git clone https://github.com/paradigmxyz/nanoclimb.git
+cd nanoclimb
+
+# 2. 初始化一个带有确定性数值评估脚本的目标仓库
+nanoclimb init
+
+# 3. 启动干净重置接力 / 并行工作智能体优化循环
+nanoclimb run
+```
+
+即使你不直接运行 nanoclimb，也应该把它的确切架构借用到你在 Claude Code、Codex、OMP 或 Orca 中进行的每一次多智能体构建里。
+
+## 产物：4 条规则的零闲聊接力契约
+
+每当你针对一个难题启动并行工作智能体时，就把这份契约放进你的群体编排器提示词或 CI 运行器中。
+
+```
+swarm_contract:
+  topology: parallel_clean_reset_relay
+  direct_worker_chat: forbidden # 智能体之间零文字消息
+
+  rule_1_isolated_workers:
+    sandbox: one_git_worktree_per_worker
+    max_budget_per_leg_usd: 15 # 在 20 美元可塑性断崖之前重置
+    shared_memory_mounts: disabled # 绝不让 ~/.claude 或文字笔记跨棒泄漏
+
+  rule_2_host_isolated_evaluator:
+    runs_on: orchestrator_host_only # 工作智能体不能修改测试或评分脚本
+    required_output: single_numeric_score_plus_pass_fail
+    reject_if: [tests_modified, lint_failed, non_deterministic_variance_gt_2pct]
+
+  rule_3_clean_artifact_handoff:
+    pass_to_next_generation:
+      - winning_source_files_only
+      - stateless_numeric_stretch_target # 例如 "beat 840 cycles"，不含任何文字提示
+    strip_before_handoff:
+      - outgoing_agent_summaries
+      - git_commit_history
+      - results_tsv_ledgers
+      - scratch_sweep_scripts
+
+  rule_4_plateau_referee:
+    trigger: two_consecutive_legs_without_structural_improvement
+    action: fork_fresh_seed_from_best_artifact_with_new_stretch_target
+```
+
+爱聊天的群体会从众陷入局部最优并污染交接；纯产物接力会清除文字，在隔离的主机上评分，并以快 8 到 10 倍的速度达到前沿目标。
+
+# 第二幕：基础设施、执行框架与自主掌控的推理
+
+# 第 4 部分：离开你的笔记本电脑（云端智能体、@EXM7777 的 VPS 技术栈与 4 种执行框架）
+
+只在 MacBook 上运行编程智能体，是新手才会遇到的瓶颈：
+
+- 睡眠会杀死你的群体：你一合上盖子，所有智能体都会停止。
+- 共享目录会冲突：同一个仓库里的两个智能体会互相覆盖文件，争抢 localhost 3000 端口，并损坏 git 状态。
+- 影响范围涉及个人：在你的个人笔记本电脑上执行的一条失控 shell 命令，可能触及你的浏览器 cookie、SSH 密钥和个人文件。
+
+在 2026 年 12 月，对认真的操作者来说有两件事成了必要条件：把全天候运行的智能体迁移到隔离的云端算力（或隔离的 git worktree/虚拟机）上，以及选对多智能体执行框架。
+
+## 加固的 VPS 模式
+
+这方面最干净的生产模式（归功于 @EXM7777 的 VPS 架构）是把你的整个智能体工作台放在一台加固的 Linux VPS 上：
+
+- 控制平面：T3 Code 与 Claude Code、Antigravity 和 Codex 同时运行。
+- 私有网络：用 Tailscale 私下锁定，并通过 T3 MCP 接入 Grok Bot。
+- 密钥隔离：凭据隔离在一个专用的、限定范围的 1Password 保险库中，任何智能体都接触不到 root 密钥。
+
+把你全天候运行的智能体工作台锁定在一台加固的、每月 15 美元的 VPS 上，置于 Tailscale 之后，在 1Password 中限定可撤销的令牌范围，并在授予任何执行框架 shell 访问权限之前审计每一个技能。
+
+## 适用于每个执行框架的两条防护规则
+
+在拆解目前重要的四种执行框架之前，先锁定适用于全部四种的两条必备防护规则：
+
+- 沙箱与影响范围管控：给每个并发工作智能体分配自己的 git worktree（或专用云端虚拟机），把生产凭据放在限定范围的保险库中，不使用任何通配符令牌，并在授予任何执行框架 shell 访问权限之前，用 cloudflare/security-audit-skill（89,000 个 star）扫描你的智能体仓库和技能。
+- 上下文管控：长时间运行的执行框架线程会悄悄腐化（直接记录在 pingdotgg/t3code#54569 中，感谢 @fushi50 提供线索），所以要严格精简 AGENTS.md，用可执行测试替换文字规则，并在任务进入新阶段时立即开启一个新线程，只传入代码产物和规格。
+
+以下是 2027 年值得运行的四种多智能体执行框架，按顺序排名，每一种都附有经过验证的安装命令和一个可运行的产物。
+
+## 第 1 名最佳配置：tern + omp（stencil-hq/tern + can1357/oh-my-pi）
+
+这是目前最锋利的操作者组合，两者都由同一个团队 Stencil Labs（@stencil_labs，stencil.so）打造：
+
+- 纯 Rust 原生终端（Tern 1.0，MIT 许可，2026 年 12 月 20 日发布）：从零构建，不含 Electron，也不捆绑 Chromium（保留式 DOM、CSS 引擎、文本整形 和跨 5 种 GPU 后端的 GPU 渲染器，约 150 毫秒即可交互）。
+- 重启后也能恢复的会话守护进程：关掉窗口、退出 Tern 或重启机器后，每个窗格都会回到原来的工作目录，保留已保存的滚动历史，omp 仍停留在对话中途。
+- 通过 QUIC 从任何设备接入：桌面端（macOS、Linux、Windows）、iPhone/iPad/Android 应用，以及一个 WebAssembly/WebGPU 浏览器标签页（tern web serve），都能接入同一个实时会话，并带有抗量子的主机验证。
+
+## 为什么 omp 与 tern 搭配
+
+把 Tern 与 OMP（oh-my-pi，can1357/oh-my-pi，omp.sh）搭配，你就能得到速度最快、开销最低的 Pi 系列编程智能体执行框架：
+
+- Tern 内置 73 个命令透镜：把 git、cargo、docker、kubectl 和 terraform 的原始输出转换成结构化表格和 diff，同时 Mermaid 图、TeX 数学公式和实时页面会在 shell 旁边原生渲染。
+- OMP 的原生 YAML 路由：~/.omp/agent/models.yml 负责提供商路由、通配符模型覆盖（"gpt-6*"）、Ollama 自动发现，token 开销低，并在 Tern 中获得一流的原生渲染。
+
+经过验证的安装方法：
+
+```
+# 1. 在 macos 或 linux 上安装 tern 1.0（会校验签名的发布清单）
+curl -fsSL https://stencil.so/tern.sh | sh
+
+# 2. 安装 omp（预编译二进制，或通过 brew / bun >= 1.4.4）
+curl -fsSL https://omp.sh/install | sh
+# 其他方式：
+# brew install can1357/tap/omp
+# bun install -g @oh-my-pi/pi-coding-agent
+
+# 3. 通过 ssh 把 tern 推送到你的云端 vps（从不使用 sudo），并通过 quic 提供服务
+tern remote setup user@your-vps-ip
+# 在 vps 上：
+tern remote serve
+
+# 4. 可选：把同一个实时会话开放给任何 webgpu 浏览器标签页
+tern web serve
+```
+
+## 产物：生产级 ~/.omp/agent/models.yml 路由配置 + tern 引导
+
+OMP 会加载 ~/.omp/agent/models.yml（命名配置则加载 ~/.omp/profiles/<name>/agent/models.yml）。保存这份确切的结构，即可干净地路由前沿规划模型、快速的 OpenRouter 云端工作模型和本地 Ollama 后备模型：
+
+```
+# ~/.omp/agent/models.yml
+providers:
+  openrouter:
+    baseUrl: https://openrouter.ai/api/v1
+    apiKey: OPENROUTER_API_KEY
+    api: openai-completions
+    models:
+      - id: anthropic/claude-opus-5.5
+        name: Opus 5.5 Planner
+        api: openai-completions
+        reasoning: true
+        input: [text, image]
+        contextWindow: 200000
+        maxTokens: 32000
+        compat:
+          supportsReasoningEffort: true
+          openRouterRouting:
+            only: [anthropic]
+      - id: deepseek/deepseek-v4.1-flash
+        name: DeepSeek V4.1 Flash Worker
+        api: openai-completions
+        reasoning: true
+        input: [text]
+        contextWindow: 256000
+        maxTokens: 16384
+
+  local-ollama:
+    baseUrl: http://127.0.0.1:11434/v1
+    apiKey: ollama
+    api: openai-completions
+    discovery:
+      type: ollama
+      timeoutMs: 10000
+    models:
+      - id: qwen4-35b-a3b-uncensored
+        name: Local Qwen4 35B Uncensored
+        api: openai-completions
+        reasoning: false
+        input: [text]
+        cost:
+          input: 0
+          output: 0
+          cacheRead: 0
+          cacheWrite: 0
+        contextWindow: 128000
+        maxTokens: 16384
+```
+
+在 Tern 工作区窗格中启动 omp，合上笔记本电脑，然后从手机或浏览器标签页接着查看完全相同的实时记录，不会丢失任何一个进程。
+
+## 第 2 名：orca + 其机器人（stablyai/orca，200,801 个 star）
+
+如果说 Tern + OMP 是终极的终端原生利器，那么 Orca（github.com/stablyai/orca，MIT 许可）就是完整的可视化多智能体 IDE：
+
+- 一切自带：你可以在本地机器、SSH 主机、远程 Orca 服务器或每个 git worktree 专用的云端虚拟机上，驱动你自己的 Claude Code、Codex、OpenCode 或 OMP 订阅。
+- UI 与 CLI 流畅切换：任何实时对话都可以在聊天 UI 和原始终端 CLI 之间切换而不丢失上下文，可以在内嵌浏览器中检查 UI 改动，还可以让一个协调智能体把大任务拆分到并行的工作区。
+
+## orca 机器人：从 slack、linear 和 github 分派任务
+
+让 Orca 真正适合 2027 年的是 Orca Bots（orca.dev/bots）：直接接入你的智能体 IDE 的原生 Slack、Linear 和 GitHub 机器人（外加 Orca 手机应用）。
+
+你在 Slack 里丢一个 bug 或功能请求，标记一个 Linear 工单，或在 GitHub issue 下评论。Orca 会启动一个隔离的 worktree，运行你自己的 Claude Code 或 Codex 工作智能体，打开一个经过测试的拉取请求，并且只在需要人类做决定时，在 Needs you 下通知你。
+
+经过验证的配置方法：
+
+- 1. 安装 Orca：从 https://orca.dev/download 下载 macOS、Windows 或 Linux 版本（或查看 https://github.com/stablyai/orca）。
+- 2. 连接仓库和 CLI：连接你的本地 git 仓库，并登录你现有的 CLI 智能体（Claude Code、Codex 或 OMP）。
+- 3. 隔离每个任务：启用每个任务一个隔离的 git worktree（或为每个 worktree 接入远程 Orca 服务器 / SSH 主机 / 云端虚拟机，让智能体在笔记本电脑休眠后继续运行）。
+- 4. 接入机器人：打开 Settings -> Bots（文档见 https://orca.dev/docs/bots，安全指南见 https://orca.dev/docs/bots/security），连接你的 Slack 工作区、Linear 团队和 GitHub 仓库 webhook。
+- 5. 添加手机审批：安装 Orca 手机应用，这样任何 Needs you 升级事项都可以在手机上审阅和处理。
+
+## 产物：orca 机器人分派手册
+
+把这三条触发规则固定在你的团队或个人 Slack/Linear 工作区中，让每一次机器人分派都保持确定性和边界：
+
+```
+ORCA BOT DISPATCH RULES (SLACK / LINEAR / GITHUB)
+
+1. BUGFIX DISPATCH (Slack or GitHub issue comment):
+   "@orca-bot reproduce this in an isolated worktree, write a failing regression test first, fix the root cause, run full CI locally, and open a draft PR. Escalate to 'Needs you' ONLY if schema migration or billing logic is touched."
+
+2. LINEAR TICKET AUTOPILOT (Label: orca-ready):
+   Trigger: Issue moved to Ready with explicit acceptance criteria + test command.
+   Behavior: Coordinator splits into <=3 parallel worker worktrees -> merges winning diff -> links PR back to Linear ticket -> waits for human merge.
+
+3. HARD STOP GUARDRAIL:
+   - Never auto-merge to main.
+   - Never push secrets or modify .env* / auth configs without explicit 'Needs you' approval.
+   - Kill any worker run exceeding 20 minutes without a passing test delta.
+```
+
+## 第 3 名：serein（serein.pro / github.com/codejunkie99/Serein-Bot）
+
+大多数编程执行框架只存在于你的仓库里，而独立创始人的真实工作会延伸到电子邮件、Safari 标签页、备忘录、调研、出行、项目和 Mac 本身。
+
+Serein（MIT 许可，免费，开源，无需注册 Serein 账号，零遥测）是一款面向 macOS 14+（Apple Silicon 和 Intel）的个人助理，把你已经付费的每一个 AI 方案统一到一个快速的 Mac 原生控制界面中。
+
+按下 ⌘E，用日常语言输入，选择模型和思考强度，Serein 就会把请求路由到 Claude Code、Codex、Cursor Agent、Gemini CLI、OpenCode、Grok、Pi、Oh My Pi、Ollama 或 LM Studio。
+
+## 为什么 serein 可以放心托付
+
+三个工程细节让 Serein 在真实场景的委托中格外安全：
+
+- 最多 3 个并发任务：每个任务都在自己的进程中隔离运行，拥有自己的权限范围。
+- 撤销任意回合：Serein 会在一个私有 Git ref 中为项目的每一个回合拍快照，所以一键就能干净地回滚一个出错的智能体回合。
+- 明确的权限层级：可以选择 Every step（每一步）、Only risky steps（仅高风险步骤）或 Allow all（全部允许）（即使在 Allow all 下，Serein 也只会在你明确指定的网站上付款，除非你添加一条要求询问的规则），所有历史、项目和对话都只存储在你 Mac 的资源库（Library）文件夹中。
+
+经过验证的配置方法：
+
+- 1. 下载 Serein：从 https://serein.pro/#download 获取已签名、已公证的 macOS 14+ 版本（或在 https://github.com/codejunkie99/Serein-Bot 从源码构建）。
+- 2. 关联你的智能体：启动 Serein，连接你已经登录的 CLI 智能体或本地运行时（Claude Code、Codex、Cursor、Oh My Pi、Ollama 或 LM Studio）。
+- 3. 设置默认权限：打开 Settings -> Permissions，把默认策略设为 Only risky steps（在发送消息、删除文件、花钱或更改外部状态之前询问）。
+- 4. 随处分派：在 Mac 上任何地方按 ⌘E，分派最多 3 个并行任务，并观察每个回合被干净地拍下快照。
+- 5. 用插件扩展：需要可重复的工作流时，通过仓库中的 docs/PLUGINS-GUIDE.md 添加自定义技能或工具。
+
+## 产物：serein 人在回路交接清单
+
+```
+serein_permission_policy:
+  default_mode: "Only risky steps"
+  max_concurrent_tasks: 3
+  rollback_safety: "private_git_ref_snapshot_every_turn"
+
+  run_autonomously:
+    - research_across_open_tabs_and_notes
+    - draft_email_replies_without_sending
+    - local_repo_refactors_with_git_turn_undo
+    - local_ollama_or_lm_studio_summarization
+
+  always_require_human_approval:
+    - sending_email_slack_or_external_messages
+    - any_payment_checkout_or_billing_action
+    - deleting_files_or_mutating_production_state
+    - password_entry_2fa_and_oauth_consent
+```
+
+## 第 4 名：t3 code（pingdotgg/t3code，107,079 个 star）+ @EXM7777 的加固 VPS 技术栈
+
+T3 Code（github.com/pingdotgg/t3code，MIT 许可，t3.codes）是在远程服务器上并排运行多个编程智能体时最干净的轻量控制平面：
+
+- 多智能体交接：驱动你自己在 Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code 以及任何 ACP 智能体上的订阅，可以在对话中途切换模型，或把任务直接从 Claude 交给 Codex。
+- 处处隔离的 worktree：每个线程都有自己的 git worktree，一台服务器可以通过 Tailscale 或 T3 Connect 干净地同步到桌面端、网页端（app.t3.codes）、iOS 和 Android。
+
+## 加固 VPS 上的 t3 code
+
+这正是 @EXM7777 在他 2026 年 12 月 11 日的 VPS 架构中使用的控制平面：一台加固的 Linux VPS，T3 Code 驱动 Claude Code + Antigravity + Codex，通过 Tailscale 进行私有远程访问，密钥隔离在限定范围的 1Password 保险库中。
+
+如果你想要一个可以在户外散步时用手机审批的极简远程指挥台，那么在每月 15 美元的 VPS 上运行 T3 Code，是从零到全天候运行的最快路径。
+
+经过验证的安装方法：
+
+```
+# 1. 在 macos 上安装 t3 code 桌面版
+brew install --cask t3-code
+
+# 2. 或在你的 linux vps 上安装 t3 cli（运行服务器 + 网页应用）
+curl -fsSL https://t3.codes/install.sh | sh
+
+# 3. 不做永久安装的一次性试用
+npx t3@latest
+```
+
+把这个 CLI 安装与 @EXM7777 的 5 步加固 VPS 上线清单配合使用：
+
+```
+@EXM7777'S 5-STEP LOCKED-DOWN VPS + T3 CODE CHECKLIST
+
+[ ] 1. HARDEN THE VPS:
+       Provision a dedicated Ubuntu/Debian VPS (e.g. Hetzner / DigitalOcean).
+       Disable password SSH, enforce ed25519 keys only, enable ufw (deny all inbound except Tailscale).
+
+[ ] 2. PRIVATE NETWORKING (TAILSCALE / T3 CONNECT):
+       Install Tailscale on the VPS, your laptop, and your phone.
+       Bind t3 strictly to the Tailscale interface (never expose port to 0.0.0.0).
+
+[ ] 3. INSTALL AGENTS + T3 CODE:
+       Install Claude Code, Codex, and curl -fsSL https://t3.codes/install.sh | sh.
+       Enable one git worktree per thread inside T3 Code.
+
+[ ] 4. SCOPED 1PASSWORD VAULT (BLAST-RADIUS LOCK):
+       Create a dedicated "Agent-VPS" 1Password vault containing ONLY revocable project tokens.
+       Never store personal banking, root AWS, or main GitHub admin keys on the VPS.
+
+[ ] 5. HOURLY BACKUPS + CONTEXT ROT RESET:
+       Schedule hourly git push / encrypted snapshot backups off-box.
+       Start a fresh thread per milestone to avoid long-thread context rot (pingdotgg/t3code#54569).
+```
+
+按任务选择执行框架：tern + omp 适合追求原始速度和重启后可恢复的远程会话，orca 适合 slack/linear/github 机器人分派，serein 适合覆盖整个 Mac 的个人任务，t3 code 适合轻量的 VPS 控制平面。
+
+## grok build：一套横跨 macos、ubuntu 和 windows 的云端智能体集群
+
+2026 年的大部分时间里，云端编程智能体只运行在 linux 上，把 iOS 构建、Windows 桌面应用和旧版 .NET 项目排除在外。
+
+2026 年 12 月，Grok Build 补上了这个缺口。它的云端智能体现在可以在三种操作系统的隔离虚拟机上运行：
+
+- ubuntu（默认）：通用构建、测试和 linux 服务，另外支持嵌套虚拟化，可用于 android 模拟器、QEMU、Firecracker 和 Kata Containers（嵌套虚拟化文档）。
+- windows（自 12 月 16 日起测试）：每个智能体获得自己的 Windows Server 2022 虚拟机，用于编译应用、运行测试，并通过计算机操作（computer use）驱动 windows 桌面软件（windows 文档）。
+- macos（自 12 月 17 日起测试）：每个智能体获得一台运行 macOS 26 Tahoe 的 Apple silicon 虚拟机，预装 Xcode 和 iOS 模拟器，模拟器运行不需要 Apple 账号或签名（grok build 新闻）。
+
+可以直接在智能体窗口中选择操作系统（Cloud 旁边的 OS 按钮默认显示 Ubuntu），也可以在仓库的 .cursor/environment.json 中写入 "platform": "ubuntu"、"windows" 或 "macos"。
+
+## 每种 grok build 虚拟机交付什么
+
+每种目标操作系统交付的是经过验证的产物，而不是盲目的猜测：
+
+- macOS 虚拟机：构建你的应用，在 iOS 模拟器中测试改动，并附上截图和录屏回到拉取请求中。
+- Windows 虚拟机：覆盖过去需要在桌上另放一台 Windows 电脑才能处理的桌面软件和旧版 .NET 工作。
+
+## 为什么多操作系统虚拟机会改变操作者的工作
+
+真正的突破在于跨平台并行。
+
+向一个 Grok Build Project 发出一条提示词（从手机、Slack 讨论串或 Linear issue 发起），就能启动一支跨操作系统并行工作的云端智能体集群：
+
+- 原生操作系统验证：测试在真实的目标操作系统上运行，GUI 和桌面工作流由计算机操作驱动。
+- 笔记本电脑合上时也能产出独立的 PR：跨平台构建会干净地作为各自独立的拉取请求提交。
+- 新的硬件账：你不再需要为了编译 iOS 应用而买一台 Mac，因为智能体可以按任务租用一台。
+
+## 云端虚拟机的真实局限
+
+这些云端机器是为有始有终的编程任务设计的，而不是当作你全天候运行的家庭服务器。
+
+当你的智能体需要持久状态、本地服务或全天候访问你自己的文件时，你仍然需要自己的机器……这正是 Mac mini、开发机和 Omarchy 的用武之地。
+
+## mac mini 与专用开发机
+
+全天候运行的家庭机器从未消失，只是有了新的用途。
+
+今年 12 月，X 上的操作者不断汇聚到同一种本地拓扑：
+
+- Mac mini 模式：一台 24/7 运行的 Mac mini 作为全天候智能体服务器，从笔记本电脑或手机通过 Tailscale 远程访问。
+- 现实中的上限：一位构建者在 12 月 11 日直言，他让一台 Mac mini 24/7 运行，后台运行 Grok Bot，同一台机器上还用 T3 运行 Claude 和 Codex，直到这台 mini 达到内存和存储上限（@zilvestro）。
+- 何时升级：当你的智能体超出 mini 的能力时，升级到一台内存更大的专用 Linux 开发机，让本地模型直接在这台基础机器上运行，而云端虚拟机承担突发任务和特定操作系统的构建。
+
+## omarchy linux：面向开发机的智能体操作系统
+
+Omarchy 正是为此而来（DHH 打造的、有明确主张的 Arch + Hyprland Linux），我预计 2027 年会有更多智能体构建者使用它：
+
+- 从开机起就为智能体而建：omarchy 官网称它为“DHH 打造的美观、有趣且面向智能体的 Linux”（beautiful, fun & agentic Linux by DHH），以及“智能体时代可塑的操作系统”（the malleable OS for the age of agents）（omarchy.org），仓库有 48,844 个 GitHub star（omacom/omarchy，MIT 许可）。
+- 系统级技能：首次启动时，它会邀请你设置一个默认智能体，并附带技能，让你的智能体能够理解、修复和塑造整个操作系统，包括根据崩溃转储诊断应用崩溃。
+- 快速且键盘优先：默认平铺窗口，在高性能硬件上最快 2.51 秒即可完成安装（4.6 版创下的纪录），如果你想先试用，也可以在 Mac 或 Windows 的虚拟机中运行。
+
+## omarchy 在 2026 年末为智能体带来的更新
+
+2026 年末的版本明确强化了面向智能体的方向：
+
+- 4.5 “Quattro RS”（11 月 5 日）：智能体面板从 6 个智能体和提供商扩展到 23 个，Grok 成为完整的提供商，另外为 M1、M2、M3 和 Neo macbook 提供原生安装器。
+- 4.6（12 月，4.6.1 补丁于 12 月 10 日发布）：为你的智能体提供本地模型。智能体面板（Super + Ctrl + X）会列出适合你这台机器的开源模型，并当场安装推荐的那个。
+- 本地模型共享：一个 Tailscale 按钮可以把一台高性能机器上的本地模型共享给 tailnet 中的其他所有 omarchy 机器。
+
+2027 年的本地技术栈很清晰：一台 Omarchy 开发机或 Mac mini 作为全天候基础，本地模型通过你的 tailnet 路由，Grok Build 的多操作系统云端虚拟机负责突发任务以及原生 Mac 和 Windows 构建。
+
+按任务拆分算力：通过 Tailscale 访问的全天候 Mac mini 或 Omarchy 4.6 开发机负责本地状态和模型，Grok Build 的 Ubuntu、Windows 和 macOS 虚拟机负责突发的跨平台 PR。
+
+# 第 5 部分：掌控你的推理和权重（推理工程、pirate face、本地模型、无审查模型与微调模型）
+
+如果你群体中的每一步都调用默认的前沿 API 选项，你会在一个下午就烧光每月 200 美元的额度上限，遇到提供商悄无声息的性能退化，并在正当的安全或红队任务上触发毫无意义的拒绝。
+
+在 2027 年，认真的操作者会像管理供应链一样管理推理，把技术栈分成三条通道：
+
+- 1. 第 1 层（前沿规划模型，占 10% 的 token）：Claude Opus 5.5、GPT-6.3 Astra 或 Gemini 4 Neon，只用于架构设计、疑难调试和最终的对抗性审查。
+- 2. 第 2 层（高吞吐的廉价云端工作模型，占 50% 的 token）：DeepSeek V4.1 Flash 或微调的专用模型，用于并行实现的各棒、测试生成和结构化重构。
+- 3. 第 3 层（本地、无审查且永久保存的权重，占 40% 的 token）：边际成本为 0 美元的本地模型，通过 vllm（99K 个 star）、sglang（40K 个 star）、llama.cpp（140K 个 star）或 ollama（191K 个 star）运行在你自己的 GPU 或 Apple Silicon 上。
+
+算一算一个 10 个工作智能体的群体每周运行 100 轮的真实花费：
+
+- 全前沿基线：100% 的步骤都交给前沿模型，在不使用缓存的情况下每周大约烧掉 400 到 800 美元的 token。
+- 三层 + KV 缓存路由：稳定静态系统前缀以提高 KV 缓存命中率（绝不要把动态时间戳放在系统提示词的开头），并把 80% 的工作步骤路由到 DeepSeek V4.1 Flash + 本地/微调通道，同样的工作量成本可降低 75% 到 90%，通过率持平或更高。
+
+## 微调与无审查的本地媒体生成
+
+微调和本地媒体生成的成本账刚刚跨过一个巨大的门槛：
+
+- TinkerBench 蒸馏：Thinking Machines（@thinkymachines）在 TinkerBench 上展示，由智能体微调较小的模型，任务表现提升 +28%，而运行成本约为前沿模型的 1%。
+- 本地 LoRA/QLoRA 训练：unslothai/unsloth（84,848 个 star）支持跨 GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4 和 FLUX 的快速本地微调。
+- 无审查的本地媒体生成：Comfy-Org/ComfyUI（152,273 个 star）可以无界面地运行本地 FLUX 图像检查点和 LTX-2.5 视频权重，没有云端安全过滤的限制，也没有按次渲染的 API 费用。
+
+本地媒体管线：在 ComfyUI 中运行无审查的 FLUX 图像检查点和 LTX-2.5 视频生成，边际成本为零。
+
+## 永久保存的开源权重：pirate face、openface 和 drforbin.ai
+
+下面是几乎没人会提前搭建的自主备份层，直到某个模型托管平台删除或限制了他们依赖的权重：
+
+- Pirate Face（https://pirateface.co/，@thepirateface）：“把 AI 变成永远存在的种子”（Turn AI into torrents that live forever）。它把开源权重、无审查/abliterated 模型、GGUF 和 MLX 模型永久保存为磁力链接，并提供每周可下载的磁力索引（其中包括 deepseek-ai/DeepSeek-V4.1-Flash-1214、MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored 和 AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF），这样即使托管平台下架某个仓库，你的本地索引也能永远解析出整个群体。
+- OpenFace（https://openface.co/）：MIT 许可、零中心化存储的永久归档，基于 BitTorrent v2 集群、HTTP WebSeeds 和可直接替换的 HF_ENDPOINT 镜像构建，让你把经过 SHA-256 校验的权重直接拉进 Hugging Face 缓存，或对已经从 Pirate Face、Ollama、LM Studio 或 ComfyUI 下载的权重做交叉做种，不占用额外磁盘空间。
+- drforbin.ai（https://drforbin.ai/）：前沿开源权重的公共 BitTorrent 磁力索引，与官方模型卡逐字节校验，其中包括量化为 FP8/FP4、大小为 510.31 GB 的 DeepSeek-V4.1-Flash、GLM-5.3、LTX-2.5，以及 Mistral 5 “NemoChonk” 的裸磁力链接。
+
+## 经过验证的本地、永久与无审查模型启动方法
+
+三条命令就能在不必猜测显存上限的情况下接好整条本地权重管线：
+
+- 先看适配（llmfit）：让 AlexsJones/llmfit（41.8K 个 star）检查你的确切显存/内存，免得浪费一个小时下载一个会内存溢出（OOM）的量化版本。
+- 拉取并交叉做种：通过 OpenFace / Pirate Face 获取经过 SHA-256 校验的权重，并用 ollama 或 vllm 运行本地推理。
+- 精准去除拒绝：在任何稠密或 MoE 模型上运行 p-e-w/heretic（49K 个 star，在 Gemma 4 和 Qwen 上的基准测试中被评为最精准的 abliteration 工具）。
+
+```
+# 1. 用 llmfit 检查哪些模型适合你的确切 gpu/内存
+brew install AlexsJones/llmfit/llmfit
+# linux 替代方式：curl -fsSL https://llmfit.axjns.dev/install.sh | sh
+llmfit
+
+# 2. 通过 openface 拉取永久保存、经 sha-256 校验的权重（并对 pirateface/ollama 的权重交叉做种）
+pip install openface-ai
+openface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed
+openface cross-seed --auto --daemon
+
+# 3. 从 https://pirateface.co/ 或 https://drforbin.ai/ 获取磁力链接，自主保存 GGUF/MLX
+
+# 4. 用 heretic 精准去除任何本地模型的拒绝行为（python 3.10+ 和 pytorch 2.6+）
+pip install -U heretic-llm
+heretic Qwen/Qwen3-4B-Instruct-2507
+```
+
+稳定静态系统前缀，使 KV 缓存命中率超过 80%，并用 TinkerBench LoRA 蒸馏重复的工作循环，把每周的群体开销削减 75% 到 90%。
+
+## 产物：三层模型路由矩阵 + 前缀缓存清单
+
+```
+inference_routing_policy:
+  tier_1_frontier_planner:
+    share_of_tokens: "10%"
+    models: [claude-opus-5.5, gpt-6.3-astra, gemini-4-neon]
+    jobs: [architecture_design, hard_root_cause_debug, final_pr_audit]
+
+  tier_2_cloud_swarm_workers:
+    share_of_tokens: "50%"
+    models: [deepseek-v4.1-flash, tinkerbench_distilled_specialists]
+    jobs: [parallel_worktree_legs, property_test_generation, bulk_refactors]
+
+  tier_3_local_sovereign_weights:
+    share_of_tokens: "40%"
+    runtime: [ollama, llama.cpp, vllm, sglang]
+    sources: [pirateface.co, openface.co, drforbin.ai]
+    models: [qwen4-35b-a3b-uncensored, gemma-4-12b-heretic, deepseek-v4.1-flash-uncensored]
+    jobs: [private_repo_indexing, red_team_security_checks, offline_drafting, comfyui_media]
+
+  prefix_cache_checklist:
+    - keep_system_prompt_and_tool_schemas_byte_identical_across_turns
+    - move_timestamps_and_dynamic_git_status_to_the_user_message_tail
+    - cap_output_drift_with_json_schema_or_grammar_decoding
+    - log_cache_hit_ratio_every_swarm_run_target_gt_80pct
+```
+
+掌控你的利润和权重：把 90% 的群体 token 路由到廉价云端和本地层，稳定 KV 缓存前缀，并通过永久的种子索引备份开源权重。
+
+# 第三幕：指挥、控制与全天候自主运行
+
+# 第 6 部分：把大脑和手脚分开（交互模型、决策模型与语音智能体）
+
+试图让一个巨大的推理模型处理实时语音或实时屏幕共享，会同时破坏两者的基本条件：
+
+- 推理模型会停顿：3 到 15 秒的思考会毁掉一通实时通话，在实时通话中，超过 300 毫秒就会显得迟缓。
+- 打字限制了你的带宽：键盘把你限制在每分钟 60 个词，而你在散步时每分钟可以说 150 个以上的词。
+
+## 两层拆分
+
+2027 年的架构把系统拆成两个专门的层（这一模式由 Thinking Machines 的实时多模态交互模型、Soniox Omnio 倡导，前端/后端拆分则由 @tommaxxing 和 @implabinash 推广开来）：
+
+- 1. 交互层（手脚和声音，延迟低于 300 毫秒）：处理全双工语音、插话打断、实时视频/屏幕解析、澄清提问和即时状态更新，而从不试图自己编写一个 400 行的迁移脚本。
+- 2. 决策层（大脑，异步后台）：从交互层接收干净、结构化的 JSON 任务单，异步执行深度推理、多 worktree 群体和以证明为门槛的 PR。
+
+## 以 gpt-live-1.2 作为交互层
+
+我目前的交互层是 OpenAI 的 GPT-Live-1.2（openai.com/index/introducing-gpt-live-1-2/）：
+
+- 多模态覆盖：原生全双工音频，加上实时视频和屏幕共享，支持 41 种声音和 11 种语言。
+- 价格：实时音频的 API 价格为每分钟 0.05 美元（每小时 3 美元）（比每分钟 0.09 美元的 Gemini Live Duplex 1 便宜 44%），加上实时视频为每分钟 0.07 美元（每小时 4.20 美元），另有面向轻量层级的 GPT-Live-1.2 Quip。
+- 户外调优（感谢 @DatumFoundryAI 提供线索）：在户外使用之前调高插话的 VAD（语音活动检测）阈值，避免风声或街道噪音在智能体说到一半时打断它。
+- 开源桥接：把 GPT-Live-1.2 或 Soniox Omnio 与 pipecat-ai/pipecat（18,006 个 star）、livekit/agents（15,933 个 star）或 walidboulanouar/freefall（37,346 个 star）搭配，用代码构建你自己的语音转群体桥接。
+
+## skydive：新的人机交互层
+
+2026 年 12 月 14 日，OpenAI 发布了 Skydive，这是迄今最清楚的信号，表明界面本身正在超越聊天框。
+
+OpenAI 称它为“一种把文字变成行动的全新电脑界面”（a new interface for your computer that turns words into actions）（openai.com/index/meet-skydive）。真正的变化在于它的观察方式：
+
+- 连续视频取代截图：旧的计算机操作循环是截图、思考、点击、再截图；skydive 则持续传输整个桌面的实时视频流，因此模型能连续看到屏幕，包括它自己执行操作的时候。
+- 流式语音控制：你的口头指令会直接送达模型，它常常在你还在描述其余内容时，就已经开始执行任务的第一步。
+
+## skydive 会在你的屏幕上回应
+
+skydive 不只是在后台盲目地点击：
+
+- 实时视觉叠加：直接在你的屏幕上方绘制，圈出你应该点击的确切按钮，或在你们一起工作时给某个应用加标注（比如教你在照片编辑器中使用图层蒙版）。
+- 实测速度：OpenAI 测得，与同一模型现有的计算机操作相比，Default 模式下响应时间快 17 倍，Fastest 模式下快 26 倍；在 OSWorld 2.1 上，每个任务从 11 分钟缩短到约 2 分钟，准确率相近。
+- 人类随时接管：你可以看着它工作，在任务中途改变方向，移动鼠标接管，或连按两次 escape 停止，敏感操作会暂停等待你审阅。
+
+## 开源 skydive 浪潮
+
+克隆项目在 24 小时内就出现了，部分原因是发布时的访问受限（发布时仅支持 Mac，且仅限 ChatGPT Pro 和 Business Premium 用户，每周上限约 5 到 25 小时；Windows 版于 12 月 18 日上线，同时 Plus 用户在 1 月 2 日之前每周可免费使用一小时）。
+
+两个走红的开源替代品：
+
+- walidboulanouar/freefall（MIT 许可，目前 37,631 个 star）：一款 macOS 语音和屏幕智能体，可配合任何模型使用，默认以后台模式运行而不是抢占你的鼠标，并附带一个 MCP 服务器，让 Claude Code、Codex 或 Cursor 可以驱动你的屏幕。
+- saadkamal/opensky（MIT 许可，6,875 个 star）：在 macOS、Windows 和 Linux 上通过语音或文字控制桌面，可配合 ChatGPT 或 Gemini Live，也可以用 Ollama 和 Whisper 完全离线运行（还包括一条使用 grim 截屏的 Omarchy 路径）。
+- 真实的延迟差距：独立计时发现，Skydive 对屏幕变化的反应约为 500 毫秒，而开源方案（本地小模型，或视频输入上限为每秒 1 帧的 Gemini Live）都在 1 秒以上。
+
+连续的桌面视频控制把界面从往框里打字，变成说出想要的结果，而 Freefall 和 OpenSky 等开源克隆则为任何模型带来了 MCP 屏幕控制。
+
+## skydive 在你的 2027 技术栈中的位置
+
+把 Skydive 式的语音和屏幕控制严格当作你的交互层：说出想要的结果，让它驱动没有 API 的 GUI 应用，把繁重的推理和证明关卡留在后台群体中。
+
+## 产物：前端/后端拆分 yaml + 语音转群体任务单提示词
+
+用这份拆分配置接入你的语音智能体，这样你可以在 10 分钟的散步中说话，回来时看到的是经过验证的 PR 草稿，而不是一份杂乱的转录。
+
+```
+voice_swarm_architecture:
+  interaction_layer:
+    model: gpt-live-1.2
+    mode: full_duplex_audio_plus_screen
+    latency_budget_ms: 300
+    vad_barge_in_threshold: 0.65 # 针对户外散步噪音调优
+    transport: livekit_agents # 或 pipecat
+    allowed_actions:
+      - ask_one_clarifying_question_if_ambiguous
+      - read_concise_status_from_decision_inbox
+      - emit_structured_swarm_ticket_json
+    forbidden_actions:
+      - direct_shell_execution
+      - editing_repo_files_synchronously
+
+  decision_layer:
+    dispatcher: tern_plus_omp # 或 orca_bots
+    mode: async_background_worktrees
+    input_contract: swarm_ticket_json
+    verification: proof_gate_required_before_notification
+```
+
+给你的交互模型这条确切的系统指令，让每条语音命令都被编译成一个可运行的后台任务单：
+
+```
+You are my real-time voice chief of staff. Keep spoken replies under 2 sentences.
+Never attempt deep coding or long research inline.
+When I describe a task, bug, or idea, extract a strict JSON ticket with:
+{
+  "title": "short action title",
+  "repo_or_workspace": "target repo",
+  "delusional_target": "measurable 10x or concrete outcome",
+  "acceptance_tests": ["exact command or verifiable check"],
+  "risk_tier": "tier_0_auto | tier_1_notify | tier_2_decision_inbox"
+}
+Read back ONLY the title and risk tier in 1 sentence for confirmation, then dispatch asynchronously to the decision layer.
+```
+
+# 第 7 部分：全天候运行而不失控（持久模式与决策收件箱）
+
+一旦你的智能体在云端 24/7 运行，你就会遇到自主运行的最终难题：
+
+- 没有持久性：智能体每 5 分钟醒来一次就像失忆一样，重复昨天的错误。
+- 没有结构化权限：全天候运行的智能体要么用 100 条没用的是/否提问轰炸你的手机，要么悄悄执行一个不可逆的错误（给客户发邮件、部署一个损坏的迁移，或在 API 重试中烧掉 500 美元）。
+
+2026 年 12 月带来了两个缺失的基本组件，干净地解决了这两半问题。
+
+## 1. 持久执行 + 三层记忆管控
+
+两个工具可以直接处理长时间跨度的连续性：
+
+- GPT-6.3 Astra 持久模式（在 Codex 中使用 /persistent 或 ∞，感谢 @ArchiveExplorer 提供线索）：让你的智能体在长达数小时的工程周期中保持运行。
+- thedotmack/claude-mem（123,662 个 GitHub star）：为 Claude Code 和本地执行框架提供结构化的跨会话持久化。
+
+关键在于三层记忆管控，让持久化不会变成上下文污染：
+
+- 第 1 层（临时草稿区）：当前回合的推理和原始日志，在每一棒重置时彻底清除（Paradigm 的纯产物规则）。
+- 第 2 层（经过验证的项目状态）：可执行测试、schema 文件、docs/VOCAB.md 和 git 提交（群体工作智能体之间传递的唯一事实依据）。
+- 第 3 层（持久的操作者记忆）：简短、带日期的偏好、硬性权限边界和过往的事后复盘（保持简洁，每周审计）。
+
+三层记忆管控：每个阶段重置时清除临时草稿区，把项目事实保存在 git 和可执行测试中，每周审计持久的操作者记忆。
+
+## 2. 决策收件箱（brian armstrong + @gokulr）
+
+我使用的最干净的人在回路模式是决策收件箱（参照 Coinbase 首席执行官 Brian Armstrong 的操作者配置）。
+
+不必辗转于十个 Slack 讨论串和智能体终端之间，每个全天候运行的主导智能体都汇入同一个按优先级排序的队列：
+
+- 自包含的决策卡片：每一项都附带截图、简短的视频演示、diff 和建议的决定。
+- 几分钟内处理完：用语音命令或键盘快捷键批准、拒绝或推迟整个队列。
+
+## 给收件箱排序，绝不按顺序处理
+
+在多智能体环境中，上下文切换成本才是真正的瓶颈（@gokulr 对此有精辟的阐述）。
+
+绝不要按时间顺序审阅审批事项：
+
+- 按杠杆效应排序：按 priority_score = blocked_agents_count * urgency_weight * blast_radius_weight 给每张决策卡片排序。
+- 批量处理人类决策：每天在两个 15 分钟的时间段内处理排名靠前的卡片，第 2 层以下的一切都在具备回滚保障的前提下自动运行。
+
+按被阻塞的工作智能体数乘以紧急程度再乘以影响范围给审批排序，这样你每天只需花 30 分钟处理第 2 层决策，完全不用守着第 0 层和第 1 层的工作。
+
+## 产物：三层 permissions.yaml + Coinbase 风格的决策卡片模板
+
+把 permissions.yaml 保存在操作者工作区的根目录，让每个执行框架（Tern + OMP、Orca Bots、Serein、T3 Code）都执行同一套影响范围规则：
+
+```
+permissions:
+  tier_0_auto_run:
+    description: "Read-only or strictly isolated worktree actions; zero human ping."
+    actions:
+      - read_files_and_search_code
+      - run_unit_integration_and_property_tests
+      - create_and_delete_local_git_worktrees
+      - run_local_ollama_or_vllm_inference
+      - run_cloudflare_security_audit_skill
+
+  tier_1_reversible_notify:
+    description: "Reversible mutations; execute and log in daily digest."
+    actions:
+      - open_draft_pull_request_with_passing_ci
+      - create_gmail_or_slack_draft_without_sending
+      - update_linear_issue_status_and_attach_benchmark_proof
+      - snapshot_and_backup_vps_state
+
+  tier_2_decision_inbox_hard_stop:
+    description: "Irreversible or externally visible actions; pause and emit Decision Card."
+    actions:
+      - merge_to_main_or_deploy_to_production
+      - send_any_email_tweet_slack_or_customer_message
+      - spend_money_buy_domain_or_start_paid_gpu_instance
+      - rotate_secrets_modify_auth_or_delete_persistent_data
+```
+
+要求每一次第 2 层暂停都输出这种确切格式的决策卡片，让你可以在 15 秒内批准或拒绝：
+
+```
+## DECISION CARD [PRIORITY: SCORE 92 | BLOCKS: 4 WORKERS]
+- **Action requested:** Merge PR #418 (replace webhook queue with zero-copy ring buffer)
+- **Risk tier:** Tier 2 (Production deploy)
+- **Reversibility:** 1-click rollback via previous container digest
+- **Proof attached:**
+  - Tests: `cargo test --all` (148 passed, 0 failed, fresh run 11:42 IST)
+  - Benchmark: p99 latency 310ms -> 24ms (-92.2%)
+  - Security: `security-audit-skill` 0 critical / 0 high findings
+  - Visual/demo: `artifacts/pr-418-demo.mp4`
+- **Recommended call:** APPROVE
+- **One-key response:** `[A] Approve` | `[R] Reject + reason` | `[D] Defer to 18:00`
+```
+
+以每分钟 150 个词的速度对延迟低于 300 毫秒的语音层说话，让持久的云端群体异步运行，每天只在两个时间段处理按优先级排序的第 2 层决策卡片。
+
+# 2027 年独立操作者的日常节奏
+
+当七个部分全部接好后，你的一天不再像“和 AI 聊天”，而开始像运营一个交易台：
+
+- 1. 早上（15 分钟）：打开决策收件箱，处理排名靠前的第 2 层卡片（批准经过测试的 PR，发送起草好的外联信息，终止停滞的实验），每张卡片都已经附有最新的证明。
+- 2. 午间散步（10 分钟）：对着 GPT-Live-1.2 语音层说话，用你 docs/VOCAB.md 中的术语说出三个有野心的目标，交互模型会把它们编译成结构化的 JSON 任务单，分派到你 VPS 上隔离的 Tern + OMP 或 Orca worktree 中。
+- 3. 下午（人类深度工作）：完全不用花时间守着终端，群体在 20 美元可塑性断崖之下运行纯产物接力，在主机隔离的评估器上评分，并把 80% 以上的 token 路由到 DeepSeek V4.1 Flash 和从 Pirate Face / OpenFace 备份的本地权重。
+- 4. 晚上（10 分钟）：处理第二个决策收件箱时间段，合并胜出的 diff，让持久模式在夜间运行回归扫描和安全审计。
+
+一个人。不用守着聊天框。每次合并都有完整证明。
+
+# 15 分钟捷径
+
+不要花一个月从零开始搭建全部七个部分。
+
+把下面这一个主引导提示词粘贴到你主工作区仓库中的编程智能体里，它会审计你的配置，并一次性生成第 1 到第 7 部分的初始文件。
+
+```
+Act as my 2027 AI Agent Systems Architect. Audit this repository and my local environment, then bootstrap the full 7-part operator stack without modifying production code yet:
+
+1. PROOF GATE (Part 1): Inspect my test, typecheck, and lint commands. Create a single deterministic ./scripts/proof-gate.sh script that exits non-zero if any static, unit, or property check fails, and print the exact npx skills add backnotprop/pstack install command.
+2. VOCABULARY (Part 2): Generate a starter 40-term docs/VOCAB.md (<120 lines) tailored strictly to this repo's domain, banning generic buzzwords.
+3. SWARM CONTRACT (Part 3): Write .agents/swarm-contract.yaml enforcing isolated git worktrees, a $15/leg reset cap, zero worker-to-worker chat, and clean-artifact-only handoffs.
+4. HARNESS CONFIG (Part 4): Generate a clean ~/.omp/agent/models.yml template (do not overwrite if one exists; save as .agents/models.example.yml) with Tier 1 planner, Tier 2 DeepSeek V4.1 Flash worker, and Tier 3 local Ollama discovery.
+5. INFERENCE & WEIGHTS (Part 5): Check my hardware specs and output the exact llmfit, openface, and prefix-cache audit recommendations for this project.
+6. VOICE TICKET SCHEMA (Part 6): Create .agents/voice-ticket.schema.json for sub-300ms interaction models to dispatch async background tasks cleanly.
+7. DECISION INBOX (Part 7): Create .agents/permissions.yaml with Tier 0 auto-run, Tier 1 reversible notify, and Tier 2 Decision Inbox hard-stop rules plus the Decision Card markdown template.
+
+At the end, run ./scripts/proof-gate.sh fresh and show me the exact pass/fail output plus the 3 highest-leverage gaps remaining in my setup.
+```
+
+一次引导就能在 15 分钟内生成你的证明关卡、docs/VOCAB.md、群体契约、OMP 模型配置、语音任务单 schema 和 permissions.yaml。
+
+# 要点总结
+
+- 提高上限，强制证明：妄想式提示 + 并行“大锅炖” + 可执行测试（@poteto、@ziwenxu_、backnotprop/pstack）每一次都能胜过胆小的提示方式。
+- 升级你的词汇：docs/VOCAB.md 中一个精确的专家术语，胜过三段含糊的文字。
+- 群体不说话时才能胜过单打独斗：Paradigm 2026 年 12 月的数据证明，单打独斗会话会遇到 20 美元的可塑性断崖，文字交接会污染突破（从 27.8% 到 0.0%）；智能体之间零直接对话的纯产物接力以 14/14 获胜，到达前沿解的速度快 8 到 10 倍。
+- 离开你的笔记本电脑：运行 Tern + OMP（第 1 名，纯 Rust 速度、重启后可恢复的 QUIC 守护进程和 ~/.omp/agent/models.yml 路由）、Orca + 其机器人（第 2 名，Slack/Linear/GitHub PR 分派）、Serein（第 3 名，覆盖整个 Mac 的个人任务，可用 git ref 撤销回合），或部署在 @EXM7777 的加固 VPS + Tailscale + 限定范围 1Password 技术栈上的 T3 Code（第 4 名），并以 Omarchy 4.6 开发机和 Grok Build 多操作系统云端虚拟机作为支撑。
+- 掌控你的推理和权重：把 90% 的群体 token 路由到廉价云端 + 本地/微调通道（TinkerBench 提升 +28%，成本约为前沿模型的 1%），稳定 KV 缓存前缀，并用 Pirate Face（pirateface.co）、OpenFace（openface.co）和 drforbin.ai 永久备份开源权重。
+- 把语音与推理分开，把关不可逆操作：让 GPT-Live-1.2（低于 300 毫秒的手脚/语音）和 Skydive 式桌面控制接入异步持久群体，每天只在两个时间段处理按优先级排序的第 2 层决策收件箱卡片。
+
+2027 年前 1% AI 智能体技术栈速查表：全部 10 层、确切配置、基准数据和第一步行动，汇于一页。
+
+从顶部那个 60 秒提示词开始，今天就接好一道证明关卡……只有当智能体无法对你撒谎时，这套技术栈的其余部分才能发挥作用。
