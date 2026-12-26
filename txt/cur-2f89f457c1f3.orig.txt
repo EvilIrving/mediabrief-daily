@@ -1,0 +1,263 @@
+https://infrequently.org/2026/12/contemporary-web-architecture-repair-playbook/
+
+# Contemporary Web Architecture
+
+## Part 2: A Remediation Playbook
+
+In Part 1 we examined the attitudes, guardrails, and processes that set teams up for success in the late 2020s. But what about existing web apps?
+
+Contents
+
+- Mo Code, Mo Problems
+
+- Notes for Managers
+
+- Metrics As Narratives
+
+- We Don't Have to Live Like This
+
+I won't sugarcoat it: if popular legacy, desktop-centric frameworks like React, Angular, Next, Apollo, or TanStack are in a product, the team is already in The Bad Place. But they're not alone; most of the folks I work with are. And we are often introduced after someone outside the team notices.<sup>1</sup> Teams talking to me are usually in crisis as political pressure to address dreadful performance mounts.
+
+Fixing systems in this state is *hard*, but not because of the technologies involved. The primary impediment to progress is frameworkism — a set of mistaken priors as stubborn as they are destructive. Repairing systems in this state is both a technical and organisational challenge. Here are a few approaches to drive positive change on both fronts:
+
+1. **Get a grip on the *real* browser support matrix.**
+
+  For existing sites, the admonition to *"assume contemporary browsers and worst-case hardware"* will sit uncomfortably alongside the choices embedded in an underperforming stack. Many leaders view the mismatch as harmless. My take is less charitable: the reason systems light on fire is a lack of situational awareness.<sup>2</sup>
+
+  Marking technology choices to market is the basis of effective repairs. To start down this path, teams benefit from reviewing their data to reset their understanding of the devices and browsers users visit from. What invariably jumps out is that *nobody* is using Internet Explorer, and a plurality arrive from low-spec Androids.
+
+  This new understanding leads naturally to policy: **no polyfills, transpilation, or frameworks for browsers that aren't in the modern cohort.**
+
+  Trim product documentation to exclude legacy browsers and restate support policies in terms of a look-back window, rather than specific versions; e.g.: *"Versions of X, Y, and Z released in the last 18 months are supported."*<sup>3</sup>
+
+  Once the matrix is reset, reconsider tech choices in that new light. The core design choices in React (vs., say, Preact) are all about legacy constraints the product no longer has. So can things be lightened up? Probably.
+
+  This line of questioning leads to useful audits of dependencies and toolchains. Remember too that in a world of auto-updating browsers, the support window continues to slide. Effective managers schedule reviews (annual is fine) to re-calibrate baselines. This can free teams to be *more* aggressive than Chrome's "baseline", particularly for features accessible as Progressive Enhancements.
+
+  But data is only as useful as our ability to appreciate what it represents.
+
+2. **Walk a mile in your user's shoes.**
+
+  Arm your team with the same low-end hardware that real users carry. Buy and distribute *extremely* cheap Androids and laptops. Live as your users do, and performance will take appropriate priority.
+
+3. **Read the bundle(s), then audit them.**
+
+  Accretion of code through NPM ensures that eventually no one in the team has a good handle on what's in the bundle, or why it keeps growing. Because JavaScript is the most expensive resource, byte-for-byte, this growth is a threat to the user experience.
+
+  The most effective antidote is also the most manual: open DevTools, go to the the Network panel, then load a heavily trafficked route in the app. Find the largest script, right-click to open it in the Sources panel, pretty-print the code, then copy/paste it into the editor of your choice.
+
+  Then start reading.
+
+  Yes, actually read the minified output from the bundler. It might take a few hours; that's OK. Look for obsolete dependencies (e.g., `core-js`, `lodash`), compatibility shims, inlined polyfills, and large `base64`-encoded resources inlined in the bundle.
+
+  As you scroll, keep a list of mysteries to run down.
+
+  Rinse/repeat for any first-party script larger than 20K (gzipped).
+
+  Next, get a visual feel for what's in these bundles. Webpack, Rolldown, Vite, and other build tools have bundle analyser plugins. Add one to your pipeline, then use the resulting treemap to get a sense for what's contributing heft.
+
+  Note any large modules you can't explain, or which you might want to investigate for removal. Also take note of modules that your earlier scans suggest are over-included.<sup>4</sup>
+
+  Armed with both views, begin conversations with colleagues about what can be done to trim things down.
+
+  *For "extra credit", use coverage tools to visualise the fraction and content of code that remains unused while traversing a full critical user journey. The results are often harrowing, but thankfully automation can be stood up to track it.*<sup>5</sup>
+
+4. **Collect product-specific session length data.**
+
+  Existing sites almost always collect RUM data, and products with sizeable traffic also tend to appear in CrUX. Both views allow teams to understand the total number of navigations — including soft navigations — in representative sessions.
+
+  If the majority of sessions involve fewer than ten navigations (> 90% soft navigations), chart a path away from SPA technologies *immediately.* Plan for this in parallel with steps to trim the existing codebase.
+
+5. **Clamp JavaScript bundles & institute IOU processes.**
+
+  Sites saddled with SPA architectures *always* need controls over script payloads. It's imperative that management institute payload budgets if they are not already managed. Morale and product velocity are harmed by bundle size increases, and catching regression early builds confidence. CI/CD systems need to track sizes and alert on regressions, rejecting PRs that increase overall script payloads.
+
+  To accommodate the churn inherent in active product development, an IOU process must be instituted. Automation can support this effort by blocking PRs on bundle growth. Log exceptions that are granted and ensure they are chased up later by a designated IOU manager.<sup>6</sup>
+
+  A recurring meeting to review bundle growth and IOUs is often necessary. IOU managers must be given the power to reject future commits from folks that haven't resolved past debts in a timely way.<sup>7</sup>
+
+6. **Fumigate for *"preloading."***
+
+  A destructive pattern emerges in some large organisations: sub-sections of a site add dependencies to common bundles as a way to reduce switching time for infrequently visited experiences. Until guardrails are erected, the commons will degrade.
+
+  Teams with session length data can get information about soft navigations. Use this data to judge the utility of commonly imported code. Unflinchingly remove anything that isn't needed in primary entrypoints. Code for infrequently used parts of the site must only ever be loaded in a *"pay for play"* way. This sets the organisation up for a culture of accountability for engineering outcomes.
+
+  These changes require political courage, particularly when important features come in hot. It's helpful to have pre-authorisation to maintain quality checks from upper management when this happens. Get commitments in writing as soon as possible.
+
+7. **Consider a JavaScript tourniquet.**
+
+  Because JavaScript is the most expensive resource type, and because page weight is the primary correlate of responsiveness, reduce the amount of JavaScript sent to the client is usually the single most impactful thing teams can do.
+
+  This work takes many forms, but for teams that have invested in "SSR" technology, one unreasonably successful approach can be to "convert" their SPA into an MPA by having the server send HTML *without a JavaScript chaser.* That is, omit the `<script>` tags for "hydration."
+
+  This is a scrappy way to bootstrap a Server-Side First strategy. Progressive Enhancement from this baseline can deliver immediate progress without abandoning a codebase wholesale, buying an organisation time to port to a faster stack.
+
+  Yes, pages will need fixes to ensure actions work correctly, but those were hidden accessibility bugs for *existing* users that failed to load heavyweight JavaScript bundles.
+
+  Some interactions will need to be re-built, providing an opportunity to create islands of interactivity with Web Components. These modern components can be developed separately from the legacy codebase. Teams in this position are often astonished by how much is possible with tiny amounts of modern JavaScript and DOM.
+
+8. **Celebrate wins that will hold.**
+
+  Teams in performance rehab are on a journey whose length they may not yet perceive. Given the amount of learning and organisational politics involved, it's important that teams find a way to stay positive while acknowledging that they aren't winning...yet.
+
+  This creates imperatives for managers. Not only are they going to need to come up to speed on metrics and statistical methods, but their support is essential to efforts to learn about the system.<sup>8</sup> Backsliding saps morale and momentum, and managers can help efforts pay off by only celebrating wins once they are are buttressed by guardrails.
+
+  This will feel unsatisfying at first, but it's essential in building an engineering culture; the goal isn't (only) quick fixes, but mastery over the system. That only comes from uncovering root causes and developing the management controls and processes necessary to keep the system healthy.
+
+# Mo Code, Mo Problems
+
+This series — like those before it — keeps hammering a single message: abysmal frontend performance is a direct result of maladapted cultural norms. An ethos that accepts marketing about *"great UX and DX"* from influencers in lieu of analysis will always breed failure.
+
+The antitoxin isn't to throw out the web and re-write in Rust, but rather to get grounded in reality. From there, we can begin to trim away what benefits neither the product nor users.
+
+A recent talk by Richard Feldman on dependency cultures captures this dynamic well: folks in the JavaScript ecosystem *tend* to reach for packages with overlarge transitive dependency graphs.
+
+This habit isn't harmless on the server (see the node Ecosystem Community's work for more on that) but monthly bills place a limiting factor on damage done behid the NIC. Code that runs "for free" on the client interacts with the properties of slow networks and low-end CPUs in shockingly expensive ways. Those costs present as unstructured, high-interest loans against usability. The debt compounds until the negative consequences are visible to even the wealthiest users. Like mold creeping across a ceiling, the visible damage undersells the impact.
+
+The goal is mastery, and most effective way to bring management capacity in line with system complexity is to reduce it. All else equal, that means less code — including dependencies — is better, no matter where it executes.
+
+# Notes for Managers
+
+The first commitment of management must be *honesty to evidence.*
+
+Reward folks who investigate deeply and make changes on the basis of better data (rather than marketing). Sometimes data doesn't make sense, or isn't correct. The job in these cases is to catalyse inquiry.
+
+Per the previous post, here's a list of management actions that kickstart the journey and foster an evidence-based engineering culture:
+
+- **Create a shared communication channel.**
+
+  Don't be precious about official job responsibilities. Throw everyone that can help into a single chat room, including senior people who can help unblock efforts. Encourage aggressive sharing of mysteries, data, and traces. Support and celebrate the people who bring insights to the group. Ignore titles within the sphere of the performance improvement effort.
+
+- **Get critical user journeys instrumented in both bench and RUM environments.**
+
+- **Acquire, distribute, *and model use of* low-spec devices.**
+
+  Try using the $200 laptop and $150 phone for all your work for at least one day a week. Report back to the team when things feel bad in the product. Recognise engineers and PMs who do the same. Record observations in the issue tracker for investigation.
+
+- **Institute regular metrics check-ins.**
+
+  If there isn't a weekly meeting, start one. The goal is to provide visibility about progress and challenges to the whole org. Good ideas come from unexpected quarters, so invite everyone who has something to contribute or whose buy-in you will need to keep the effort funded.
+
+  Hone the format as you go, but cover at least:
+
+  - Heartbeat metrics, both from RUM and lab data.
+
+    - Spotlight regressions *and prevented regressions.*
+
+  - IOU status
+
+  - Recent wins from around the team
+
+  - Comparative/competitive analysis (if applicable)
+
+  - Open discussion about mysteries (there will be many!)
+
+- **Make space for investigations.**
+
+  The site is not performing *because it is not under control.* It cannot be brought to health without encouraging teams to learn deeply about what is in bundles, `node_modules`, and all the rest. Document the findings and distribute them widely. Celebrate wins that are derived from these new understandings, as well as reports that generate new understanding but result in no change. Learning is not measured in PRs.
+
+- **Communicate that Progressive Enhancement is the North Star.**
+
+  You might not be able to get there immediately,<sup>9</sup> but encourage folks to start building in this way. Explore interactive islands (Web Components) that don't drag dependency hairballs in tow. Look into the tourniquet approach, and encourage server-sent streaming markup whenever new feature development starts back up.
+
+- **Plan for a bake off.**
+
+  A team that is firefighting might not imagine it can think beyond the current crisis. Managers can work against this by pencilling in a week for exploration some distance out (a quarter is usually about right). Use this bake off time to trial new approaches. Rebuild a well-understood part of the app in multiple styles and technologies. Judge the results of the hackathon-style effort using objective success metrics proposed by engineering leads and ratified ahead of time.
+
+  Use what the team learns from the bake off to identify contenders for a new stack. There is rarely 1:1 symmetry between prototypes and the final set of choices, but everyone should be able to identify how the bake off influenced choices made downstream.
+
+- **Treat JavaScript as the enemy, not the solution. Be ruthless about eliminating it.**
+
+  Script costs bandwidth, CPU time, and memory out of all proportion to value. Reward and encourage engineers that replace dependencies with lighter weight alternatives or (better yet) remove them entirely. Track JavaScript payloads in your metrics check-ins. Set hard limits on script and enforce them. Celebrate crossing size reduction thresholds, starting with a party at 50% reduction in initial script payload.
+
+# Metrics As Narratives
+
+Amrita Mishra made a deep point in reviewing this post: the metrics managers focus on have power to shape how the team works. This presents obvious challenges for managers who are learning about the depth of rot as repairs progress. Initial metrics choices are bound to be wrong in some way, but the alternative — not having any statistical grounding — is always worse.
+
+Thankfully, modern analytics and the Core Web Vitals dataset provide high-quality, low-effort snapshots of the product's user experience.
+
+Newer metrics like Interaction-to-Next Paint, Long Tasks, and Long Animation Frame attribution provide additional breadcrumbs to measure the impact of SPA-justified frameworks on the user experience. Marry this data to loading metrics to build a site-specific, RUM-derived percent-good-sessions metric that can be reported up and down the organisation.
+
+The small model I've previously presented — immeasurably improved in Dora's presentation — takes as rote that metrics will change as teams learn. This is natural, and something that managers must anticipate. Systems in trouble are not well-understood, which means they cannot be well-managed. This stokes a desire to measure from multiple vantage points.
+
+Gather both RUM and lab data in an ongoing fashion and make efforts to validate and reconcile them. Over time, this will drive understanding of the factors influencing the user experience — but only if metrics are used as a challenge to generate understanding, rather than a permission structure to excuse a broken *status quo.*
+
+Every complex system contains mysteries, and every web page is inherently complex. Triangulate an understanding of the user experience from multiple angles, and treat metrics as tunable instruments that tell a story. Start the narrative with an honest evaluation of the issues that triggered fire-fighting, else there won't be any tension to relieve in the final act.
+
+Teams on a performance journey will need to tell their story regularly, both to sibling organisations and upper management. This is a chance to rebuild reputational damage done by the system falling into disrepair. Only when a bias to evidence is firmly in place can upper management rely on the new metrics being presented, so highlight the struggle inherent in building understanding.
+
+As a manager, retain suspicion of metrics that don't match your experience on low-spec machines, and celebrate investigations that bring metrics in line with how the system feels to use. Teams that master their systems are curious about the world, and your job is to reward that instinct while preventing evidence-free assertions about how UX can be improved from taking root.
+
+# We Don't Have to Live Like This
+
+I'm tired.
+
+Tired of seeing teams in pain. Tired of watching blind adherence to frameworks drive up costs, chase out the best engineers, and imperil product success. Tired of seeing strong developers pour their lives into systems they regret but feel powerless to change. Tired of watching frameworkism curdle into political disfavour, stoning heretics who dare suggest that time spent on the frontend treadmill isn't equivalent to product success.
+
+But most of all, I'm tired of the web getting a bad rep because frameworkists fail to deliver.
+
+The predictable medium-term consequence isn't that frameworkists live easy lives once they've won adoption for their preferred technology. Their days are filled with status-maintenance toil to retain political standing, signing their firm up for the *next* bad idea too. The bottomless pit of migrations isn't your imagination.
+
+It's exhausting, and as the predictable failures mount, the business loses faith, hurting the careers of the folks that recommended frameworks in lieu of understanding their users. The only reason we aren't awash in tales of these failures is the JavaScript-industrial-complex's omerta — but that dam is showing signs of stress.
+
+Putting out performance fires creates opportunity to opt-out. You *don't* have to jump every time a big YouTube channel posts a video with a shocked-face, ALL CAPS thumbnail mouth-breathing about a new framework.
+
+The pain was always opt-in, and relief never comes from switching frameworks; it comes from trusting evidence more than the herd.
+
+Next time: does the addition of robots to a team change performance thinking? How?
+
+Thanks to Amrita Mishra and Andy Luhrs for their feedback on drafts of this post.
+
+# FOOTNOTES
+
+1. An executive who tries the app from conference wifi. The marketing teams wondering why Google's tools highlight poor Core Web Vitals numbers as a reason for poor search ranking. The report from a family member about the site feeling slow on their device. The contract that sets aggressive load time targets...*on a smart TV.* All of these events have triggered (belated) firefighting in teams I've consulted with. And there's never just one bug hiding under the rock. ⇐
+
+2. It was a lack of situational awareness that allowed the team to adopt inappropriate technologies in the first place. Leadership dedicated to evidence-based decision making and equipped with a clear understanding of the devices, networks, and browsers of their addressable market would have aggressively steered away from React & Co. in the first place.
+
+  The reality of today's devices and networks foreshadow unacceptable latency increases for each additional KB of JavaScript. This means teams without an innate fear of script are definitionally out of touch. The acceptable script ceiling for sites looking to beat the plateau is surprisingly low.<sup>11</sup> ⇐
+
+3. My personal view is that responsible browser support windows are narrower than 18 months given the current security landscape. ESR versions of browsers may need some accommodation, but I predict ESR windows will shrink as release tempos rise to deal with the increased pace of vulnerability discovery. Six months is not too short a timeframe for official, main-line support. This sort of policy is buttressed by baseline accessibility created by Progressive Enhancement.
+
+  Not every organisation can get to such an aggressive window, but the important thing is to communicate the target as *rolling* contract. Setting expectations that legacy engines are dead and gone from product development is the only way to fly. ⇐
+
+4. Many NPM-imported modules still vend "barrel files" by default, and it may be possible to include thinner slices with trivial changes. In other cases you might spot whole libraries whose inclusion can be replaced with one-liners. ⇐
+
+5. Both Puppeteer and Playwright expose similar information surfaced from the Chrome Devtools Protocol. When critical journeys are automated and run regularly, a report highlighting coverage as a percentage of code sent can be directionally helpful in gauging progress, both within the team and for upper management. Being able to say *"we increased the fraction of useful code over the wire by XX%"* builds confidence that efforts are paying off. Obviously, coverage analysis cannot be relied on as the single signal of health. But in the context of aggressive bundle size reductions, it can help to tell the story of systemic improvement. ⇐
+
+6. Ensure that IOU managers are the same folks empowered to grant exceptions. Avoid creating a separate class of sin eaters or process nags, and ensure that senior engineers and managers are in the exception-grating/IOU-chasing cohort. Asking for, and receiving, an IOU must be a weighty responsibility. ⇐
+
+7. Getting products healthy is as much about building cultures that hold a quality bar as it is about any individual fix. Bundle size gates are an early test of management's will to learn and facilitate change. A team that can't reject commits on the basis of quality defects can't stay fast. ⇐
+
+8. Managers caught in a firefighting situation are in a tough spot organisationally.
+
+  They may have made optimistic representations to senior management about the tech stack that their expanded understanding of the situation shows to be in trouble. Previous representations about the benefits of their tech choices can't be relied on, and leaders will fear that their credibility is on the line. And it is.
+
+  But the only way is through.
+
+  Leaders in this position are well served by surfacing what they've learned upward, what known-unknowns remain, and how space is being made to get the team's arms around the problem. Communicating the opportunity to increase engagement below the plateau, and the value of strategic performance helps make space for the work.
+
+  Conversely, hiding the ball always fails. The effort needed to understand the situation leads to a desire for re-platforming, which is a cost that cannot be paid without support. The basis for that decision must be pre-socialised, else it will face a higher probability of rejection.
+
+  The sooner everyone gets on the same page, the sooner trust can be re-built. ⇐
+
+9. Some application types aren't natural fits for Progressive Enhancement and MPA architecture thanks to extended session length.
+
+  Teams in this situation face the hardest problem set. They can't escape the baseline cost of client-side JS infrastructure, which means they are always on the back foot when it comes to increasing access and reducing latency. They must become unflinchingly aggressive about bundle size reduction; specifically, they must institute policies to:
+
+  - Ensure no uncaught regressions.
+
+  - Get IOUs paid back in less than a quarter.
+
+  - Swap out any dependency to reduce baseline costs.
+
+  This will feel just as unnatural as moving back to the server, but it's also what's necessary. Throwing React *et al.* overboard is only the start. The math is unforgiving, making the need for control and understanding urgent. ⇐
+
+10. The lemon vendors *constantly* try to distract from their atrocious real-world results with micro-optimisation key jingling. This is a tell. Systems that are confident in their results don't spend time talking about JavaScript, they foreground how they help you serve HTML and CSS in a streaming way, then enable progressive enhancements on top with as little script as possible. ⇐
+
+11. Yes, treating each KB of JavaScript as equally destructive as the next is, in some ways, a category error. But it's also directionally correct. Teams stuck in the tar pit of NPM-amalgamated JavaScript benefit from coarse-grained guidance because the details of the situation have run away from them. Had that *not* been the case, they would never have settled for tools as consistently blighted as React, Apollo, or Next.
+
+  Not only would they have become aware that they weren't performing in their own apps, but they would have likely come into contact with some of the evidence that they don't work for anyone else, either.
+
+  But they weren't, and they didn't. Teams in this situation are poorly served by fine-grained advice on micro-optimisations, scheduling, and payload ordering. Those techniques *can* matter, but you don't give tips on the correct butterfly stroke form to a drowning person who self-evidently wasn't trained to swim in the first place.
+
+  Coarse-grained, directionally correct (occasionally inappropriate) guidance is the best way to meet teams like this where they are. Setting rough goals gives everyone a framework for success that enables the learning process of digging into the system and coming to understand how it really works. This process of directed evaluation builds mastery over the system and is the preparation necessary for judging the potential applicability of future micro-optimisations.<sup>10</sup> ⇐

@@ -1,0 +1,190 @@
+https://jack-vanlightly.com/blog/2026/12/19/what-i-found-running-specular-on-apache-iceberg-core
+
+This is a follow on post from my “What I found running Specular on Apache Kafka consumer groups”.
+
+A couple of years ago I formally verified Apache Iceberg v2 and wrote about its consistency model on my blog. So naturally, I figured Iceberg would make a good next target for my campaign of terror with Specular.
+
+Apache Iceberg has a lot of modules but I wanted to focus on the core module, focusing on table operations, garbage collection and the REST catalog. With the help of Neon, we settled on the following guidance: apache-iceberg-guidance.md. Again I chose a mix of Neon high and xhigh across the various Specular stages (choosing xhigh on things like analysis and high on integration test generation).
+
+It took 7.5 hours and came back with 65 “confirmed” bugs, of which it found 9 were already reported and 56 were new. Remarkably, the consumer groups run found 67 unique bugs after 7 hours. Maybe it was just a coincidence to match so closely. Also one security bug was found though I didn’t ask for that and have removed the bug from this post and any shared artifacts with the community (I am disclosing it privately).
+
+UPDATE: Early triage shows that some of the “NEW” designated bugs are fully or partially known (but not fixed in main yet) with existing GitHub issues. Specular has some bugs related to how it detects GitHub issues/PRs (which I am sure will be fixed very soon).
+
+Classifying the bugs found by Specular
+
+As described in my last post, Specular uses the codes MC (TLA+ spec with model checking) and CR (code review) to indicate the source of each bug. Additionally, Specular uses levels 0-4 in its reproduction tests (with level 0 being tests run against completely unmodified code, up to level 4 where some code modifications are injected to help the system reach a hard-to-reach state). Though such hard-to-reach states must be provably reachable.
+
+59 of the bugs only needed level 0 and 6 bugs needed level 1 (some timing support - aka adding some delays). Levels 2 and 3 were not required at all.
+
+In the last post I differentiated between pure protocol bug and protocol implementation bug. Determining whether its protocol design or implementation is more of an art than a science. Neon and I had agreed that the following was a good guide for each decision: “Can the bug be fixed without changing public API contracts, caller obligations, file formats etc?” But Iceberg is much harder to pin down. While it has file format specs, it has no rigorous protocol for OCC conflict validation, two-phase snapshot expiration, GC, retry cleanup, WAP cherry-pick deduplication (and so on). Any such protocol is based on the conventions established by the Java library.
+
+So in this write-up I’m classifying according to safety and liveness classes.
+
+Classifying bugs into safety and liveness classes
+
+Group A. Data & State Safety (Committed Table State Is Wrong)
+
+- Physical File / Data Loss (8 bugs): MC-1, MC-4, MC-23, MC-24, MC-25, MC-27, MC-30, CR-D-47. Live committed data files, manifests, manifest lists, or caller-owned external manifests are physically deleted from object storage (unrecoverable from storage).
+
+- Logical Data Loss / Lost Commits / Silent Row Hiding (10 bugs): MC-2, MC-5, MC-13, MC-20, MC-29, CR-D-11, CR-D-24, CR-D-61, CR-D-64, CR-D-78. Committed writes are silently dropped/rewound or live rows are permanently hidden by stale or promoted delete sequence numbers. Files may remain on storage, but committed table state loses or masks live rows.
+
+- Data Resurrection & Stale-Data Survival (6 bugs): MC-9, MC-12, MC-19, CR-D-21, CR-D-41, CR-D-77. Deleted rows come back to life (e.g., jumping an equality-delete sequence watermark), or pre-REPLACE TABLE / unreplaced files / deleted branches survive or reappear in committed state.
+
+- Data Duplication (2 bugs): MC-22, CR-D-39 (secondary on MC-2). Exactly-once WAP/cherry-pick semantics fail: live DataFile entries and rows are committed twice onto main, or duplicate/unaudited wap.id snapshots are published.
+
+- Format v3 Row Lineage & Sequence-Number Corruption (3 bugs): MC-15, MC-16, MC-18 (secondary on MC-5, MC-11, MC-19, CR-D-11). Rows stay readable, but Format v3 immutable rowid / next_row_id uniqueness or lastSequenceNumber monotonicity is permanently violated (breaking CDC, materialized views, and future delete ordering).
+
+Group B. Read Consistency, Isolation
+
+- Read Consistency & Cross-Table Isolation Violations (5 bugs): MC-14, MC-33, CR-D-56, CR-D-67, CR-D-81. Underlying table data is not destroyed, yet readers observe an inconsistent view: silently skipped snapshots or empty scans (MC-33, CR-D-56), stale pre-replace data from an uninvalidated cache (CR-D-81), falsely skipped column stats in distributed scans (CR-D-67), reading a recreated table's files into an old handle (CR-D-56), or cross-table write-skew (MC-14).
+
+Group C. Denial of Service / Unreadable table or branch (Bricked Metadata)
+
+- Permanent Table / Branch Unreadability (7 bugs): MC-11, MC-17, MC-26, MC-31, CR-D-15, CR-D-53, CR-D-89. Committed metadata breaks a hard invariant (duplicate active v3 DVs, dropped live schema/spec, corrupted schema/spec index maps, branch pointing to expired files, v1→v3 null row-count unboxing), causing every subsequent scan or write to fail hard until manual repair/rollback.
+
+Group D. Liveness & Operational Hygiene
+
+- Operation Liveness, Deadlocks & Spurious Aborts (10 bugs): MC-3, MC-6, MC-21, CR-D-58, CR-D-59, CR-D-68, CR-D-74, CR-D-75, CR-D-79, CR-D-91. Progress failures: permanent HTTP thread deadlock (CR-D-91), zero-retry abort under any concurrent commit (MC-21), false commit-failure reporting (MC-3), or uncaught NPEs / spurious conflict errors aborting valid operations.
+
+- GC Liveness — Orphaned Files, Dangling DVs & Unreclaimed Stats (10 bugs): MC-8, MC-10, MC-28, CR-D-12, CR-D-19, CR-D-20, CR-D-51, CR-D-69, CR-D-70, CR-D-84. Storage-reclamation liveness failures: deleted data files, merged Puffin blobs, dangling Format v3 DVs, or expired statistics are never reclaimed and leak permanently.
+
+- Metadata Hygiene, Metrics & Storage Placement (4 bugs): CR-D-14, CR-D-60, CR-D-76, CR-D-85. Inflated summary metrics across retries (CR-D-14, CR-D-76), files written under deprecated table/data prefixes (CR-D-60), or metadata history/property edge cases (CR-D-85).
+
+Like last time, I further broke down severity into normalized likelihood of high, medium and low. Specular Critical means just pure impact, and Risk Critical means both critical impact + normalized high likelihood.
+
++----------------------------------------------------+-------+----+----+----------+-----------+
+| Failure Mode (Primary Impact)                      | Total | MC | CR | SpecCrit | RiskCrit* |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| DATA & STATE SAFETY (29 bugs — 44.6%)              |       |    |    |          |           |
+|   Logical Data Loss, Lost Commits & Row Hiding     |    10 |  5 |  5 |       10 |         0 |
+|   Physical File / Data Loss                        |     8 |  7 |  1 |        8 |         2 |
+|   Data Resurrection & Stale-Data Survival          |     6 |  3 |  3 |        6 |         1 |
+|   Format v3 Row Lineage & Sequence Corruption      |     3 |  3 |  0 |        3 |         0 |
+|   Data Duplication & Duplicate WAP Publishing      |     2 |  1 |  1 |        2 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| TABLE / BRANCH UNREADABILITY (7 bugs — 10.8%)      |       |    |    |          |           |
+|   Permanent Table / Branch Unreadability           |     7 |  4 |  3 |        7 |         1 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| READ CONSISTENCY & ISOLATION (5 bugs — 7.7%)       |       |    |    |          |           |
+|   Read Consistency, Stale/Skipped Reads & Skew     |     5 |  2 |  3 |        2 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| LIVENESS & OPERATIONAL HYGIENE (24 bugs — 36.9%)   |       |    |    |          |           |
+|   Operation Liveness, Deadlocks & Spurious Aborts  |    10 |  3 |  7 |        1 |         0 |
+|   GC Liveness — Orphaned Files, Dangling DVs/Stats |    10 |  3 |  7 |        0 |         0 |
+|   Metadata Hygiene, Metrics & Storage Placement    |     4 |  0 |  4 |        0 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| Total (Disclosed Unique Bugs)                      |    65 | 31 | 34 |       39 |         4 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+
+* RiskCrit = Critical severity + Norm. High Likelihood
+
+Core module subsystem hotspots
+
+Across the 65 unique bugs, Core Table subsystems account for 49 bugs (75.4%) and Catalog & Transport subsystems account for 16 bugs (24.6%).
+
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Layer               | Subsystem                                   | Total | Specular Crit | Risk Crit* |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Core Table          | Deletes, Isolation, DVs & Row Lineage       |    15 |             8 |          2 |
+| Core Table          | OCC Commits, Retries & Manifests            |    12 |             7 |          0 |
+| Core Table          | Snapshot Expiration & File GC               |    12 |             6 |          1 |
+| Core Table          | Branches, WAP, Cherry-Pick & Metadata       |    10 |             5 |          0 |
+| Core Table          | Subtotal                                    |    49 |            26 |          3 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Catalog & Transport | REST Catalog Protocol, Requirements & Cache |    14 |            11 |          1 |
+| Catalog & Transport | Metastore Catalog & Replace Transactions    |     2 |             2 |          0 |
+| Catalog & Transport | Subtotal                                    |    16 |            13 |          1 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Total               | All Subsystems                              |    65 |            39 |          4 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+*Post-hoc Overall Risk Critical (Specular Critical + Norm. High likelihood).
+
+Format v3 Exposure
+
+Because Format v3 builds directly atop Format v2's snapshot, manifest, expiration, and REST catalog machinery, every single one of the 65 confirmed bugs affects Format v3 tables. More specifically, 23 of the 65 bugs (35.4%) directly relate to format v3 features, either exclusively in v3 code paths (7 bugs, 10.8%) or in shared v2/v3 paths that directly corrupt v3 Deletion Vectors, Row Lineage (first_row_id / next_row_id), or v3 table encryption (16 bugs, 24.6%):
+
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| Format Scope                      | Total | Share | MC | CR | SpecCrit | RiskCrit* |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| v3-only (DVs, Lineage, v3 Writer) |     7 | 10.8% |  3 |  4 |        4 |         1 |
+| v2 & v3 with Direct v3 Impact     |    16 | 24.6% |  6 | 10 |        9 |         1 |
+| Shared v2 & v3 Core / REST / GC   |    42 | 64.6% | 22 | 20 |       26 |         2 |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| Total (All 65 Affect Format v3)   |    65 |  100% | 31 | 34 |       39 |         4 |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+
+Some example bugs
+
+#1 — CR-D-15: Duplicate Active Format v3 Deletion Vectors via BaseRewriteFiles
+
+UPDATE: Specular missed that an issue for this was opened two weeks ago:
+
+- Issue #19374: https://github.com/apache/iceberg/issues/19374
+
+- PR #19381: https://github.com/apache/iceberg/pull/19381
+
+- PR #18224: https://github.com/apache/iceberg/pull/18224
+
+- Related read-side issue #17206: https://github.com/apache/iceberg/issues/17206
+
+This bug makes a table unreadable and involves a table that began as v2 (with positional deletes) and has switched to v3 (with deletion vectors).
+
+Start with a Format v3 table fruit(name, fruit) (upgraded from v2) at Snapshot0. A single data file, F1.parquet (Manifest0), holds three rows: ('jack', 'apple'), ('sarah', 'orange'), and ('john', 'pineapple'). A legacy v2 position-delete file, D_pos (Manifest1), marks john as deleted.
+
+Two writers start concurrently from Snapshot0.
+
+- Writer A runs DELETE FROM fruit WHERE name = 'sarah' and writes a new Format v3 deletion vector, DV_a.puffin, marking both sarah and john deleted. Because row-level deletes leave legacy v2 delete files untouched, Writer A commits Snapshot1 with F1.parquet, D_pos, and DV_a.puffin (Manifest2) all live—still valid, since F1.parquet has only one deletion vector.
+
+- Meanwhile, Writer B is a background delete-compaction job that rewrites D_pos into its own deletion vector, DV_b.puffin, marking john deleted. When Writer B refreshes onto Snapshot1 to commit, D_pos is still present, so its missing-file check passes. Unlike Writer A, however, file rewrites never check whether a concurrent commit already added a deletion vector for F1.parquet (nor merge against deletion vectors from prior snapshots). Writer B commits Snapshot2, removing D_pos (Manifest3), adding DV_b.puffin (Manifest4), and keeping DV_a.puffin (Manifest2) intact.
+
+F1.parquet now has two active deletion vectors in Snapshot2, violating Format v3's at-most-one-DV rule and causing every subsequent table scan to fail permanently with ValidationException: Can't index multiple DVs.
+
+#2 — MC-9: Silent Row Resurrection via Pruned Equality Deletes
+
+UPDATE: Specular missed that a PR exists since Nov 9th for this bug (https://github.com/apache/iceberg/pull/18846), however, there is another way of reaching this end state via BaseReplacePartitions that Specular included in its notes which is genuinely NEW.
+
+Invariant violated: A Copy-on-Write overwrite must abort if a concurrent commit deletes rows from any file being rewritten, because an equality delete file applies to a data file iff seq(data_file) < seq(delete_file).
+
+Start with a Format v2 or v3 table fruit(name, fruit) at Snapshot0. A single data file, F1.parquet (Manifest0, sequence number 1), holds three rows: ('jack', 'apple'), ('sarah', 'orange'), and ('john', 'pineapple').
+
+Two writers start concurrently from Snapshot0.
+
+- Writer 1 runs a Copy-on-Write DELETE FROM fruit WHERE name = 'jack', rewriting F1.parquet into a new file F1_rewritten.parquet that keeps the two untouched rows ('sarah', 'orange') and ('john', 'pineapple') and passes its query filter (name = 'jack') for conflict detection.
+
+- Before Writer 1 commits, Writer 2 runs a Merge-on-Read DELETE FROM fruit WHERE name = 'sarah' and commits Snapshot1 (sequence number 2), adding an equality delete file EQ_DEL.parquet (Manifest1) with name = 'sarah'. Because F1.parquet has sequence number 1 (< 2), EQ_DEL.parquet validly deletes sarah at Snapshot1.
+
+- Writer 1 now refreshes onto Snapshot1 to commit its overwrite. When Iceberg checks for concurrent deletes against F1.parquet, it filters concurrent delete manifests using Writer 1's query predicate (name = 'jack') rather than F1.parquet's own row range (['jack', 'sarah']). Because EQ_DEL.parquet only has column bounds ['sarah', 'sarah'], Iceberg prunes it out before checking whether it conflicts with F1.parquet. Validation passes, and Writer 1 commits Snapshot2, removing F1.parquet (Manifest2), keeping EQ_DEL.parquet (Manifest1, sequence number 2), and adding F1_rewritten.parquet (Manifest3) at sequence number 3.
+
+Since equality deletes only apply to data files with a strictly lower sequence number (3 > 2), every reader scanning Snapshot2 ignores EQ_DEL.parquet, thus silently and permanently resurrecting ('sarah', 'orange').
+
+#3 — MC-30: REST Snapshot Expiration Wipes `main` & Physically Deletes Live Data
+
+UPDATE: An issue was created in 2023 that is relevant to this bug, but was auto-closed as stale in 2024. A 2025 comment lamented the closing of the issue as it was a genuine issue to be addressed. https://github.com/apache/iceberg/issues/6710
+
+Invariant violated: Snapshot expiration must never remove a snapshot referenced by an active ref (especially main), and main must never be silently deleted.
+
+Start with a REST-catalog Format v2 or v3 table fruit(name, fruit) that has two snapshots. Snapshot0 (Manifest0) contains F1.parquet with two rows: ('jack', 'apple') and ('sarah', 'orange'). Snapshot1 (Manifest1) overwrites F1.parquet with F2.parquet holding ('john', 'pineapple'), so F1.parquet now belongs exclusively to Snapshot0, and the main branch points to Snapshot1.
+
+Two clients act concurrently:
+
+- Client A starts a routine snapshot expiration job to remove Snapshot0. After loading the table metadata, Client A sees main pointing to Snapshot1, concludes Snapshot0 is unreferenced, and sends a REST commit request asking the server to remove Snapshot0. Critically, Iceberg's REST client attaches only a table-UUID check to snapshot-expiration requests, it sends no precondition verifying that main (or any other ref) still points where it did.
+
+- Before Client A's request reaches the server, Client B rolls the table back to Snapshot0, moving main onto Snapshot0 so ('jack', 'apple') and ('sarah', 'orange') become the live table again.
+
+- Client A's stale expiration request now arrives at the REST server. Because the table UUID still matches, the server accepts the request and removes Snapshot0 from table metadata. It then cleans up any "dangling" refs whose target snapshot just disappeared (silently deleting the main branch itself and leaving the table with no current snapshot).
+
+- Client A proceeds to Phase 2 file garbage collection, refreshes the corrupted metadata, sees only Snapshot1 remaining, and physically deletes Manifest0 and F1.parquet from object storage. Both clients succeed without error, every scan of fruit now returns an empty table, and ('jack', 'apple') and ('sarah', 'orange') are permanently gone.
+
+Note, the exact same race is 100% safe on every non-REST Iceberg catalog. On Hive, JDBC, Glue, or Hadoop catalogs, CAS on the metadata file location detects Client B's concurrent rollback/branch/tag, throws CommitFailedException to Client A, forces a refresh, and Client A sees Snapshot0 is now referenced and skips/aborts it safely.
+
+Final observations
+
+Unlike a traditional database with a client-server API boundary, Iceberg has a much more complex low-level API to allow it to integrate into various engines with different operations and isolation levels. There are a host of validation functions that must be called under the right circumstances and each query engine adaptor (Spark, Flink, Trino, etc.) must get those validation calls right, across all the operations.
+
+Likewise, the REST catalog clients (iceberg-core, PyIceberg, iceberg-rust, DuckDB, etc.) must remember to include the right UpdateRequirements preconditions so the server knows when to reject a stale commit with 409 Conflict. Because there is no clean API boundary or formally specified commit protocol, subtle omissions are easy to introduce.
+
+So basically, there’s a lot that can go wrong each time you add a new engine into the mix. Every time you grant another engine or SDK write access to a table, how do you actually know it is invoking the right validations and REST preconditions? Maybe some kind of automated conformance tool could be built to ensure each new integration calls the right validations and preconditions? I didn’t ask Specular to look at all the engine adaptors, so there might be some things lurking there on top of the pure core module findings.
+
+I’ll be posting the full Specular analysis (with security finding omitted) to the Iceberg community very soon.
+
+UPDATE: Triage is showing that some of these bugs were recently discovered (but not fixed i main yet) with associated issues and PRs. When I get a final tally, I’ll update the post.

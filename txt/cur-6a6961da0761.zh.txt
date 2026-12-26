@@ -1,0 +1,190 @@
+https://jack-vanlightly.com/blog/2026/12/19/what-i-found-running-specular-on-apache-iceberg-core
+
+这是我上一篇《What I found running Specular on Apache Kafka consumer groups》（我对 Apache Kafka 消费组运行 Specular 后发现了什么）的后续文章。
+
+几年前，我对 Apache Iceberg v2 做过形式化验证，并在博客上写过它的一致性模型。所以很自然地，我觉得 Iceberg 很适合作为我用 Specular 展开的这场“恐怖行动”（campaign of terror）的下一个目标。
+
+Apache Iceberg 有很多模块，但我想聚焦核心模块，重点关注表操作、垃圾回收和 REST 目录。在 Neon 的帮助下，我们确定了如下指导文件：apache-iceberg-guidance.md。我同样在 Specular 的各个阶段混合使用 Neon 的 high 和 xhigh 档位（例如在分析等环节选用 xhigh，在集成测试生成环节选用 high）。
+
+这次运行耗时 7.5 小时，返回了 65 个“已确认”缺陷，其中它发现 9 个此前已被报告，56 个是新的。值得注意的是，消费组那次运行在 7 小时后发现了 67 个唯一缺陷。两次数量如此接近，也许只是巧合。此外还发现了一个安全缺陷，尽管我并没有要求查找这类问题；我已把这个缺陷从本文以及与社区共享的所有材料中移除（我正在私下披露它）。
+
+更新：初步分诊显示，一些被标为“NEW”（新）的缺陷已有对应的 GitHub issue，属于完全或部分已知（但在 main 分支中尚未修复）。Specular 在检测 GitHub issue/PR 的方式上存在一些缺陷（我相信这些问题很快就会修复）。
+
+对 Specular 发现的缺陷进行分类
+
+如我上一篇文章所述，Specular 用代码 MC（带模型检验的 TLA+ 规约）和 CR（代码审查）标明每个缺陷的来源。此外，Specular 在复现测试中使用 0 到 4 级（0 级是针对完全未修改的代码运行测试，最高到 4 级，即注入一些代码修改，帮助系统到达一个难以到达的状态）。不过，这类难以到达的状态必须是可证明能够到达的。
+
+其中 59 个缺陷只需要 0 级，6 个缺陷需要 1 级（一些时序支持，也就是加入一些延迟）。2 级和 3 级完全没有用到。
+
+在上一篇文章中，我区分了纯协议缺陷和协议实现缺陷。判断一个缺陷属于协议设计还是实现，更多是一门艺术而非科学。Neon 和我曾一致认为，下面这个问题可以作为每次判断的良好指引：“能否在不改变公共 API 契约、调用方义务、文件格式等的前提下修复这个缺陷？”但 Iceberg 要难界定得多。它虽然有文件格式规范，却没有针对 OCC 冲突校验、两阶段快照过期、GC、重试清理、WAP 摘选（cherry-pick）去重等环节的严格协议。任何此类协议都基于 Java 库确立的约定。
+
+因此，在这篇文章中，我按照安全性和活性类别进行分类。
+
+将缺陷分为安全性类别和活性类别
+
+A 组：数据与状态安全性（已提交的表状态是错误的）
+
+- 物理文件/数据丢失（8 个缺陷）：MC-1、MC-4、MC-23、MC-24、MC-25、MC-27、MC-30、CR-D-47。仍然有效的已提交数据文件、清单文件、清单列表，或调用方拥有的外部清单文件，被从对象存储中物理删除（无法从存储中恢复）。
+
+- 逻辑数据丢失/丢失提交/静默隐藏行（10 个缺陷）：MC-2、MC-5、MC-13、MC-20、MC-29、CR-D-11、CR-D-24、CR-D-61、CR-D-64、CR-D-78。已提交的写入被静默丢弃或回退，或者有效行被陈旧的或被提升的删除序列号永久隐藏。文件可能仍留在存储中，但已提交的表状态丢失或遮蔽了有效行。
+
+- 数据复活与陈旧数据存留（6 个缺陷）：MC-9、MC-12、MC-19、CR-D-21、CR-D-41、CR-D-77。已删除的行重新出现（例如越过等值删除的序列号水位线），或者 REPLACE TABLE 之前的文件、未被替换的文件、已删除的分支在已提交状态中存留或重新出现。
+
+- 数据重复（2 个缺陷）：MC-22、CR-D-39（在 MC-2 中为次要影响）。WAP/摘选的恰好一次语义失效：有效的 DataFile 条目和行被两次提交到 main，或者重复的、未经审计的 wap.id 快照被发布。
+
+- 格式 v3 行血缘与序列号损坏（3 个缺陷）：MC-15、MC-16、MC-18（在 MC-5、MC-11、MC-19、CR-D-11 中为次要影响）。行仍然可读，但格式 v3 不可变 rowid / next_row_id 的唯一性，或 lastSequenceNumber 的单调性被永久破坏（从而破坏 CDC、物化视图以及未来的删除排序）。
+
+B 组：读一致性、隔离性
+
+- 读一致性与跨表隔离性违反（5 个缺陷）：MC-14、MC-33、CR-D-56、CR-D-67、CR-D-81。底层表数据并未被销毁，但读取方观察到不一致的视图：快照被静默跳过或扫描结果为空（MC-33、CR-D-56），未失效的缓存返回替换前的陈旧数据（CR-D-81），分布式扫描中列统计信息被错误跳过（CR-D-67），旧句柄读入了重建后的表的文件（CR-D-56），或跨表写偏斜（MC-14）。
+
+C 组：拒绝服务/表或分支不可读（元数据损坏）
+
+- 表/分支永久不可读（7 个缺陷）：MC-11、MC-17、MC-26、MC-31、CR-D-15、CR-D-53、CR-D-89。已提交的元数据破坏了硬性不变量（重复的活跃 v3 DV、丢失仍在使用的 schema/spec、损坏的 schema/spec 索引映射、分支指向已过期的文件、v1→v3 空行数拆箱），导致此后每一次扫描或写入都彻底失败，直到人工修复或回滚。
+
+D 组：活性与运维卫生
+
+- 操作活性、死锁与误中止（10 个缺陷）：MC-3、MC-6、MC-21、CR-D-58、CR-D-59、CR-D-68、CR-D-74、CR-D-75、CR-D-79、CR-D-91。推进失败：HTTP 线程永久死锁（CR-D-91），只要有任何并发提交就零重试中止（MC-21），错误地报告提交失败（MC-3），或未捕获的 NPE/虚假的冲突错误使有效操作中止。
+
+- GC 活性——孤儿文件、悬空 DV 与未回收的统计信息（10 个缺陷）：MC-8、MC-10、MC-28、CR-D-12、CR-D-19、CR-D-20、CR-D-51、CR-D-69、CR-D-70、CR-D-84。存储回收的活性失败：已删除的数据文件、合并后的 Puffin blob、悬空的格式 v3 DV，或已过期的统计信息从未被回收，永久泄漏。
+
+- 元数据卫生、指标与存储位置（4 个缺陷）：CR-D-14、CR-D-60、CR-D-76、CR-D-85。跨重试时摘要指标被夸大（CR-D-14、CR-D-76），文件被写入已弃用的表/数据前缀之下（CR-D-60），或元数据历史/属性的边界情况（CR-D-85）。
+
+和上次一样，我进一步按归一化可能性把严重程度分为高、中、低。Specular Critical（Specular 严重）只表示纯粹的影响程度，Risk Critical（风险严重）则表示严重影响加上归一化后的高可能性。
+
++----------------------------------------------------+-------+----+----+----------+-----------+
+| Failure Mode (Primary Impact)                      | Total | MC | CR | SpecCrit | RiskCrit* |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| DATA & STATE SAFETY (29 bugs — 44.6%)              |       |    |    |          |           |
+|   Logical Data Loss, Lost Commits & Row Hiding     |    10 |  5 |  5 |       10 |         0 |
+|   Physical File / Data Loss                        |     8 |  7 |  1 |        8 |         2 |
+|   Data Resurrection & Stale-Data Survival          |     6 |  3 |  3 |        6 |         1 |
+|   Format v3 Row Lineage & Sequence Corruption      |     3 |  3 |  0 |        3 |         0 |
+|   Data Duplication & Duplicate WAP Publishing      |     2 |  1 |  1 |        2 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| TABLE / BRANCH UNREADABILITY (7 bugs — 10.8%)      |       |    |    |          |           |
+|   Permanent Table / Branch Unreadability           |     7 |  4 |  3 |        7 |         1 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| READ CONSISTENCY & ISOLATION (5 bugs — 7.7%)       |       |    |    |          |           |
+|   Read Consistency, Stale/Skipped Reads & Skew     |     5 |  2 |  3 |        2 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| LIVENESS & OPERATIONAL HYGIENE (24 bugs — 36.9%)   |       |    |    |          |           |
+|   Operation Liveness, Deadlocks & Spurious Aborts  |    10 |  3 |  7 |        1 |         0 |
+|   GC Liveness — Orphaned Files, Dangling DVs/Stats |    10 |  3 |  7 |        0 |         0 |
+|   Metadata Hygiene, Metrics & Storage Placement    |     4 |  0 |  4 |        0 |         0 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+| Total (Disclosed Unique Bugs)                      |    65 | 31 | 34 |       39 |         4 |
++----------------------------------------------------+-------+----+----+----------+-----------+
+
+* RiskCrit = 严重级别 + 归一化高可能性
+
+核心模块子系统热点
+
+在 65 个唯一缺陷中，核心表子系统占 49 个（75.4%），目录与传输子系统占 16 个（24.6%）。
+
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Layer               | Subsystem                                   | Total | Specular Crit | Risk Crit* |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Core Table          | Deletes, Isolation, DVs & Row Lineage       |    15 |             8 |          2 |
+| Core Table          | OCC Commits, Retries & Manifests            |    12 |             7 |          0 |
+| Core Table          | Snapshot Expiration & File GC               |    12 |             6 |          1 |
+| Core Table          | Branches, WAP, Cherry-Pick & Metadata       |    10 |             5 |          0 |
+| Core Table          | Subtotal                                    |    49 |            26 |          3 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Catalog & Transport | REST Catalog Protocol, Requirements & Cache |    14 |            11 |          1 |
+| Catalog & Transport | Metastore Catalog & Replace Transactions    |     2 |             2 |          0 |
+| Catalog & Transport | Subtotal                                    |    16 |            13 |          1 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+| Total               | All Subsystems                              |    65 |            39 |          4 |
++---------------------+---------------------------------------------+-------+---------------+------------+
+*事后评定的总体风险严重（Specular 严重 + 归一化高可能性）。
+
+格式 v3 的受影响范围
+
+由于格式 v3 直接建立在格式 v2 的快照、清单文件、过期和 REST 目录机制之上，65 个已确认缺陷中的每一个都会影响格式 v3 表。更具体地说，65 个缺陷中有 23 个（35.4%）直接关系到格式 v3 的特性：其中一部分只出现在 v3 代码路径中（7 个缺陷，10.8%），另一部分出现在 v2/v3 共享路径中，并直接损坏 v3 删除向量、行血缘（first_row_id / next_row_id）或 v3 表加密（16 个缺陷，24.6%）：
+
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| Format Scope                      | Total | Share | MC | CR | SpecCrit | RiskCrit* |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| v3-only (DVs, Lineage, v3 Writer) |     7 | 10.8% |  3 |  4 |        4 |         1 |
+| v2 & v3 with Direct v3 Impact     |    16 | 24.6% |  6 | 10 |        9 |         1 |
+| Shared v2 & v3 Core / REST / GC   |    42 | 64.6% | 22 | 20 |       26 |         2 |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+| Total (All 65 Affect Format v3)   |    65 |  100% | 31 | 34 |       39 |         4 |
++-----------------------------------+-------+-------+----+----+----------+-----------+
+
+一些缺陷示例
+
+#1 — CR-D-15：通过 BaseRewriteFiles 产生重复的活跃格式 v3 删除向量
+
+更新：Specular 没有发现，两周前已经有人为此开了一个 issue：
+
+- Issue #19374：https://github.com/apache/iceberg/issues/19374
+
+- PR #19381：https://github.com/apache/iceberg/pull/19381
+
+- PR #18224：https://github.com/apache/iceberg/pull/18224
+
+- 相关的读取侧 issue #17206：https://github.com/apache/iceberg/issues/17206
+
+这个缺陷会使表变得不可读，涉及一张最初为 v2（使用位置删除）、后来切换到 v3（使用删除向量）的表。
+
+从一张处于 Snapshot0 的格式 v3 表 fruit(name, fruit)（由 v2 升级而来）开始。单个数据文件 F1.parquet（Manifest0）包含三行：('jack', 'apple')、('sarah', 'orange') 和 ('john', 'pineapple')。一个遗留的 v2 位置删除文件 D_pos（Manifest1）将 john 标记为已删除。
+
+两个写入方从 Snapshot0 并发开始。
+
+- 写入方 A 执行 DELETE FROM fruit WHERE name = 'sarah'，并写入一个新的格式 v3 删除向量 DV_a.puffin，将 sarah 和 john 都标记为已删除。由于行级删除不会改动遗留的 v2 删除文件，写入方 A 提交 Snapshot1，其中 F1.parquet、D_pos 和 DV_a.puffin（Manifest2）全部有效——这仍然是合法的，因为 F1.parquet 只有一个删除向量。
+
+- 与此同时，写入方 B 是一个后台删除压缩作业，它把 D_pos 重写为自己的删除向量 DV_b.puffin，将 john 标记为已删除。当写入方 B 刷新到 Snapshot1 以提交时，D_pos 仍然存在，因此它的缺失文件检查通过。然而，与写入方 A 不同，文件重写从不检查并发提交是否已经为 F1.parquet 添加了删除向量（也不会与先前快照中的删除向量合并）。写入方 B 提交 Snapshot2，移除 D_pos（Manifest3），加入 DV_b.puffin（Manifest4），并原样保留 DV_a.puffin（Manifest2）。
+
+此时在 Snapshot2 中，F1.parquet 有两个活跃的删除向量，违反了格式 v3 最多一个 DV 的规则，导致此后每一次表扫描都永久失败，报错 ValidationException: Can't index multiple DVs。
+
+#2 — MC-9：等值删除被剪枝导致行静默复活
+
+更新：Specular 没有发现，自 11 月 9 日起已经存在针对这个缺陷的 PR（https://github.com/apache/iceberg/pull/18846）；不过，Specular 在其记录中还包含了另一种通过 BaseReplacePartitions 到达这一最终状态的途径，这条途径确实是新的。
+
+被违反的不变量：如果并发提交删除了正在被重写的任一文件中的行，写时复制（Copy-on-Write）覆盖必须中止，因为等值删除文件作用于某个数据文件，当且仅当 seq(data_file) < seq(delete_file)。
+
+从一张处于 Snapshot0 的格式 v2 或 v3 表 fruit(name, fruit) 开始。单个数据文件 F1.parquet（Manifest0，序列号 1）包含三行：('jack', 'apple')、('sarah', 'orange') 和 ('john', 'pineapple')。
+
+两个写入方从 Snapshot0 并发开始。
+
+- 写入方 1 执行写时复制的 DELETE FROM fruit WHERE name = 'jack'，把 F1.parquet 重写为新文件 F1_rewritten.parquet，保留两行未被改动的数据 ('sarah', 'orange') 和 ('john', 'pineapple')，并传入其查询过滤条件（name = 'jack'）用于冲突检测。
+
+- 在写入方 1 提交之前，写入方 2 执行读时合并（Merge-on-Read）的 DELETE FROM fruit WHERE name = 'sarah'，并提交 Snapshot1（序列号 2），加入一个等值删除文件 EQ_DEL.parquet（Manifest1），条件为 name = 'sarah'。由于 F1.parquet 的序列号为 1（< 2），EQ_DEL.parquet 在 Snapshot1 中有效地删除了 sarah。
+
+- 写入方 1 此时刷新到 Snapshot1，以提交它的覆盖。当 Iceberg 检查针对 F1.parquet 的并发删除时，它使用写入方 1 的查询谓词（name = 'jack'）来过滤并发删除清单文件，而不是使用 F1.parquet 自身的行范围（['jack', 'sarah']）。由于 EQ_DEL.parquet 的列边界只有 ['sarah', 'sarah']，Iceberg 在检查它是否与 F1.parquet 冲突之前就把它剪枝掉了。校验通过，写入方 1 提交 Snapshot2，移除 F1.parquet（Manifest2），保留 EQ_DEL.parquet（Manifest1，序列号 2），并以序列号 3 加入 F1_rewritten.parquet（Manifest3）。
+
+由于等值删除只作用于序列号严格更小的数据文件（3 > 2），扫描 Snapshot2 的每个读取方都会忽略 EQ_DEL.parquet，从而静默且永久地复活 ('sarah', 'orange')。
+
+#3 — MC-30：REST 快照过期清空 `main` 并物理删除有效数据
+
+更新：2023 年曾创建过一个与此缺陷相关的 issue，但在 2024 年因长期无活动被自动关闭。2025 年有一条评论对该 issue 被关闭表示遗憾，因为它确实是一个需要解决的问题。https://github.com/apache/iceberg/issues/6710
+
+被违反的不变量：快照过期绝不能移除被活跃引用（尤其是 main）所指向的快照，main 也绝不能被静默删除。
+
+从一张使用 REST 目录的格式 v2 或 v3 表 fruit(name, fruit) 开始，它有两个快照。Snapshot0（Manifest0）包含 F1.parquet，其中有两行：('jack', 'apple') 和 ('sarah', 'orange')。Snapshot1（Manifest1）用持有 ('john', 'pineapple') 的 F2.parquet 覆盖了 F1.parquet，因此 F1.parquet 此时只属于 Snapshot0，main 分支指向 Snapshot1。
+
+两个客户端并发操作：
+
+- 客户端 A 启动一个例行的快照过期作业，以移除 Snapshot0。加载表元数据后，客户端 A 看到 main 指向 Snapshot1，断定 Snapshot0 未被引用，于是向服务器发送一个 REST 提交请求，要求移除 Snapshot0。关键在于，Iceberg 的 REST 客户端在快照过期请求中只附带表 UUID 检查，没有发送任何用于核实 main（或任何其他引用）是否仍指向原处的前置条件。
+
+- 在客户端 A 的请求到达服务器之前，客户端 B 把表回滚到 Snapshot0，使 main 移到 Snapshot0 上，于是 ('jack', 'apple') 和 ('sarah', 'orange') 重新成为表的有效数据。
+
+- 客户端 A 的陈旧过期请求此时到达 REST 服务器。由于表 UUID 仍然匹配，服务器接受了该请求，并从表元数据中移除 Snapshot0。随后它清理目标快照刚刚消失的所有“悬空”引用（静默删除 main 分支本身，使表没有当前快照）。
+
+- 客户端 A 继续执行第二阶段的文件垃圾回收，刷新已损坏的元数据，看到只剩下 Snapshot1，于是从对象存储中物理删除 Manifest0 和 F1.parquet。两个客户端都成功完成且没有报错，此后对 fruit 的每一次扫描都返回空表，('jack', 'apple') 和 ('sarah', 'orange') 永久丢失。
+
+注意，完全相同的竞态在每一种非 REST 的 Iceberg 目录上都是 100% 安全的。在 Hive、JDBC、Glue 或 Hadoop 目录上，对元数据文件位置的 CAS 会检测到客户端 B 的并发回滚/分支/标签操作，向客户端 A 抛出 CommitFailedException，强制其刷新，客户端 A 随即看到 Snapshot0 现在已被引用，从而安全地跳过或中止该操作。
+
+最后的观察
+
+与具有客户端—服务器 API 边界的传统数据库不同，Iceberg 的底层 API 复杂得多，以便集成到具有不同操作和隔离级别的各种引擎中。有大量校验函数必须在正确的情形下被调用，而每个查询引擎适配器（Spark、Flink、Trino 等）都必须在所有操作中正确执行这些校验调用。
+
+同样，REST 目录客户端（iceberg-core、PyIceberg、iceberg-rust、DuckDB 等）必须记得附上正确的 UpdateRequirements 前置条件，服务器才能知道何时应以 409 Conflict 拒绝陈旧的提交。由于没有清晰的 API 边界，也没有经过形式化规定的提交协议，细微的遗漏很容易引入。
+
+所以基本上，每当把一个新引擎加入进来，都有很多地方可能出错。每次你授予另一个引擎或 SDK 对某张表的写权限时，你实际上如何知道它调用了正确的校验和 REST 前置条件？也许可以构建某种自动化一致性检验工具，确保每个新集成都调用正确的校验和前置条件？我没有让 Specular 检查所有引擎适配器，因此在纯核心模块的发现之外，那里可能还隐藏着一些问题。
+
+我很快会把完整的 Specular 分析（略去安全发现）发布给 Iceberg 社区。
+
+更新：分诊显示，其中一些缺陷最近已被发现（但在 main 中尚未修复），并有相应的 issue 和 PR。等我得到最终统计后，会更新这篇文章。
