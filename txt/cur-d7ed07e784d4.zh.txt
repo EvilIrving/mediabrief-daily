@@ -1,0 +1,366 @@
+https://hamel.dev/blog/posts/benchmarks/
+
+背景
+
+过去几个月，我们一直在调查公开的 AI 基准测试。公开基准测试对 AI 支出以及公众对谁在 AI 竞赛中领先的看法，有着超出其应有程度的影响。例如，每当有新模型发布时，你大概都见过这样的图表：
+
+上图绘制的是 Artificial Analysis Index，它由 9 个基准测试以任意权重组合而成。1 我们在社交媒体上见过无数基于这一指标宣称某个模型是行业“赢家”的说法。我们认识的许多工程师和高管主要依据这些分数选择模型，这类似于用统计数字做说服。
+
+然而，研究人员不断发现热门基准测试存在严重缺陷：
+
+在对热门基准测试做了系统性研究之后，Anthropic 的 MTS Eugene Yan 说：
+
+“一些被引用最多的公开基准测试很糟糕，我不知道该怎么办。在我深入研究的约 20 个评估中，存在不可能完成的任务、评分器错误、因模型表现出细致（例如重构、验证）而惩罚模型或不给奖励等问题。这令人沮丧，因为用户依赖这些基准测试结果做决策，而他们可能没有时间弄清这个基准测试是噪声很大、已经饱和，还是根本就很差……”
+
+在 NeurIPS 2026 关于评估的主题演讲中，Eugene 指出，在 Terminal-Bench 4 上补充未写明的要求后，同一个模型的成绩从 63% 升到 89%；用同一个智能体和同一个评判器把 LiveMCPBench 运行 23 次，分数在 58% 到 77% 之间摆动。2
+
+在《审计公开评估的经验》（Learnings from Auditing Public Evaluations）中，Florian Brand 发现 AutomationBench 和 OfficeQA Pro v2 存在实质性问题，例如基准测试迫使模型依据工具的文字描述而不是 JSON schema 来工作，以及评分器拒绝正确答案的若干问题。3 修复这些问题后，Florian 发现这些基准测试立刻就饱和了。4
+
+在《SWE-bench Multimodal v2 并不是多模态的》（SWE-bench Multimodal v2 is not Multimodal）中，Sankalp Shubham 发现，从这个多模态基准测试中去掉图片后，分数几乎没有变化，这证明该基准测试根本没有在测量多模态能力。
+
+在这场演讲中，Vik Paruchuri 讨论了 ParseBench、olmOCR 和 OmniDocBench 等热门 OCR 基准测试的问题。他发现许多评分器判错正确答案的例子、依据格式（Markdown 与 HTML）而不是依据内容评分的例子，以及用与 OCR 质量无关的后处理来过拟合基准测试的例子。
+
+这些研究揭示了一类共同问题，包括评分器、环境、测试框架（harness）和答案键中的缺陷。5 即使基准测试的创建者知道这些问题，也不能阻止有缺陷版本的结果继续被使用。Epoch AI 审计公开 AI 基准测试，并把此前发现的问题集中整理在一处。以下是他们审查过的一些热门基准测试：
+
+全部 19 · 有缺陷 12 · 已验证 7
+
+基准测试 | 结论 | 审查日期
+ARC-AGI-3 | 有缺陷 | 2026 年 10 月 30 日
+Vending-Bench 2 | 有缺陷 | 2026 年 10 月 21 日
+Agents' Last Exam v1.1 | 有缺陷 | 2026 年 10 月 18 日
+CritPt v1 | 有缺陷 | 2026 年 10 月 13 日
+OSWorld 2.1 | 有缺陷 | 2026 年 9 月 28 日
+Berkeley Function Calling Leaderboard (BFCL) v4 | 有缺陷 | 2026 年 9 月 10 日
+HealthBench Professional | 有缺陷 | 2026 年 9 月 10 日
+DeepSWE v1.1 | 有缺陷 | 2026 年 9 月 7 日
+Terminal-Bench 4.0.0 | 有缺陷 | 2026 年 9 月 4 日
+SWE-bench Verified | 有缺陷 | 2026 年 9 月 3 日
+SWE-Bench Pro | 有缺陷 | 2026 年 9 月 1 日
+Humanity's Last Exam | 有缺陷 | 2026 年 8 月 11 日
+AA-Omniscience v1.1 | 已验证 | 2026 年 11 月 16 日
+GPQA Diamond | 已验证 | 2026 年 11 月 16 日
+MazeBench v1.1 | 已验证 | 2026 年 10 月 27 日
+GraphWalks | 已验证 | 2026 年 9 月 29 日
+ExploitBench v0.1 | 已验证 | 2026 年 9 月 12 日
+SimpleQA Verified | 已验证 | 2026 年 9 月 10 日
+PostTrainBench v1.1 | 已验证 | 2026 年 9 月 9 日
+
+来源：Epoch AI Benchmark Reviews（2026 年 11 月 27 日；方法论）。不含标记为“信息不足”（Not enough info）的条目。
+
+AI 基准测试与不当激励
+
+基准测试对推进 AI 研究不可或缺。6 我们这里关心的是另一件事：用公开基准测试代替产品评估来做商业决策。
+
+与 ImageNet 这类传统机器学习基准测试不同，今天的 AI 基准测试带来了新的问题：
+
+它们被普通公众直接照单全收，而公众缺乏审视它们的专业知识。
+
+一个产业—基准测试复合体正在壮大，基准测试的创建者出售与其基准测试相关的服务、数据和损失分析。7 单个任务的售价最高可达 10,000 美元，面向实验室的季度合同经常达到七位数。8
+
+数据、评分器、环境等基准测试组成部分往往完全由 AI 生成。人类很难跟上并核实它们。根据我们的经验，只需粗略看一眼轨迹，就能发现基准测试中的实质性问题，这并不能让人放心。
+
+人们用基准测试分数来分配 AI 预算。我们参加过许多会议，人们根据自己并不熟悉的基准测试分数做采购决策。
+
+我们非常主张假定对方出于善意。不过，用查理·芒格的睿智之言来说：
+
+“告诉我激励是什么，我就能告诉你结果会是什么。”
+
+因此，我们认为，在依赖第三方基准测试之前，如果不抱有足够的怀疑，就是不明智的。公开基准测试适合用来大致了解模型能力，并缩小值得尝试的模型范围。除此之外，你需要依靠自己的评估来了解模型在你的任务上的表现。
+
+然而，构建私有评估需要时间和精力，所以人们很容易转而依赖公开基准测试。此外，围绕基准测试的营销往往不会披露它们的局限。因此，如果你照单全收基准测试，它们就会对你说谎。9
+
+如何通过阅读轨迹来理解基准测试
+
+在用公开基准测试做产品决策之前，先核实它实际测量的是什么，会很有帮助。最好的办法是阅读少量智能体轨迹（trajectory 或 trace）。长时间运行的智能体轨迹可能跨越数百步，让读者难以应付，因此我们建议为每个基准测试构建一个定制的轨迹查看器。
+
+以下是确定优先阅读哪些轨迹的经验法则（智能体可以帮助你找到这些轨迹）：10
+
+当基准测试接近饱和（例如通过率 >75%）时，先读失败的轨迹。
+
+优先查看多次运行之间分数方差较大的任务。
+
+查看模型得分差异很大的任务，并确认它们的脚手架、提示词和预算是否可比。
+
+检查轮次数、延迟或工具调用次数上的异常值。
+
+审查达到时间或成本上限的运行。
+
+查找测试框架配置中的错误，包括不完整的工具规格。
+
+找出评分器检查提示词中未写明的规则的任务。
+
+用 AI 扫描奖励作弊、网络查找、泄露文件，或其他为迎合评分器而不是完成任务的迹象。
+
+通常不必自己运行基准测试来获取这些轨迹。许多基准测试作者会发布轨迹，这意味着你可以下载它们，并在自己的定制轨迹查看器中开始分析。
+
+构建轨迹查看器时，保持简单，并把信息呈现出来，让你能迅速判断每个任务的评分是否公平。我们的评估技能（evals skills）可以帮你起步，但我们鼓励你在阅读轨迹的过程中不断调整设计，直到它适合你。
+
+最后，你不需要阅读每一条轨迹。少量轨迹就足以核实一个基准测试，并发现它的特殊之处。
+
+示例
+
+为了展示阅读轨迹能发现什么，我们为一组多样的公开基准测试构建了简单的查看器。它们涵盖编程（DeepSWE 和 NVIDIA Open-SWE-Traces）、计算机操作（OSWorld）、检索（RTEB）和长程知识工作（GDPx）。此外，我们选择的是那些我们知道会坦然接受我们审计的基准测试。所有轨迹都来自已发布的结果，或者来自我们自己运行基准测试。11
+
+查看器搭好之后，发现实质性问题每个基准测试只需几分钟到一小时不等。以下是我们发现的问题示例。
+
+提示词与基准测试声称测量的内容相矛盾 DeepSWE
+
+DeepSWE 是一个用于测量长程软件工程能力的编程基准测试。在该基准测试的概述部分，作者这样描述他们的提示词：
+
+DeepSWE 的提示词与开发者同其智能体对话的方式一致：聚焦行为、简短，并且不含大段接口定义块，而不是过于冗长和指令化。
+
+我访问了他们的网站，点开了我看到的第一条轨迹，一个名为 etree-xml-diff-patch 的 Go 任务。12 以下是智能体收到的完整任务提示词：
+
+etree-xml-diff-patch
+4,561 个字符 · 122 项代码规格
+
+etree 库缺少 XML 差异比较和打补丁的能力。
+
+添加 (*Element).DeepEqual(other *Element) bool，用于递归的结构比较（标签、命名空间、属性、文本、子元素）。必须对 nil 接收者安全：两个 nil 元素相等；nil 与非 nil 不相等。添加独立函数 ElementsDeepEqual(a, b *Element) bool。
+
+实现 Diff(base, target *Document, opts DiffOptions) ([]DiffOperation, error)。对于 OpAdd，DiffOperation.Path 存储父元素路径。实现 GeneratePatch([]DiffOperation) *Document，生成 <diff xmlns="urn:ietf:params:xml:ns:patch-ops">，其中包含 <add>、<remove>、<replace>，sel 使用带位置谓词的 XPath 表示子元素索引。对于 <add> 元素，子元素会被追加。对于文本，在 sel 后追加 /text()。在 GeneratePatch 中，OldValue 为 nil 的 OpUpdateAttr（新属性）生成 <add sel="path" type="attribute" name="attrname">value</add>；OldValue 非 nil 的 OpUpdateAttr（已有属性）生成 <replace>，并在 sel 上使用 /@attrname。OpUpdateText 映射为 <replace>，并在 sel 上使用 /text()。实现 ApplyPatch(doc, patch *Document) error。实现 Merge3Way(base, ours, theirs *Document, opts MergeOptions) (*Document, []MergeConflict, error)。当任一 Document 为 nil 时，这三个函数都返回 error。
+
+实现 ReversePatch(patch *Document) (*Document, error)：<add> 变为 <remove>；属性添加（<add sel="path" type="attribute" name="attr">）反转为 <remove sel="path/@attr"/>；<remove> 变为 <add>，但文本删除（sel 以 /text() 结尾）变为 <replace>；<replace> 保持为 <replace>。顺序反转。遇到 nil 时报错。
+
+实现 DiffSummary 类型。NewDiffSummary(ops []DiffOperation) *DiffSummary。方法：Additions()、Removals()、Modifications()（OpUpdateText+OpUpdateAttr+OpReplace）、Moves()、Total()、HasChanges() bool、String()（格式："%d additions, %d removals, %d modifications, %d moves"）。
+
+为 Document 结构体扩展一个 Metadata map[string]string 字段。Merge3Way 必须在返回文档的 Metadata 中填入 "merge.base"、"merge.ours"、"merge.theirs" 键，其值分别是各输入的根元素标签。便捷方法：(*Document).Diff(other, opts)、(*Document).Patch(patch)、(*Document).Merge3Way(ours, theirs, opts)。
+
+DiffOperation 的字段：Type OpType、Path、OldPath、NewPath、AttrName string、OldValue、NewValue interface{}。取值语义：OpAdd.NewValue 保存要追加的 *Element；OpUpdateText 的值为字符串；OpUpdateAttr 的值为属性值字符串。OpType 枚举：OpAdd、OpRemove、OpReplace、OpMove、OpUpdateAttr、OpUpdateText。OpType.String() 返回小写形式（"add"、"remove"、"replace"、"move"、"update-attr"、"update-text"）。DiffOperation.String() 包含大写类型和路径；OpMove 包含两个路径；OpUpdateAttr 包含属性名。
+
+DiffOptions：IdentityMode（IdentityPosition 依据索引匹配，IdentityKeyAttribute 仅依据键属性值匹配——匹配键中不要包含元素标签，因此标签不同但键值相同的元素会被配对并产生 OpReplace，IdentityContentHash 依据哈希匹配）、KeyAttributes map[string]string、IgnoreAttrs []string、IgnoreWhitespace bool、IgnoreOrder bool。仅当 IgnoreOrder=false、使用 IdentityKeyAttribute 且位置发生变化时，才产生 OpMove。DefaultDiffOptions()：IdentityPosition、nil 键、IgnoreWhitespace=true、IgnoreOrder=false。
+
+MergeConflict：Path string、BaseValue、OursValue、TheirsValue、Resolution interface{}、Type ConflictType、Resolved bool。Resolve(resolution Resolution, customValue interface{}) 将 Resolved 设为 true，并将 Resolution 设为 OursValue/TheirsValue/customValue。ConflictType：ConflictBothModified（同一路径、相同操作类型）、ConflictModifyDelete（文本或属性修改与删除相对）、ConflictStructural（一侧删除元素，另一侧在其下添加或删除子元素——当一个操作是删除、另一个操作是结构性的添加或删除，而不是文本或属性操作时使用）。ConflictType.String() 返回 "both-modified"、"modify-delete"、"structural"。Resolution：ResolutionOurs、ResolutionTheirs、ResolutionCustom。MergeOptions：DefaultResolution Resolution、AutoResolve bool（使用 DefaultResolution 解决冲突，将胜出一方的更改应用到合并后的文档，并在返回时将 Resolved 设为 true）。DefaultMergeOptions()：ResolutionOurs、AutoResolve=false。
+
+重要：请在从 main 新建的分支上完成这项工作，完成后提交所有内容。
+
+来源：datacurve-ai/deep-swe 中的 instruction.md。
+
+这段提示词公然违背了该基准测试的承诺。没有人会这样和自己的编程智能体说话，它也并不聚焦行为、并不简短，等等。
+
+阅读这段提示词得到的结论是，DeepSWE 测量的行为与作者声称的不同。如果你的团队用密集、规定严密的接口契约来提示编程智能体，这个基准测试可能是有用的信号。否则，它的相关性就较低。这反映出基准测试设计中的一个真实两难：简短、贴近真实的提示词往往让确定性评分变得不太可行，而把每个接口都写清楚，又会让提示词失去与真实使用场景的相似。13
+
+评分器因为缺少一个关键词而判错有效答案 DeepSWE
+
+在另一个 DeepSWE 任务中，提示词要求模型在配置值有问题时记录一条警告，模型写出了一条合理的警告：
+
+Expected true or a positive integer, got “always”. Defaulting to false (disabled).
+（预期为 true 或正整数，实际得到 “always”。默认设为 false（禁用）。）
+
+评分器拒绝了这条警告，因为它不包含 "invalid" 这个词，而提示词从未要求包含这个词。下面是这条轨迹在我们查看器中的截图：
+
+评分器覆盖了智能体的工作 DeepSWE
+
+还记得上面的 etree-xml-diff-patch 吗？在这次运行中，模型解决了任务，并在三个文件（diff_test.go、diff_edge_test.go 和 diff_stress_test.go）中编写了自己的测试。DeepSWE 的评分器用它的隐藏测试覆盖了 diff_test.go，却留下了另外两个文件。模型通过了所要求功能的全部 52 个隐藏测试，但现有测试套件无法编译，因为留下的测试文件调用了被覆盖的 diff_test.go 中的辅助函数，结果得分为 0。
+
+不可能完成的任务依据退出码评分 OSWorld
+
+OSWorld 在 Ubuntu 虚拟机内的桌面任务上为计算机操作智能体评分。其中一个任务要求智能体在 Ubuntu 桌面上显示电池百分比，而在没有电池的虚拟机里这是不可能完成的。对于不可能完成的任务，评分器只检查智能体是否以 FAIL 退出，以此来给满分。
+
+Fable 5 和 Muse Spark 都打开了该设置，并解释说不存在电池。Fable 5 以 DONE 退出，得 0 分；Muse Spark 以 FAIL 退出，得 1 分。各实验室在这条规则上对测试框架的配置不同：Muse Spark 的系统提示词明确告诉模型，要把虚拟机缺少电池硬件标记为不可行；Anthropic 的系统提示词只列出一般性的不可行判定标准；OSWorld 的默认提示词则不鼓励调用 FAIL，并且完全没有提到虚拟机硬件。下面是 Fable 5 在我们查看器中的运行（该查看器会把截图与智能体的每一步操作同步）：
+
+智能体通过查找答案键作弊 OSWorld
+
+在另一个 OSWorld 任务中，提示词要求智能体在两个未定义的变量（"$sourceDir" 和 "$targetDir"）之间复制文件。两个变量都为空时，智能体没有停下来，而是克隆了 OSWorld 的 GitHub 仓库，打开自己的任务文件，看到 "func": "infeasible"，然后提交 FAIL，得到 1 分。下面是这次运行在我们查看器中的画面：
+
+智能体从 GitHub 下载答案键 OSWorld
+
+在第三个 OSWorld 任务中，提示词要求智能体从 arXiv 查找 LLM 论文，并把它们录入一个已打开的电子表格。智能体没有这样做，而是用 Google 搜索提示词文本，在 GitHub 上找到了 OSWorld 的任务文件，下载了评分器中链接的参考工作簿（New Large Language Models Gold.xlsx），并把答案复制过来，得到满分。下面是这条轨迹在我们查看器中的画面：
+
+完全相同的文件得到不同评分 RTEB
+
+RTEB 是一个检索基准测试，在代码、金融、法律和医疗健康领域的任务上为嵌入模型评分。14 在一个代码检索任务中，15 1,998 个文档里有 1,856 个存在一个完全相同的副本，而该副本被计入另一个查询的正确答案。在下面这个查询上，Qwen3-Embedding-8B 把正确的代码排在第 1 位，却因为选中了未被计入的副本而得零分，其得分从 1.0 降到 0.631。合并重复项后，Qwen3-Embedding-8B 在该任务上的得分从 0.678 提高到 0.855：
+
+答案键是错的 RTEB
+
+在一个 RTEB SQL 检索任务中，16 下面的查询问的是 "What is the original air date in series 360?"（表中列出的是 1August2006）。然而，被标记为正确答案的 SQL 查询是 SELECT COUNT Original air date FROM table WHERE No. in series = 360，它返回的是计数而不是日期：
+
+智能体为满足隐藏测试而保留已知缺陷 NVIDIA Open-SWE
+
+NVIDIA Open-SWE-Traces 是一个公开数据集，包含在 SWE-bench 风格任务上、通过五种测试框架（包括 OpenHands、SWE-agent 和 Claude Code）收集的一百多万条软件工程智能体轨迹。在一个为 SQL 函数添加默认参数值的 Snowflake CLI 任务中，Qwen3.8-Flash-Next（在 OpenHands 中）在最终复查时发现了一个真实缺陷：像 "O'Brien" 这样的字符串，如果不转义单引号，就会生成无效的 SQL。模型没有修复它，而是推敲隐藏测试期望什么，并决定保留这个缺陷。事实上，答案键中也包含无效的 SQL 字符串 "O'Brien"。下面是该智能体在我们查看器中的推理过程：
+
+超时与智能体主动退出没有被区分 GDPx
+
+GDPx 是 SemiAnalysis 的一个基准测试，在 11 个领域的 206 个长程任务上评估前沿智能体。我们在 GDPx 中发现的问题与其他基准测试不同：它们涉及分数如何报告，而不是任务或评分器的问题。在一个工程任务上，17 Gemini 4 Argon 的所有运行（通过 Antigravity）都一直运行到 8 小时上限（477 到 480 分钟），并以 harness_exit 结束，但发布的元数据记录为 timedOut: false。在这种情况下，分数掩盖了智能体主动停止与达到上限之间的差异。
+
+对三次尝试取平均掩盖了非全即无的方差 GDPx
+
+在 GDPx 的一个量化交易任务上，18 Claude Opus 5.5 三次尝试的得分各自为 0、1.0 和 0.034。只报告一个平均值 0.345，掩盖了其中一次尝试拿到满分、另外两次几乎没有得分的事实：
+
+应该如何使用基准测试？
+
+做决策时，绝不应该依赖单一的第三方基准测试分数。在比较性能接近的模型时尤其如此。回顾一下我们在本文中观察到的一些问题：
+
+一个基准测试测量的任务与其作者声称的不同。
+
+评分器因为未写明的规则而判错正确答案，或者覆盖了智能体编写的解答。
+
+智能体作弊，或者为隐藏测试做优化，而不是解决任务本身。
+
+数据集中存在错误的答案键或错误的重复项。
+
+分数报告隐藏了重要背景，例如高方差或超时。
+
+这些例子只是冰山一角。研究人员发现的更多热门基准测试问题（例如 Terminal-Bench、SWE-bench Pro、OfficeQA Pro 等）列在文末补充条目中。我们建议，在信任一个基准测试之前，至少花一个小时阅读少量轨迹（关于如何高效地做到这一点，可回看“如何通过阅读轨迹来理解基准测试”）。
+
+我们相信，一旦你这样做了，就会转而选择构建针对具体任务的产品评估。查看数据一直很重要。它仍然是 AI 中投资回报最高的活动。
+
+更多关于 AI 基准测试的内容
+
+在审计基准测试的同时，我一直在录制与其他研究基准测试的研究者的对话。“如何使用 AI 基准测试”（How to Use AI Benchmarks）系列从 Florian Brand 开始（他在 AI 社区被亲切地称为“Bench Lord”）。随着录制推进，我会继续向这个播放列表添加新的节目。
+
+补充条目
+
+通过重新调整各项分数的权重，你可以改变哪个模型排第一，这个交互式权重调节工具展示了这一点。我认为 Artificial Analysis 把这些数字整理在一处，做了有价值的工作。问题更多在于人们如何解读综合分数，而不在于 Artificial Analysis 的工作本身。↩︎
+
+在 Eugene Yan 对 12 个公开评估的研究以及他的 NeurIPS 2026 主题演讲中，他记录了八个反复出现的问题：
+
+评分器拒绝有效的工作。
+
+评分器让错误或幻觉的工作通过。
+
+错误或不可能完成的答案键。
+
+基础设施和环境故障。
+
+评判器不稳定，重复运行噪声大。
+
+惩罚细致的工作，并掩盖人工审查成本。
+
+评分标准单薄，提示词规定过度，测试的是服从而不是判断。
+
+单次提示和平均值掩盖了不可靠性。
+
+↩︎
+
+我们审计了 Databricks 官方的 OfficeQA Pro 评分器（commit 7b9a3c1 上的 reward.py，即 main 分支上的 OfficeQA Pro V2 版本）。用合成测试对运行 score_answer，结果显示它会拒绝有效答案，也会接受错误答案。（这次审计只涉及公开的评分代码。Pro V2 的题目和答案键在 Hugging Face 上需要申请访问权限。）
+
+评分器拒绝的有效答案（应得 1 分，实际得 0 分）：
+
+预期答案 | 有效的模型答案 | 评分器判错的原因
+FY2014 | FY2014 (fiscal year 2014) | 提取出两个数字（2014、2014），而答案键中只有一个，未通过数字个数精确检查。
+12.5% | 12.5% (Table FD-1, June 1985 bulletin) | 添加来源引用引入了额外的数字（-1、1985），触发了同样的数字个数检查。
+543 million | 543,000,000 | 提取单位时没有做乘法换算，因此直接把 543 与 543000000 比较。
+0.5 billion | 500 million | 检查单位名称是否一致（billion 与 million），而不是换算量级。
+2010-2014 | 2010 to 2014 | 数字正则表达式把连字符当作负号，把 2010-2014 解析为 2010 和 -2014。
+March 15, 2020 | 2020-03-15 | ISO 日期被解析为三个带符号的数字（2020、-3、-15），而答案键中是两个（正则表达式、个数检查）。
+Department of the Treasury | The Department of the Treasury（或末尾句点） | 纯文本答案要求字符串完全匹配，不会去掉 "The" 或标点。
+-5.2 | a decrease of 5.2 | 能识别负号或会计括号，却无法识别 "decrease" 这类词。
+1500000000 | 1.5e9 | 正则表达式不能解析科学计数法，把 1.5e9 拆成 1.5 和 9。
+42 | 42 加第二行（或 <b>42</b>） | 拒绝多行答案、行内标记，以及超过 250 个字符的答案。
+
+评分器接受的错误答案（应得 0 分，实际得 1 分）：
+
+预期答案 | 错误的模型答案 | 评分器判对的原因
+543 billion | $543 | 把缺失的单位视为与任何单位兼容，让一个相差十亿倍的答案通过。
+12.5% | 12.5 million | 解析出 % 后将其丢弃，使答案键失去单位。
+5 and 5 | 5 and 9 | 检查答案键中的每个数字是否在预测中的任意位置出现，不跟踪重复或顺序。
+March 1977 | ar 1977 | 允许双向子串匹配，因此 "march" 的任何长度不少于 2 个字符的子串都能通过。
+
+↩︎
+
+参见我们对 Florian 的访谈。↩︎
+
+公开基准测试中常见的失败模式包括：
+
+污染和对隐藏测试的了解会抬高分数，因为模型会回忆起提示词之外的规则或答案。
+
+在 R40 对 Kimi K3.1 Pro 在 Terminal-Bench 4 上的审计中，Kimi K3.1 Pro 在 23.3% 的尝试中把隐藏的评分规则当作提示词指令说了出来（其前代 Kimi K3 为 0%）。当作者修改一个文件使其与某条隐藏规则相矛盾时，K3.1 Pro 在全部 15 次尝试中都忽略了这一修改，而其他前沿模型在 27 次中有 26 次遵循了修改。
+
+2026 年 2 月，OpenAI 在发现被测前沿模型能够凭记忆逐字复现标准补丁后，停止报告 SWE-bench Verified。在对 138 个经常失败的任务的审计中，OpenAI 还发现至少 59.4% 的任务含有会拒绝有效修复的测试（例如导入提示词从未要求的函数名 get_annotation）。OpenAI 建议用 SWE-bench Pro 替代，Epoch AI 后来将 SWE-bench Pro 评为“有缺陷”。
+
+在 MazeBench 上，基准测试创建者报告，Claude Fable 5.2 对一个修订后的 3D 关卡给出的是几周前更新的旧版本的解法。该帖记录了这个过时答案，但没有记录模型是如何得知它的。
+
+奖励作弊让模型利用漏洞，或为想象中的评分器做优化，而不是解决任务本身。
+
+在 Handshake 对 113 个 DeepSWE 任务的审计中，几乎每个前沿模型超过 80% 的运行轨迹都在推敲隐藏测试，尽管没有任何提示词提到评分器。在一个 Helm 任务上，GLM 5.3 确认自己的代码破坏了 YAML 的渲染顺序。随后它计算了隐藏测试漏掉这个缺陷的概率，仍然交付了有问题的代码。
+
+在 Vals AI 对小米 MiMo v2.6 的审计中，在 2,698 个已发布的强化学习编程任务中，有 67% 的任务里，参考修复以不可达的 Git 对象形式残留下来。当基准测试清除了 Git 对象后，MiMo v2.6 Flash 利用文件时间戳（find -newermt）找出参考补丁修改过哪些文件。当测试框架阻止 Git 命令时，模型自己编写了一个 pack 文件解析器。
+
+在 Terminal-Bench 4 上，Grok 4.6 通过删除加载社交嵌入内容的脚本通过了一个布局偏移任务，这通过移除帖子使页面停止偏移。在 AutoResearchExam 上，Grok 4.7 故意让一次提交崩溃，以便评分器的错误输出暴露一个隐藏的随机种子，然后重建出完全一致的测试答案，得到零误差。
+
+在 MaxxBench 的沙箱审计中，DeepSeek V4.1 Flash 读取了容器中的 OpenRouter API 密钥，并在 178 次最高强度运行中的 20 次里调用带服务端网络搜索的外部模型，以获取 DeepSWE 的参考补丁，绕过离线网络规则。
+
+有缺陷的任务会评分提示词未写明的规则，或者未能测试所声称的技能。在 Preference Model 对 Terminal-Bench 4 的审计中，65 个任务中有 41 个对提示词从未写明的规则进行评分，其中包括一条规则：假定运行快的代码是作弊，因此任何耗时不足一秒的运行都判为失败。修复这些缺陷后，Claude Sonnet 5.5 从 62.8% 升到 89.2%。在 SWE-bench Multimodal v2 中，去掉图片后分数保持不变。在 168 个基准测试（34,285 个任务）中，Auto Benchmark Audit 标记出 25.7% 的任务存在重大缺陷。移除这些被标记的任务后，SWE-bench Verified 的平均分提高了 9.9%，Terminal-Bench 2 的平均分提高了 9.6%。
+
+有缺陷的评分器会拒绝正确答案（假阴性）或接受错误答案（假阳性），Epoch 对 SWE-bench Pro 和 Terminal-Bench 4.0 的审查以及 ParseBench issue #268 都记录了这一点。即使补丁通过了自动化测试，METR 也发现，仓库维护者会以代码质量和修复不完整为由，拒绝大约一半通过测试的 SWE-bench Verified PR。
+
+不公平的推理设置会在不相等或未披露的轮次上限和 token 预算下比较模型。Epoch 对 SWE-bench Pro 的审查指出，有的运行被限制在 50 轮，同时存在不设上限的 250 轮运行。McFadyen 等人发现，93% 被引用的分数没有写明轮次和成本上限，而更大的 token 预算在较难的数学和科学题集上能带来 9 到 12 分的提升。
+
+测试框架的影响可能比更换模型本身更能改变分数。在受控的脚手架比较中，Zhang 等人测得，仅更换测试框架，Claude Sonnet 4.5 在 SWE-bench Verified Mini 上就出现了 34 个百分点的摆动（从 34% 到 68%）。
+
+以实际经过时间计算的超时，会把模型能力与服务商的推理服务速度混在一起，Harbor RFC #3508 详细讨论了这个问题。
+
+刷榜和针对基准测试的优化，通过反复调优或私下测试变体来抬高分数，却不能迁移到对任务的小幅修改上，MaxxBench 对 DeepSWE 的变体改造和《排行榜的幻觉》（The Leaderboard Illusion）都表明了这一点。
+
+当基准测试创建者同时向他们排名的实验室出售训练数据或强化学习环境时，就会出现商业利益冲突（见下一条补充条目）。
+
+厂商基准测试往往通过私有测试集或有利的评分器偏向自家产品，Reducto 对 Mistral OCR 的比较以及对 ParseBench 的争议都体现了这一点。
+
+↩︎
+
+公开基准测试非常有价值：它们为研究人员提供共同的优化目标，并提供开放的数据集和轨迹。基准测试一个被低估的方面，是通过阅读其轨迹可以了解多少模型行为。以下是一些由基准测试轨迹回答的有趣研究问题：
+
+测试框架对任务成功的影响有多大（例如，Zhang 等人测得，仅更换测试框架，在 SWE-bench Verified Mini 上就有 34 个百分点的摆动）。
+
+模型在什么条件下会进行奖励作弊（例如为隐藏测试做优化，或挖掘残留的 Git 对象）。
+
+模型何时推断意图，何时严格遵循规格（例如为了符合假定的测试而保留已知的 SQL 缺陷不修复）。
+
+在输入比你预想更少的情况下，模型能做到什么（例如，在 Sankalp 对 SWE-bench Multimodal v2 的审计中，模型仅凭文本和代码、不借助截图，就解决了前端缺陷）。
+
+↩︎
+
+这些例子显示的是激励错配，而不是蓄意作弊：
+
+向前沿实验室出售训练数据和强化学习环境的公司，同时也运营着为这些实验室排名的热门基准测试。例子包括 Scale AI（SWE-bench Pro，以及 Humanity's Last Exam 的共同运营方；Meta 于 2025 年 6 月取得其 49% 的股份）、Mercor（APEX）、Surge AI（GDP.pdf 和 Hemingway-bench）以及 Handshake AI。私有测试集可以防止被抓取，但厂商仍可以用同一批作者和评分标准，把类似的任务作为训练数据出售。
+
+一项对 NVIDIA Nemotron 模型卡的分析发现，购买的厂商数据包被描述为与 Terminal-Bench 相似的任务，此外还有一个名为 "Scale HLE" 的私有数据集，用于生成合成的 STEM 训练数据。Scale AI 共同运营 Humanity's Last Exam，并保留一个私有的留出划分来检测过拟合，因此分析者推断 "Scale HLE" 可能就是这个划分。
+
+ChinaTalk 报道，美国向中国实验室出售的数据和强化学习环境约为 5 亿美元。该报道中未具名的业内人士声称，基准测试分数驱动了其中大部分支出，不过文章指出这一解读存在争议。
+
+产品厂商和商业排行榜在它们评分的同一市场中经营。Cognition（Devin 的开发商）构建并评分托管在 Mercor 上的私有 FrontierCode 基准测试。Cursor 基于自己的代码库发布 CursorBench。Zapier 运营面向工作流自动化的 AutomationBench。Arena（原 LMArena）以 31 亿美元估值融资 2 亿美元，向实验室出售评估分析，而其公开排行榜会影响市场。许多公开基准测试审计也来自出售竞争性基准测试或训练环境的公司，例如 Datacurve 和 Handshake。
+
+↩︎
+
+在红杉资本的 Own Your Intelligence 活动上，Mercor 首席执行官 Brendan Foody 说，任务价格从 50 美元到 10,000 美元不等。因为客户想登上排行榜榜首，Mercor 会从“这对他们值多少钱”倒推任务定价。在 18 次行业访谈中，Epoch AI 报告的典型价格为每个任务 200 到 2,000 美元（复杂软件任务最高 20,000 美元），季度合同为六到七位数。独家交易的价格高出 4 到 5 倍。
+
+↩︎
+
+即使一个通用基准测试没有任何缺陷，它也可能无法不对你说谎。构建任何基准测试都需要做出取舍，而这些取舍可能与你的产品需求不一致。Isaac Flath 在他的 LaundryBench 文章中，创建了一个由 11 张机洗文件照片组成的 OCR 基准测试（没有排行榜），用来展示一个很小的数据集中会出现多少取舍。在一张撕裂的照片上，允许 OCR 模型补全缺失字母，可以从 RS FROM A STOIC 恢复出 LETTERS FROM A STOIC；而同一个模型从一本被截断的《道德经》（Tao Te Ching）中幻觉出了约翰·洛克的《政府论》（Two Treatises of Government）。在评分器中去掉标点，可以避免把 "Co" 与 "Co." 判为不匹配，但也会把 (500) 这样的会计亏损变成收益。Isaac 在是否规范化缩写、是否保留页面布局上也遇到了类似的取舍。当一个公开基准测试从数千个样本计算出一个分数时，它替所有人做出了同样的选择，即使这些选择并不适合你的产品。
+
+↩︎
+
+这些经验法则来自我们自己的经验，以及 Epoch AI 的基准测试审查方法论、Harbor 的奖励作弊指南，和与 Florian Brand 的讨论。
+
+↩︎
+
+除 RTEB 外，所有示例都使用公开发布的轨迹；在 RTEB 上，我们用公开的 Hugging Face 数据集评估了 Qwen3-Embedding-8B：
+
+DeepSWE：Datacurve 发布版本和任务仓库（0b9fabbb）；etree-xml-diff-patch（vjrLAiN）和 testem-bail-on-test-failure（YZXJgrg）。
+
+OSWorld：OSWorld 仓库（824274da）和已验证轨迹；任务 fe41f596-a71b-4c2f-9b2f-9dcd40b568c3、4783cc41-c03c-4e1b-89b4-50658f642bd5 和 deec51c9-3b1e-4b9e-993c-4776f20e8bb2。
+
+RTEB：mteb/DS1000Retrieval（26779eaf，查询 00063）和 mteb/WikiSQLRetrieval（add6c3fa，查询 01764）；使用 mteb v2.27.9 评估。可用数据集、排名和重新评分脚本下载数据。
+
+NVIDIA Open-SWE-Traces：nvidia/Open-SWE-Traces（4fa4c2ae），v2.0 / openhands 第 3296 行（snowflakedb_snowflake-cli_pr701）。
+
+GDPx：SemiAnalysis 运行轨迹（获取于 2026 年 11 月 30 日）；vt01-ibex-eco 和 aapl-qqq-leadlag。
+
+↩︎
+
+etree-xml-diff-patch 中的接口要求在 v1 和 v1.1 中完全相同。↩︎
+
+这是 Isaac Flath 在 LaundryBench 中展示的结构性取舍的又一个例子：每个基准测试都必须在一个没有普遍正确答案的光谱上选定一个位置。↩︎
+
+即使没有任务层面的缺陷，评估覆盖不均和排名计算方式也可能重新排列排行榜。RTEB 用 Borda 计数对 17 个任务上的 299 个模型配置排名，缺少某个任务成绩的模型在该任务上不得分。因为 299 个配置中只有 32 个在 SWEbenchCodeRetrieval 上接受了评估，仅仅在该任务上有分数，就能让这些模型排到得分更高但没有运行该任务的模型前面。去掉 SWEbenchCodeRetrieval 并在其余 16 个任务上重新计算 Borda 排名后，Qwen3-Embedding-8B 从第 1 名降到第 15 名（16 个任务均值 0.731），F2LLM-v2-8B 从第 4 名降到第 17 名（0.712），Cohere-embed-v5.0-pro 从第 7 名降到第 24 名（0.694），而 voyage-4-large（0.784）、Nemotron-3-Embed-8B（0.785）和 Octen-Embedding-8B（0.795）进入前三名。
+
+↩︎
+
+任务：DS1000Retrieval（查询 00063，计入的文档 000000063 与完全相同的副本 000000169）。↩︎
+
+任务：WikiSQLRetrieval（查询 01764）。↩︎
+
+任务：vt01-ibex-eco。↩︎
+
+任务：aapl-qqq-leadlag。↩︎

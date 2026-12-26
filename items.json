@@ -465,6 +465,32 @@
   "added_at": "2026-12-26T22:05+08:00"
  },
  {
+  "id": "cur-d7ed07e784d4",
+  "kind": "curated",
+  "type": "article",
+  "source": "Hamel Husain",
+  "title": "Lies, Damned Lies, and AI Benchmarks",
+  "link": "https://hamel.dev/blog/posts/benchmarks/",
+  "date": "2026-12-17T16:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-d7ed07e784d4.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-d7ed07e784d4.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-d7ed07e784d4.orig.txt"
+   }
+  ],
+  "title_zh": "谎言、该死的谎言与 AI 基准测试",
+  "added_at": "2026-12-26T22:08+08:00"
+ },
+ {
   "id": "cx-276-wei-jizhong",
   "kind": "curated",
   "type": "caixin",
