@@ -22,6 +22,50 @@
   "added_at": "2026-12-25T08:43+08:00"
  },
  {
+  "id": "cx-286-beihong-exhibition",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "中西交汇之际，各自留下经典——从“悲鸿生命”展回望百年中国画｜观展",
+  "link": "https://mini.caixin.com/2026-12-25/102518803.html",
+  "date": "2026-12-25",
+  "author": "杨哲宇",
+  "issue": "财新mini+",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-286-beihong-exhibition.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-286-beihong-exhibition.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-26T08:35+08:00"
+ },
+ {
+  "id": "cx-287-kabul-bamiyan",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "喀布尔的围墙，巴米扬的课堂｜奇行怪记",
+  "link": "https://opinion.caixin.com/2026-12-25/102518804.html",
+  "date": "2026-12-25",
+  "author": "徐大可",
+  "issue": "财新观点",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-287-kabul-bamiyan.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-287-kabul-bamiyan.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-26T08:35+08:00"
+ },
+ {
   "id": "cx-283-kokang-peng-family",
   "kind": "curated",
   "type": "caixin",
