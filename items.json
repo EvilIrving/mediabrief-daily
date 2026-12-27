@@ -667,6 +667,32 @@
   "added_at": "2026-12-15T08:37+08:00"
  },
  {
+  "id": "cur-4ef145475cfe",
+  "kind": "curated",
+  "type": "article",
+  "source": "The Diff",
+  "title": "The Other AI Balance Sheet",
+  "link": "https://www.thediff.co/archive/the-other-ai-balance-sheet/",
+  "date": "2026-12-14",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-4ef145475cfe.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-4ef145475cfe.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-4ef145475cfe.orig.txt"
+   }
+  ],
+  "title_zh": "AI 资产负债表的另一面：保险为未知损失定价",
+  "added_at": "2026-12-27T22:12+08:00"
+ },
+ {
   "id": "cur-0f45732b90b4",
   "kind": "curated",
   "type": "article",
@@ -1343,6 +1369,32 @@
    }
   ],
   "added_at": "2026-12-08T09:13+08:00"
+ },
+ {
+  "id": "cur-0d5f0719e6b2",
+  "kind": "curated",
+  "type": "article",
+  "source": "GitHub Blog",
+  "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+  "link": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "date": "2026-12-07",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-0d5f0719e6b2.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-0d5f0719e6b2.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-0d5f0719e6b2.orig.txt"
+   }
+  ],
+  "title_zh": "Copilot Fusion：逐轮路由模型与工作流，以三分之一成本居首",
+  "added_at": "2026-12-27T22:12+08:00"
  },
  {
   "id": "cur-956bebdadf09",
@@ -4707,6 +4759,32 @@
    }
   ],
   "added_at": "2026-11-06T22:59+08:00"
+ },
+ {
+  "id": "cur-3fe0fd7bc0ae",
+  "kind": "curated",
+  "type": "article",
+  "source": "SemiAnalysis",
+  "title": "Elon Is Doing It Again: SpaceX Will Be The World’s Biggest AI Cloud",
+  "link": "https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will",
+  "date": "2026-11-03",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-3fe0fd7bc0ae.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-3fe0fd7bc0ae.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-3fe0fd7bc0ae.orig.txt"
+   }
+  ],
+  "title_zh": "SpaceX 算力扩张：2027 年 13GW 数据中心与自建供电方案",
+  "added_at": "2026-12-27T22:12+08:00"
  },
  {
   "id": "cx-162-paid-jobhunt",
