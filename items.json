@@ -436,6 +436,32 @@
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
+  "id": "cur-62afc6f113fa",
+  "kind": "curated",
+  "type": "article",
+  "source": "Latent Space",
+  "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+  "link": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+  "date": "2026-12-21",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-62afc6f113fa.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-62afc6f113fa.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-62afc6f113fa.orig.txt"
+   }
+  ],
+  "title_zh": "YC 的 AI 原生转型：从加速器到软件公司",
+  "added_at": "2026-12-27T22:22+08:00"
+ },
+ {
   "id": "cur-6a6961da0761",
   "kind": "curated",
   "type": "article",
@@ -3445,6 +3471,32 @@
   "added_at": "2026-11-18T08:41+08:00"
  },
  {
+  "id": "cur-5ca84560bd57",
+  "kind": "curated",
+  "type": "article",
+  "source": "mvpdevelopment.company",
+  "title": "How Are Solo Founders Building Startups With AI in 2026?",
+  "link": "https://mvpdevelopment.company/blog/solo-founder-ai-startup",
+  "date": "2026-11-17",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-5ca84560bd57.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-5ca84560bd57.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-5ca84560bd57.orig.txt"
+   }
+  ],
+  "title_zh": "AI时代的一人公司：2026年实战方法、瓶颈与用人时机",
+  "added_at": "2026-12-27T22:22+08:00"
+ },
+ {
   "id": "cx-202-ai-daydream",
   "kind": "curated",
   "type": "caixin",
@@ -5357,6 +5409,32 @@
   ],
   "title_zh": "原则上无法可靠对齐 LLM",
   "added_at": "2026-11-06T07:27+08:00"
+ },
+ {
+  "id": "cur-a78801b83036",
+  "kind": "curated",
+  "type": "article",
+  "source": "thestateofai.com",
+  "title": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+  "link": "https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers",
+  "date": "2026-11-02",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-a78801b83036.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-a78801b83036.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-a78801b83036.orig.txt"
+   }
+  ],
+  "title_zh": "高盛收窄 Claude Code 权限，交易员与银行家被排除",
+  "added_at": "2026-12-27T22:22+08:00"
  },
  {
   "id": "cur-f5f47b2c89d9",
