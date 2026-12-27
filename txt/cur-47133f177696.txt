@@ -1,0 +1,11 @@
+Databricks 本周宣布开源 Unity Ontology，这是一个面向数据的上下文层，此前名为 Genie Ontology。此前一个月，该公司发布了新版 Genie，即其“始终在线、面向企业工作的自主智能体”。Databricks 同时宣布获得 40 亿美元战略融资，估值 2360 亿美元；其营收运行率已超过 80 亿美元，同比增长超过 70%。Databricks 表示，这笔融资将用于推进 Genie 和 Unity Ontology，表明它正在全力投入企业智能体，已经不只是一家数据湖公司。
+
+Genie 产品负责人 Ken Wong 每个工作日开始时，都会和自己的智能体做一次“状态摸底”。Genie 连接了 Databricks 的产品使用数据和 Slack，会把业务数据与内部频道及客户讨论关联起来，并起草电子邮件和 Slack 消息，供他联系组织内不同团队。Wong 说，Genie 对业务的全貌掌握得比他完整得多，这种更宽广的视野来自 Unity Ontology。Databricks 将 Unity Ontology 描述为“一个开放、受治理、每家企业都可以拥有的上下文层”。其初始实现已在该公司现有治理平台 Unity Catalog OSS 的一个分支上发布，两者共同把数据、AI 和企业上下文纳入同一个开放治理模型。整套方案还包括作为控制平面的 Ontology Manager、Unity Ontology MCP 和多种 API，并计划支持以 RDF、OWL、OKF 和 Apache Ossie 等格式导入和导出本体。
+
+今年 6 月，Databricks 联合创始人 Matei Zaharia 和 Reynold Xin 在播客中谈到，公司正从湖仓走向完整的数据与 AI 操作系统，当时 Genie Ontology 与 Genie One 刚发布不久。此后 Databricks 更加聚焦上下文层，在看到客户对 6 月版本的反馈后，发现让自身软件成为 AI 数据和智能体中心枢纽的机会；据首席执行官 Ali Ghodsi 本周的推文，这最终促成了开源决定。首席技术官 Zaharia 写道，上下文层正日益成为企业 AI 的瓶颈，需要保持开放，并让每家公司都能轻松扩展。
+
+开源这一举动暗示市场已经充满竞争。与 Unity Ontology 最接近的对照来自 Snowflake、Palantir、Microsoft 和 NVIDIA，其中只有 NVIDIA 也开源了自己的产品。文章所附图表列出的部分参与者还包括：Databricks 的 Unity Ontology，即 Unity Catalog 中受治理、从数据和使用情况中学习的业务模型；Palantir 的 Foundry Ontology，即涵盖对象、关系、动作和权限的业务数字孪生；统一 Fabric IQ、Work IQ、Foundry IQ 和 Web IQ 的 Microsoft IQ；从 BI 工具、查询、数据管道和文档中挖掘上下文的 Snowflake Horizon Context（预览版）；根据数据模式和查询历史起草本体的 NVIDIA 开源库 Auto Ontology；Google Cloud 的 Knowledge Catalog；映射人员、文档、活动和流程的 Glean Enterprise Graph；跨工具连接人员、项目、工作项和文档的 Atlassian Teamwork Graph；以及提供受治理元数据、定义、所有权和数据血缘的 Atlan Enterprise Context Layer。文章认为，随着前沿 AI 模型越来越可以相互替换，企业想要更换或定制的不只是智能体的外围执行框架，还有上下文层，因为管理业务数据将成为企业 AI 的关键差异化因素。
+
+Palantir 的目标是构建业务数字孪生，Unity Ontology 则更像一个自我更新的知识库，Genie 和外部智能体都可以使用。它类似 Google 搜索，自动学习组织知识并评估权威性，排序系统名为 OntoRank，部分依据信息被引用和使用的程度，同时考虑组织上下文：一个人具有权威性，不只因为他被大量引用，从其工作衍生的知识也会因其组织职位而具有权威性。团队成员还可以手动整理“领域”和“页面”等知识。
+
+任何智能体都可以通过 MCP 连接 Unity Ontology，这也是名称从 Genie Ontology 改过来的部分原因：它现在可以为任何厂商的智能体提供支持。Wong 认为，现有其他智能体不太擅长对企业数据进行推理，关键在于理解用户所说的内容如何对应到系统内部数据的组织和表示方式，连接内部数据系统时还可能出现授权和权限问题；Genie 则利用上下文进行推理，并遵守已有的全部治理和数据策略。文章认为，Databricks 未必能在某一组织内部赢得智能体之争，尤其是面对 Anthropic 和 OpenAI，但如果 Unity Ontology 成为那里的上下文层，Databricks 就会成为该组织的 AI 数据枢纽。

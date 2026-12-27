@@ -628,6 +628,32 @@
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
+  "id": "cur-47133f177696",
+  "kind": "curated",
+  "type": "article",
+  "source": "Latent Space",
+  "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
+  "link": "https://latent.space/p/databricks-unity-ontology/",
+  "date": "2026-12-18",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-47133f177696.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-47133f177696.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-47133f177696.orig.txt"
+   }
+  ],
+  "title_zh": "Databricks开源Unity Ontology：企业AI上下文层之争",
+  "added_at": "2026-12-27T22:21+08:00"
+ },
+ {
   "id": "cur-11ca3a06d717",
   "kind": "curated",
   "type": "article",
@@ -743,6 +769,32 @@
   ],
   "title_zh": "AI 资产负债表的另一面：保险为未知损失定价",
   "added_at": "2026-12-27T22:12+08:00"
+ },
+ {
+  "id": "cur-1fb868b44ae2",
+  "kind": "curated",
+  "type": "article",
+  "source": "ByteByteGo",
+  "title": "How OpenAI Built ChatGPT’s Ad Stack: An Intro to Chat-Based Ad Systems",
+  "link": "https://blog.bytebytego.com/p/how-openai-built-chatgpts-ad-stack",
+  "date": "2026-12-14",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1fb868b44ae2.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-1fb868b44ae2.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1fb868b44ae2.orig.txt"
+   }
+  ],
+  "title_zh": "OpenAI 如何构建 ChatGPT 的聊天广告系统",
+  "added_at": "2026-12-27T22:21+08:00"
  },
  {
   "id": "cur-0f45732b90b4",
@@ -2350,6 +2402,32 @@
    }
   ],
   "added_at": "2026-11-30T09:02+08:00"
+ },
+ {
+  "id": "cur-b4134d649037",
+  "kind": "curated",
+  "type": "article",
+  "source": "jannis.io",
+  "title": "Why I can't sell you a €1 email inbox",
+  "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+  "date": "2026-11-29",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-b4134d649037.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-b4134d649037.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-b4134d649037.orig.txt"
+   }
+  ],
+  "title_zh": "€1 邮箱为何因 NIS2 无法开卖",
+  "added_at": "2026-12-27T22:21+08:00"
  },
  {
   "id": "cur-305bbf3807b7",
@@ -5641,6 +5719,32 @@
   ],
   "title_zh": "碎片： 10月28日",
   "added_at": "2026-10-30T02:12+08:00"
+ },
+ {
+  "id": "cur-e3a9f9666933",
+  "kind": "curated",
+  "type": "article",
+  "source": "bcg.com",
+  "title": "As AI Reshapes SaaS, Companies Need Pivot-Ready Pricing",
+  "link": "https://www.bcg.com/publications/2026/saas-pricing-must-change-agentic-ai",
+  "date": "2026-10-28",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-e3a9f9666933.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-e3a9f9666933.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-e3a9f9666933.orig.txt"
+   }
+  ],
+  "title_zh": "智能体时代SaaS定价需保持灵活",
+  "added_at": "2026-12-27T22:21+08:00"
  },
  {
   "id": "2115062331227226349",

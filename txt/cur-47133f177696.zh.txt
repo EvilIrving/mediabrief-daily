@@ -1,0 +1,94 @@
+https://latent.space/p/databricks-unity-ontology/
+
+本周，Databricks 宣布开源 Unity Ontology。这是一个面向数据的上下文层，此前名为 Genie Ontology。在此之前的一个月，该公司发布了新版 Genie，即其“始终在线、面向企业工作的自主智能体”。
+
+Databricks 还宣布获得 40 亿美元战略融资，估值 2360 亿美元。这家公司最初起步于 2010 年代的大数据时代，在 AI 时代增长得相当出色——其营收运行率已超过 80 亿美元，同比增长超过 70%。
+
+关键在于，Databricks 表示这笔最新融资将用于推进 Genie 和 Unity Ontology，这表明 Databricks 正在全力投入企业智能体。它已经不只是一家数据湖公司了！
+
+Unity Ontology 架构；示意图由 Databricks 提供
+
+为了理解 Genie 与 Unity Ontology 如何协同工作，我们采访了 Genie 产品负责人 Ken Wong。
+
+使用 Genie 和 Unity Ontology
+
+Wong 每个工作日开始时，都会和自己的智能体做一次“状态摸底”（vibe check）。由于 Genie 连接了 Databricks 的产品使用数据和 Slack，它会把业务数据与 Slack 对话关联起来——既包括内部频道，也包括与客户的外部讨论。
+
+“在过去……就算是三个月吧，[Genie] 已经形成了一种理解，知道这些对话如何对应到我所关心的人和话题，”他解释道。“它还会为我起草电子邮件和 Slack 消息，让我去联系组织内部的不同团队，讨论这些不同的热点话题。”
+
+他开玩笑说，Genie 比他更善于表达，但更重要的是，它“对业务的全貌掌握得比我完整得多”。
+
+这种更宽广的视野来自 Unity Ontology。
+
+Databricks 的“数据 + AI 平台”；示意图来自 Databricks 网站
+
+Databricks 将 Unity Ontology 描述为“一个开放、受治理、每家企业都可以拥有的上下文层”。
+
+关于开源，Databricks 表示，Unity Ontology 的初始实现已经“在 Unity Catalog OSS 的一个分支上”发布，Unity Catalog 是该公司现有的治理平台。这两个产品共同“把数据、AI 和企业上下文纳入同一个开放治理模型”。
+
+整套方案还包括 Ontology Manager（控制平面）、Unity Ontology MCP 以及多种 API。Databricks 计划支持以 RDF、OWL、OKF 和 Apache Ossie 等格式导入和导出本体。
+
+上下文层市场
+
+今年 6 月，我们邀请 Databricks 联合创始人 Matei Zaharia 和 Reynold Xin 参加播客，讨论这家公司如何从湖仓（lakehouse）走向一个完整的数据与 AI 操作系统。那是在 Genie Ontology 发布后不久，当时一同发布的还有 Genie One，它把最初的 Genie 扩展到了对话式分析之外。
+
+从那时起，Databricks 更加聚焦于上下文层。在看到客户对 6 月最初几个版本的反馈之后，Databricks 显然看到了一个机会：让自己的软件成为 AI 数据和智能体的中心枢纽。根据首席执行官 Ali Ghodsi 本周的推文，这最终促成了开源本体的决定。
+
+在宣布 Unity Ontology 时，首席技术官 Zaharia 写道：“上下文层正日益成为企业 AI 的瓶颈，而且它们如此重要，我们认为它们需要保持开放，并让每家公司都能轻松扩展。”
+
+Databricks 正在开源其上下文层，这一事实暗示这个市场已经充满竞争。Snowflake、Palantir、Microsoft 和 NVIDIA 提供了与 Databricks 的 Unity Ontology 最接近的对照。在这些公司中，只有 NVIDIA 也开源了自己的产品。
+
+但如下表所示，上下文层市场的范围更广。例如，Atlassian 的 Teamwork Graph 着重连接各个应用之间的工作。
+
+上下文层市场
+部分主要参与者，并非完整市场
+
+| 公司 | 上下文层 | 做法 |
+| --- | --- | --- |
+| Databricks | Unity Ontology | Unity Catalog 中受治理的业务模型，从数据和使用情况中学习而来 |
+| Palantir | Foundry Ontology | 业务的数字孪生：对象、关系、动作、权限 |
+| Microsoft | Microsoft IQ | 统一 Fabric IQ（数据）、Work IQ（活动）、Foundry IQ（知识）和 Web IQ（网络） |
+| Snowflake | Horizon Context | 从 BI 工具、查询、数据管道和文档中挖掘上下文（预览版） |
+| NVIDIA | Auto Ontology | 开源库，根据数据模式和查询历史起草本体，通过 MCP 提供 |
+| Google Cloud | Knowledge Catalog | 由数据资产、术语表和已验证查询构成的上下文图谱 |
+| Glean | Enterprise Graph | 映射人员、文档、活动和流程 |
+| Atlassian | Teamwork Graph | 跨工具连接人员、项目、工作项和文档，通过 Rovo MCP 提供 |
+| Atlan | Enterprise Context Layer | 受治理的元数据、定义、所有权和数据血缘，通过 MCP 提供 |
+
+随着 AI 时代走向成熟，这个市场将继续升温。原因在于，随着前沿 AI 模型变得越来越可以相互替换，企业想要更换或定制的将不只是 harness 层（智能体的外围执行框架），还有上下文层。尤其是因为，管理自身的业务数据将成为企业 AI 的关键差异化因素。
+
+Unity Ontology 处理上下文层的方式
+
+在 Databricks 的所有竞争对手中，与本体关联最紧密的是 Palantir。从根本上说，Palantir 的目标是构建一个反映业务运作方式的“数字孪生”。而 Databricks 的 Unity Ontology 更像一个自我更新的知识库，Genie 和外部智能体都可以使用它。
+
+Unity Ontology 收集和管理上下文数据的方式，与 Google 的搜索引擎有相似之处。就像 Google 使用 PageRank 算法一样，Unity Ontology 会自动学习组织知识，并对其权威性进行排序。Databricks 给自己的系统起了一个相当缺乏想象力的名字：OntoRank。和它名字的来源一样，OntoRank 对信息条目进行排序时，部分依据是它们被引用和使用的程度。
+
+两者也有差异。在对一条数据进行排序时，OntoRank 会考虑它的组织上下文。
+
+“所以我们原生支持组织层级这类概念，”Wong 说，“这样我们不仅知道某个人因为被大量引用而具有权威性，[还知道]从他的工作中衍生出的任何知识，也会因为他在组织中的职位而具有权威性。”
+
+Unity Catalog；来自 Databricks 的 GitHub
+
+团队成员还可以手动整理某些类型的知识——例如“领域”（domains）和“页面”（pages）。
+
+为什么使用 Genie 而不是其他智能体？
+
+Wong 把 Genie 加上上下文层描述为“有点像给我装上了伸入业务各处的触手，而这些触手是我原本不会有的”。
+
+但智能体这一部分不一定非得是 Genie。任何智能体都可以通过 MCP 连接 Unity Ontology。这也是 Databricks 把名称从 Genie Ontology 改为 Unity Ontology 的部分原因，因为它“现在已经超出 Genie 的范围，可以为任何厂商的智能体提供支持”。
+
+示意图来自 Databricks
+
+尽管如此，Databricks 显然更希望你使用 Genie。据 Wong 所说，其他智能体在对企业数据进行推理方面没有那么出色。
+
+“目前市面上的智能体在某些任务上就是不太擅长，”他说。
+
+在 Wong 看来，智能体对业务数据进行推理的关键，在于“理解用户所说的内容，与这些内容如何对应到系统内部数据的组织和表示方式之间的转换”。
+
+连接组织内部的数据系统时，也可能出现问题——授权、权限等等。
+
+Wong 则表示，Genie 对企业组织数据的推理方式，是“利用上下文，并遵守你已经制定的全部治理和数据策略”。
+
+因此，企业中的上下文层之争不只关乎本体，也关乎智能体如何利用这些上下文进行推理。
+
+这使得 Databricks 开源其上下文层在战略上更加明智。它未必能在某一家组织内部赢得智能体之争（尤其是在与 Anthropic 和 OpenAI 这类公司竞争时）。但如果 Unity Ontology 成为那里的上下文层，Databricks 就会成为该组织的 AI 数据枢纽。
