@@ -1,5 +1,115 @@
 [
  {
+  "id": "cx-289-tetra-pak-antitrust",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "最新财新周刊｜牛奶盒反垄断14年",
+  "link": "https://weekly.caixin.com/2026-12-26/102519142.html",
+  "date": "2026-12-26",
+  "author": "单玉晓，易天一（实习）",
+  "issue": "财新周刊 2026年第50期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-289-tetra-pak-antitrust.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-289-tetra-pak-antitrust.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
+ },
+ {
+  "id": "cx-290-korea-exam-republic",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "最新财新周刊｜AI震动“考试共和国”",
+  "link": "https://weekly.caixin.com/2026-12-26/102519140.html",
+  "date": "2026-12-26",
+  "author": "王克柔",
+  "issue": "财新周刊 2026年第50期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-290-korea-exam-republic.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-290-korea-exam-republic.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
+ },
+ {
+  "id": "cx-291-vincent-chin",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "随笔｜婚礼变葬礼：陈果仁之死与亚裔的觉醒",
+  "link": "https://weekly.caixin.com/2026-12-26/102519216.html",
+  "date": "2026-12-26",
+  "author": "宋朝",
+  "issue": "财新周刊 2026年第50期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-291-vincent-chin.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-291-vincent-chin.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
+ },
+ {
+  "id": "cx-292-turkey-investment",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "最新财新周刊｜土耳其投资寻找确定性",
+  "link": "https://weekly.caixin.com/2026-12-26/102519152.html",
+  "date": "2026-12-26",
+  "author": "卢羽桐、顾昭玮",
+  "issue": "财新周刊 2026年第50期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-292-turkey-investment.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-292-turkey-investment.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
+ },
+ {
+  "id": "cx-293-wa-state-armed-group",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "连载｜缅北“民地武”来时路③：二特区佤邦稳居“老大”",
+  "link": "https://china.caixin.com/2026-12-26/102519362.html",
+  "date": "2026-12-26",
+  "author": "覃建行",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-293-wa-state-armed-group.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-293-wa-state-armed-group.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
+ },
+ {
   "id": "cx-284-eskimo-curlew",
   "kind": "curated",
   "type": "caixin",
@@ -64,6 +174,28 @@
    }
   ],
   "added_at": "2026-12-26T08:35+08:00"
+ },
+ {
+  "id": "cx-288-mathematicians-ai",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "最新封面报道｜数学家的危机，数学的良机",
+  "link": "https://weekly.caixin.com/2026-12-25/102518993.html",
+  "date": "2026-12-25",
+  "author": "汤涵钰、徐路易，张译文、赵周桥（实习）",
+  "issue": "财新周刊 2026年第50期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-288-mathematicians-ai.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-288-mathematicians-ai.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-27T08:53+08:00"
  },
  {
   "id": "cx-283-kokang-peng-family",
