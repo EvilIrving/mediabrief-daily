@@ -1,0 +1,78 @@
+https://blog.bytebytego.com/p/how-spotify-used-portal-to-reduce
+
+An AI coding agent can spend 1000s of tokens just reading files before it makes a change to a single line of code. Then, it may spend 1000s more generating tests or configuration that follow existing examples.
+Spotify tried to formulate a practical response to this. They kept Claude responsible for the main task. But they sent selected reading and writing work to a cheaper model. This led to 90% fewer Claude tokens across the bulk-reading scenarios. In this article, we’ll look at how Spotify built Portal to handle this. Here’s what we’ll cover:
+- Why coding agents use so many tokens
+- Divide the work based on what’s needed
+- What is Portal and how it works
+- How the reader filters information
+- How code writer works
+- Hooks, scripts, and skills
+- The savings
+Disclaimer: This post is based on publicly shared details from various sources. References at the end. Please comment if you notice any inaccuracies.
+Why Coding Agents Use So Many Tokens
+An LLM processes text as tokens. You can think of them as pieces of words, punctuation, and other text. In a coding agent, the source code is also turned into tokens. Input tokens represent the material given to the model. Output tokens represent the stuff that the model generates.
+A coding agent combines that model with tools. For example, Claude Code can search a repository, read files, run commands, edit code, and execute tests. It’s the model that chooses an appropriate action, and the surrounding application carries out those actions. The results from the tool provide information for the model’s next decision.
+This creates a repeated cycle of gathering information, acting, and checking results. This is known as the agentic loop. The context window keeps the information available for the current response, including instructions, conversation history, file contents, and command output.
+For example, let’s say you ask a coding model where exactly an application validates uploaded images. The agent might check a controller, a validation utility, a storage service, and several tests. The answer could be two paragraphs, but finding the information may involve going through 1000s of lines of code.
+Therefore, the amount of text consumed depends on the path that the model takes through the repository. Even a short question can produce a large input.
+Writing new code creates a similar problem. If you generate several hundred lines of repetitive configuration, you still require output tokens even when the intellectual difficulty might be quite modest. Token usage simply reflects the volume of text processed and generated. It doesn’t measure how difficult the work was.
+This mismatch created the optimization opportunity that Spotify’s developers looked at.
+Divide the Work Based On What Is Needed
+The key insight Spotify made was differentiating between demanding decisions and tasks that are largely about reading or writing large amounts of text.
+For example, investigating an intermittent concurrency bug requires careful reasoning about interactions between operations. In contrast, extracting the names of database access methods from several files is a more bounded task. Both of them involve code, but they make different demands of a model.
+Spotify’s approach keeps Claude as the main agent and introduces a cheaper worker model for selected operations. This way, Claude can ask the worker a narrow question, receive a compact answer, and continue with the broader task.
+You can think of this as a form of model routing. Deciding which model should handle a particular piece of work. The routing takes place within a coding session. You can delegate one large reading operation while keeping later analysis and editing with Claude. The entire user request doesn’t have to move to another model. For reference, Spotify used Gemini 2.5 Flash for its worker examples. The worker is chosen for its economics and suitability for the delegated tasks
+Much of this work is I/O. A worker summarizing code still uses model inference and can make mistakes. The main difference is between bounded extraction or generation and work requiring deeper judgment.
+What is Portal and How It Works
+Portal by Spotify is a managed developer portal built on Backstage. A developer portal brings together information and tools that development teams use. For example, a software catalog and technical documentation.
+For this design, the relevant capability is AiKA and its modes. You can think of a mode as a named agent configuration. It specifies instructions, a model, behavior settings, and optionally tools. Creating a mode configures how an existing model should behave. It doesn’t train a separate model.
+Spotify defines two modes. The first is the bulk-reader for focused analysis of supplied files and the code-writer for generating code in a predictable manner. Both examples use a temperature of 0.2, which is a setting intended to reduce variation in responses. It doesn’t guarantee accuracy or identical results.
+These workers run in an ephemeral runtime managed by Portal. They can be invoked through its command-line interface or API, so the developer doesn’t need to operate a dedicated worker service. Tools are optional. A mode can operate without tool access when the caller already gives everything it needs. You can also have these modes connect to MCP servers to access capabilities such as search or API calls.
+Modes can be private or public within the workspace. To be clear, “Public” means available to other workspace users, rather than exposed to everyone on the internet.
+As you can see, these named configurations separate the worker’s behavior from the caller. A developer team can improve a mode’s instructions or change its configured model while callers continue requesting the same named capability. For example, a documentation worker could adopt a revised writing convention without the need for every project to duplicate that instruction change.
+How the Reader Filters Information For Claude
+The bulk reader model tries to address the cost of putting large files into Claude’s context.
+Claude asks a question and provides the file paths to a local script. The script reads the files, packages their contents, and sends them to the worker through Portal. The worker returns a focused response, which the script passes back to Claude.
+We need to understand the difference between the script and the model. A local program can open a file and send its contents elsewhere without printing those contents into the main agent’s conversation. The script wraps each file in XML tags that identify its boundaries. This helps the worker distinguish code from different files. These tags organize the input without trying to verify the worker’s interpretation.
+The worker’s instructions ask for concise, structured findings that address only the question. Instead of producing a general explanation of every file, it should identify relevant names, types, and details. For example, if you ask which methods write to a database, the output might name three methods and briefly talk about their writes. A general summary of the service would consume space without answering that question.
+This is selective and potentially lossy compression. It preserves information that is considered relevant to the question while omitting other details. If you later need to modify one of those methods, you can read that section directly. The summary helps locate the relevant area, while the original code gives the precise evidence needed for the change.
+The main benefit comes from preventing a large body of source text from entering Claude’s context in the first place.
+How Code Writer Works
+The second mode deals with the other side of token usage: code generation.
+Many coding tasks have a clear pattern. For example, a new configuration file may be quite similar to an existing one. A test class may use the same fixtures, naming conventions, and mocking style as other tests. Once you’ve specified the desired behavior, the outputs usually follow a specific convention.
+Spotify’s code-write script sends a specification and a reference file to the worker. The reference is required because it shows how code should fit into the project.
+The example provides details that might get omitted in a short instruction. Things like import style, helper functions, test organization, or configuration structure. The specification gives the requested behavior. Both are necessary because matching the appearance of existing code doesn’t establish what the new code should do.
+The worker is instructed to return code without explanatory prose. The script also removes Markdown fences if they appear.
+When you provide a target path, the script can write the result directly to disk. Therefore, Claude doesn’t need to generate the file itself or receive its entire contents as a tool response. Without a target, the script can return the code through standard output. For example, you might specify a configuration stub with named fields and use an existing configuration as the style reference. The worker can produce the repetitive structure while Claude remains responsible for how that file fits into the task.
+For your own implementation, you would still validate the result. A generated test can compile successfully while asserting the wrong behavior. It’s necessary to run checks and code reviews. While direct writing avoids an automatic transfer of every generated line into Claude’s context, it doesn’t remove the need to inspect code when correctness requires it.
+Hooks, Scripts and Skills
+Hooks, scripts, and skills make delegation practical.
+The first version placed routing instructions in Claude[dot]md, which is a file used to give project guidance to Claude. This was a bit unreliable because Claude could ignore the instructions, and projects needed their own copies.
+The later version packages the workflow in a plugin called Shunt, with multiple parts that cooperate with each other.
+Hooks control selected tool calls. A hook runs when a particular event occurs in Claude Code. Anthropic has talked about PreToolUse hooks as a mechanism that can inspect a proposed tool call and prevent it from proceeding. A denial reason can be provided to Claude, giving it information about how to continue.
+Shunt’s file-reading hook is designed to block full reads of files exceeding a configurable threshold, which defaults to 350 lines. Its response directs Claude toward the bulk-reader workflow. Targeted reads using an offset or limit pass through. This allows Claude to inspect a specific section when it already knows what it needs.
+A second hook covers common shell commands that could otherwise read large files into the conversation.
+The threshold is a practical heuristic. Line count is easy to check, but it doesn’t precisely measure token count or task difficulty. A dense generated file and a lightly formatted source file can have very different token counts at the same line length.
+Scripts execute the delegation. Claude calls a script with arguments such as the question, paths, or specification. The script handles request construction, the Portal invocation, response processing, and errors. This avoids asking the model to reconstruct the integration procedure for every task.
+Skills explain how to use the scripts. In Claude Code, a skill packages instructions for a specific workflow. Its description helps Claude identify when it applies, and its full content loads when invoked. Shunt’s skills provide the usage guidance needed after a hook redirects a read.
+The Savings Made By Portal
+The plugin repository provides more detail about the evaluation. It reports results from a Java monorepo containing approximately 162K lines of code, including three bulk-reading scenarios.
+One large file used 33,684 Claude tokens without Shunt but 5737 tokens with Shunt. For the source file and test file, it used 75,990 tokens without Shunt but just 4148 tokens with Shunt.
+These reports show that mean bulk-read savings of around 90% have been made. It also includes a code-writing scenario, but doesn’t provide an equivalent percentage because the output goes directly to disk.
+The key is to differentiate between Claude’s token usage, total model token usage, and money spent.
+The worker still reads the source files and generates a response. Then, its response becomes input for Claude. Let’s consider an example case where 20K tokens of source code become a 1000-token answer. Claude receives much less text, but the worker still processed the 20K token input. The economic advantage depends on the worker’s price and the cost of producing and consuming its answer.
+Actual savings also depend on input and output pricing, repeated calls, and caching.
+When Does Delegation Stop
+We also need to understand the limitations of this setup.
+First is that a summary cannot safely replace exact source code for editing. It was found that worker-generated line numbers were unreliable. Even a useful summary may omit a condition, exception handler, or surrounding operation that changes what an edit should do.
+That is why targeted reads remain available. We can delegate broad exploration, then bring the relevant original code into Claude’s context before making a precise change.
+Second, shallow analysis can miss important behavior. For example, the worker model missed a subtle thread-safety bug that Claude identified when given the relevant context. Therefore, the workflow excludes debugging, architectural decisions, and safety-critical code from its intended delegation scope.
+Third, delegation can also add latency. Each call involves a trip through Portal to the worker and back. Sending a small file through that path may save little while delaying the next step.
+A narrow task also needs enough context to be answerable. If you provide a test template without specifying the behavior to test, the worker must fill in gaps. Restricting the output format does not resolve missing requirements.
+For your own system, a good boundary is a task that you can describe clearly and verify economically. Repeated failures, extensive follow-up questions, or heavy corrections are reasons to reconsider delegation.
+The design gives us control over two things. Which model performs an operation and which information reaches the main agent. Its value depends on making those choices while preserving enough evidence for the work that follows.
+References:
+- Portal by Spotify Cut My Claude Code Token Usage
+- Hooks reference - Claude Code
+- How Claude Code Works
