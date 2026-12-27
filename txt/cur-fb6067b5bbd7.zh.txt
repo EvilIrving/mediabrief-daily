@@ -1,0 +1,1673 @@
+https://www.anthropic.com/research/what-work-can-robots-do
+
+主要发现
+
+- 我们提出一个机器人暴露指数，依据是机器人今天完成工作任务的能力。
+
+- 机器人，我们将其定义为能够感知并行动的自主物理机器，可以完成美国四分之三的体力任务，这些任务占工作时间的 34%，但大多只能在有限的环境中完成。暴露于机器人的劳动者更可能是男性、受教育程度较低、收入较低。例如，驾驶和仓储工作对目前可用的机器人高度暴露；护理和一般维修工作则不然，因为即使在高度受控的环境中，当今的机器人也几乎无法完成这些工作。
+
+- 总体而言，按工作时间计算，约 80% 的工作任务暴露于机器人或大语言模型（LLM）。机器人能做 LLM 做不了的工作。其余未暴露的工作高度依赖人际互动，或需要当今机器人不具备的身体技能。
+
+- 虽然机器人今天能完成大多数体力工作任务，但其成本远高于人力。机器人仅在 0.3% 的工作任务上具有成本竞争力。如果机器人价格下降延续过去的趋势，这一比例需要 40 年才能达到 10%。除价格之外，能力、偏好和监管等因素也对机器人自动化构成进一步障碍。
+
+- 过去 50 年，对机器人暴露程度更高的工作，工资和就业的下降幅度大于其他工作。与此同时，工作的暴露程度在增长：每年，机器人都能完成此前无法完成的体力工作中约 2%。
+
+引言
+
+大语言模型的进步使大范围工作自动化成为可能。但许多工作是体力劳动。AI 对经济的影响将部分取决于机器人技术。¹
+
+预测机器人进步的速度很困难，但我们认为，列举当今的能力可以为未来几年提供洞见。我们开发了一种衡量工作对机器人暴露程度的指标，使用 Claude 评估当今机器人完成工作任务的能力。当机器人能在受控程度较低的环境中完成某项工作的更多任务时，这项工作的暴露程度就更高。当机器人完成同一任务的成本低于人类劳动者时，机器人就具有成本竞争力。
+
+我们发现，机器人已经能够完成美国 74% 的体力任务，这些任务占工作时间的 34%。机器人和 LLM 合计使五分之四的就业暴露。
+
+但我们也发现了显著的采用障碍：大多数机器人需要高度结构化的环境，并且仅在 0.3% 的工作上与人具有成本竞争力。如果机器人价格下降延续过去的趋势，这一比例需要 40 年才能达到仅 10%。在成本之后，主要障碍是能力，例如解开电线所需的灵巧性。人类偏好和监管进一步限制了相当一部分任务的机器人采用。
+
+我们的核心前提是，当机器人今天已经能够完成某些工作的内容时，这些工作更可能受到影响。一项跨越 50 年的回溯检验验证了这一方法：从 1977 年至今，对当时已有机器人暴露程度更高的工作，在随后几十年经历了工资和就业下降。
+
+如果过去可以作为参照，出租车司机和仓库包装工将比护士和机械师更早看到变化。我们预计，体力工作将首先在机器人今天已有立足点的地方被自动化。
+
+当今与未来的机器人
+
+今天大多数机器人在工厂等受控环境中运行。机器人通常需要经过编程才能与物理世界交互，而人类能够适应自己的工作环境。这一直是商用机器人面临的主要障碍。² 但 AI 帮助机器人理解并响应周围环境，使仓储机器人和自动驾驶车辆能够与人类一起作业。³
+
+许多观察者预计 AI 将迅速提升机器人能力。⁴ 尽管机器人支出仍约占美国设备投资总额的 1%，企业调查表明，美国的机器人采用可能在三年内接近翻倍。⁵ 而且企业正在投入数十亿美元，开发能够匹敌人类身体能力、由 AI 驱动的机器人。⁶
+
+这些努力将如何影响就业和生产率，很难准确预测。按当前机器人任务覆盖程度对职业排序，可以提示影响将首先出现在哪里。机器人应当先影响它们已经能够完成的工作，然后才影响只有依靠新技术、在某些情况下还需要配套监管才能完成的工作。当前能力也是具体且可衡量的，而对未来能力的预测必须押注哪些技术会成功。⁷ 仍在开发中的机器人支持我们聚焦当前暴露程度：企业正在汽车工厂和仓库测试人形机器人，这些是机器人已经普遍存在的结构化环境。⁸
+
+衡量暴露程度
+
+我们的分析使用 O*NET 的数据，这是一个包含约 900 个职业、关联约 19,000 项工作任务描述的数据库。我们识别出一组我们认为没有机器人就无法自动化的体力工作任务。为此，我们让 Claude 按照一套衡量体力、认知和人际工作要求的评分标准，为任务描述打分。⁹ 任务“Dig trenches”（挖沟）是体力任务；“Teach dance students”（教舞蹈学生）也是，尽管它还需要认知和人际技能。虽然打字员用手“Compute and verify totals on report forms, requisitions, or bills, using adding machine or calculator”（使用加法机或计算器计算并核对报表、申购单或账单上的合计），但这项任务不算。附录 A 给出细节，附录 F 列出我们的提示词。
+
+我们在任务层面衡量机器人暴露程度时提出的问题是：今天的机器人能否完成这项任务，如果能，是在什么情况下？我们所说的机器人是指能够感知并行动的自主物理机器，其中包括扫描汽车以调整喷头的洗车设备，不包括完全由外科医生控制的远程操作手术机器。¹⁰ 我们按照机器人完成任务所需的工作环境类型来衡量暴露程度的高低。¹¹
+
+具体而言，我们按照机器人能够在哪里完成各项任务，将任务分为暴露程度递增的四个等级：
+
+- E0：机器人无法完成任务。
+- E1：机器人能在专门建造的机器人工作环境中完成任务，例如工厂装配线。
+- E2：机器人能在结构化的人类工作场所中完成任务，例如物流仓库。
+- E3：机器人能在非结构化环境中完成任务，例如城市道路。
+
+图 1 也展示了这一评分标准。
+
+我们认为，环境受控程度是衡量近期自动化可能性的良好指标。由于机器人难以适应不可预测的环境，大多数已部署的机器人在工程化环境中工作，例如在装配线上为汽车喷漆的机器人。人们认为这些困难过去拖慢了体力自动化，但由 AI 驱动的机器人可能更好地适应环境。¹²
+
+图 1：任务机器人暴露程度评分标准
+
+| 暴露等级 | 机器人能够完成任务的环境： |
+|---|---|
+| E0 | 无法完成任务 |
+| E1 | 专门建造的机器人工作环境，例如工厂装配线 |
+| E2 | 结构化的人类工作场所，例如物流仓库 |
+| E3 | 非结构化环境，例如城市道路 |
+
+注释：被识别为体力任务的工作任务按这一机器人暴露程度评分标准评级。例如，在仓库从卡车上卸箱子这一工作任务，如果存在能够完成该任务的仓库机器人，则评为 E2。
+
+为了确定暴露程度，我们指示 Claude 搜索与每项任务相关的具体机器人，评估其能力和运行环境，并直接引用来源。我们询问机器人能否在该任务典型工作环境的结构化程度较高或较低的版本中完成任务。让机器人完成给洗碗机装载餐具这类看似简单的任务，需要许多复杂的身体技能，因此只有已经展示出来的机器人能力才算数。¹³ 机器人还必须把任务完成得与人类差不多好，这要考虑可靠性、错误率和速度。
+
+例如，在 2010 年代初，自动驾驶汽车无法在真实道路上“Drive taxicabs or privately owned vehicles to transport passengers”（驾驶出租车或私家车运送乘客）。但它们确实在为测试而建造的模拟小镇中行驶，这是通向今天自动驾驶车辆的一步。¹⁴ 按照我们的评分标准，当时运送乘客会被评为暴露等级 E1（机器人能在专门建造的机器人工作环境中完成任务），今天则是 E3（在非结构化环境中）。¹⁵
+
+这一评分标准需要许多判断。O*NET 的任务陈述往往很简略，省略了对人类可能很容易、对机器人却很难的细节。¹⁶ 为了更具体地描述工作，我们引出关于这些任务今天如何完成以及出现频率的详细示例。然后 Claude 使用网络搜索评估机器人能力，为这些示例评定暴露程度。引用的来源必须展示机器人的部署、商业销售或演示；如果我们剔除依赖演示的评级，结果也相似。任务暴露程度按多数原则确定：机器人能够完成至少一半任务示例（按时间加权）的结构化程度最低的环境。¹⁷
+
+以任务“Dig trenches”（挖沟）为例。我们首先请 Claude 提供示例，描述工人今天如何完成这项任务以及频率如何。例如，Claude 估计这项任务有 25% 的时间需要“cutting a linear trench in open ground”（在开阔地面上开挖直线沟槽）。另有 20% 的时间需要“careful digging by hand around existing buried pipes, flowlines, cables and conduit”（在现有地下管道、流送管、电缆和导管周围小心地手工挖掘）。这些活动需要不同类型的身体能力，例如直线沟槽需要导航和力量，而在管道周围手工挖掘需要精细动作灵巧性和感知。
+
+Claude 将第一个示例评为暴露等级 E3，引用了一种可将液压挖掘机改装为自主挖沟的控制系统。¹⁸ 今天的机器人无法在地下管道周围小心挖掘，因此后一个示例未暴露，为 E0。“Dig trenches”的更多示例类似于小心挖掘，而非直线挖沟，因此在我们的评级中这项任务总体上未暴露。
+
+图 2 给出任务评级的示例，以及我们暴露程度提示词中对各暴露等级的更完整描述，还有为每项评级提供支持的被引用机器人。我们还计算各等级体力任务的占比：此处以及全文中，每项任务都按从事该任务的工人数量，以及他们花在该任务上的工作时间比例加权，后者由我们用 Claude 估计。¹⁹
+
+图 2：任务暴露程度评级示例
+
+| 机器人能够完成任务的环境： | 占体力任务的比例 | 示例职业 | 示例任务 | 被引用机器人示例 |
+|---|---|---|---|---|
+| E0：无环境。即使在专门建造的环境中，也没有被引用的系统能够完成该实例。 | 26.3% | 理发师、发型师和美容师 | 使用涂抹器或刷子漂白、染色或给头发上色。 | |
+| E0 | | 木匠 | 架设脚手架或梯子，用于组装地面以上的结构。 | |
+| E1：专门建造的机器人工作环境。为机器建造的场所：夹具将每个工件固定在已知位置，传送带以单一方式送入物料，围栏或光幕将人员挡在外面。示例：有围栏的机床上下料单元、装瓶线、汽车喷漆房。E1 的标志：场所围绕机器而建，而不是围绕人。 | 49.8% | 食品准备工人 | 按照患者的饮食要求组装餐盘。 | Chef Robotics 餐食组装机器人 |
+| E1 | | 汽车服务技师和机械师 | 校准车辆前轮定位。 | Fori Automation 机器人车轮定位系统 |
+| E2：结构化的人类工作场所。为人类工作建造并保持可预测的场所：固定的布局、标准设备，以及控制何人何物在场的机构。可以是室内或室外。示例：医院药房、酒店走廊、机场大厅、集装箱港口。E2 的标志：有机构控制场地，并使其保持在工作标准。 | 22.0% | 上架员和订单拣货员 | 接收并清点库存物品，手工或在计算机上记录数据。 | Simbe Robotics 货架扫描机器人 |
+| E2 | | 药房技师 | 向患者、护士站或手术室递送药物或药品。 | Relay Robotics 医院递送机器人 |
+| E3：非结构化环境。按原样接受的场所：布局因地而异，会出现新物体，条件不按任何标准维持。示例：私人住宅、建筑工地、公共人行道。E3 的标志：没有机构控制该场所或使其保持在工作标准。 | 1.9% | 出租车司机 | 驾驶出租车或私家车运送乘客。 | Waymo 自动驾驶出租车 |
+| E3 | | 农作物、苗圃和温室的农业工人和劳工 | 操作拖拉机、拖拉机牵引机械和自行式机械，进行犁地、耙地和施肥，或播种、中耕、喷洒和收获作物。 | John Deere 自动驾驶拖拉机 |
+
+注释：机器人暴露等级如我们用 Claude 评定暴露程度所用的提示词所述。暴露程度针对被归类为体力任务的 7,594 项工作任务评定。第 2 列的体力任务占比按职业花在每项任务上的时间比例（用 Claude 估计）以及该职业的就业人数（BLS，2025）对任务加权。例如，RelayRx 机器人在医院递送药品。医院是结构化的人类工作场所，因此任务“Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery”（向患者、护士站或手术室递送药物或药品）评为 E2。评为 E2 的任务按工作时间计算占体力任务的 22%。
+
+按估计工作时间计算，机器人无法完成的任务（E0）约占体力任务的四分之一。这些任务需要机器人难以具备的身体技能，例如“Bleach, dye, or tint hair, using applicator or brush”（使用涂抹器或刷子漂白、染色或给头发上色）所需的精细动作灵巧性，以及“Erect scaffolding or ladders for assembling structures above ground level”（架设脚手架或梯子，用于组装地面以上的结构）所需的力量、平衡和移动能力。
+
+机器人能在专门建造的环境中完成一半的体力任务，但在更广泛的场所中不能（E1）。食品准备机器人在传送带上包装即食餐，配备 AI 的新型号能够适应不同的食材、份量和托盘，因此任务“Assemble meal trays with foods in accordance with patients’ diets”（按照患者的饮食要求组装餐盘）评为 E1。
+
+另有 22% 的体力任务可以由机器人在结构化的人类工作场所中完成（E2）。例如，医院递送机器人“Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery”（向患者、护士站或手术室递送药物或药品）。今天的机器人只能在非结构化环境中完成 2% 的体力任务（E3）。这些任务通常涉及驾驶，由自动驾驶汽车、拖拉机和其他车辆完成。²⁰
+
+我们随附的数据发布包含 Claude 对所有已评级任务的推理和引用的来源。例如，Claude 将任务“Weld components in flat, vertical, or overhead positions”（在平焊、立焊或仰焊位置焊接部件）评为 E1，并引用一篇关于 AI 驱动焊接机器人的文章：“Path Robotics said both of its welding cells can autonomously weld steel parts and are deployed in fabrication shops across the U.S. and Canada.”（Path Robotics 表示，其两种焊接单元都能自主焊接钢制零件，并已部署在美国和加拿大各地的制造车间。）²¹
+
+我们为工作定义了一个机器人暴露指数，它在 0–3 的尺度上对一项工作的任务暴露评级取平均值。这一指数随暴露任务的占比以及机器人在这些任务上的能力而上升，并按估计工作时间对任务加权。
+
+理想的暴露指数能够完美预测未来几年的机器人自动化。由于我们无法展望未来，我们转而尝试使用关于工作和任务描述的历史数据来验证我们的指标。我们对 1977 年以来若干年份的机器人暴露程度进行评级，并将暴露程度与工资和就业的变化联系起来。当一项工作对机器人的暴露程度更高时，其工资和就业在随后几十年下降，即使在考虑行业趋势和其他潜在混杂因素之后也是如此。这些结果详见附录 B，它们让我们对这一指标能够预测未来的工作冲击有一定信心。
+
+机器人能做什么工作？
+
+图 3 汇总了美国经济中所有工作任务的机器人暴露程度，按职业花在每项任务上的估计时间比例以及该职业的就业人数对任务加权。按工作时间计算，认知和人际工作占任务的 54%。其余 46% 的任务是体力任务。占全部任务的比例，约 12% 今天任何机器人都无法完成（E0），23% 可以由机器人在专门建造的环境中完成（E1），10% 可以在结构化的人类工作场所中完成（E2），1% 可以在非结构化环境中完成（E3）。计入任何暴露等级，74% 的体力工作，即全部工作的 34%，可以在某些情况下由机器人完成。
+
+图 3：按机器人暴露程度划分的工作任务
+
+| 机器人暴露程度 | 占美国经济中任务的比例 |
+|---|---|
+| 认知和人际 | 54% |
+| E0：任何机器人都无法完成 | 12% |
+| E1：专门建造的机器人工作环境 | 23% |
+| E2：结构化的人类工作场所 | 10% |
+| E3：非结构化环境 | 1% |
+
+注释：包含所有工作任务。任务按职业花在每项任务上的时间比例以及该职业的就业人数加权。机器人暴露程度针对被识别为体力任务的任务评定。例如，23% 的工人时间花在机器人能在专门建造的环境中完成的任务上。各类别的示例任务：授课、设计系统（认知和人际）；拘捕人员、提供急救（E0）；配发药物、组装电子产品（E1）；清洁地面、搬运仓库货物（E2）；调节田间灌溉、从空中检查物业，以及驾驶，机器人在非结构化环境中完成这些任务（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业花在任务上的时间。
+
+机器人可以完成经济许多领域的体力任务。自主移动仓储机器人行驶到装卸月台和拖车内部。它们用吸盘抓取包裹，并将其装到移动传送带上。²² 由于这些机器人在结构化的人类工作场所中导航，许多仓储任务评为 E2，例如“Move freight, stock, or other materials to and from storage or production areas, loading docks, delivery vehicles, ships, or containers, by hand or using trucks, tractors, or other equipment.”（用手或使用卡车、拖拉机或其他设备，在仓储或生产区域、装卸月台、送货车辆、船舶或集装箱之间搬运货物、库存或其他物料。）导航和搬运方面的进步使这类机器人在物流和运输中变得普遍。²³
+
+图 4 展示按我们的机器人暴露指数排列的暴露程度最高的 10 个职业。这 10 个职业中有 9 个是车辆操作人员。为驾驶工作引用的机器人包括自动驾驶汽车、拖拉机、卡车和摊铺机。出租车司机的暴露程度最高，指数为 2.2。²⁴ 由于驾驶占这项工作的大部分，按工作时间计算，他们的中位任务在 E3 暴露，而“Vacuum and clean interiors and wash and polish exteriors of automobiles”（吸尘并清洁汽车内部，清洗并抛光汽车外部）这类辅助任务虽然机器人可以完成，但需要比开放道路更结构化的场所。自动驾驶车辆尚未大规模颠覆驾驶工作，但其能力表明，这些工作比其他工作面临更高的自动化可能性。²⁵
+
+图 4：暴露程度最高的职业
+
+| 职业 | 暴露程度（0–3） | 就业人数（千人） | 暴露任务示例 | 被引用系统示例 |
+|---|---|---|---|---|
+| 出租车司机 | 2.2 | 41 | E3：驾驶出租车或私家车运送乘客。 | Waymo 自动驾驶出租车 |
+| 农业设备操作员 | 2.1 | 29 | E3：操作或看管农业生产中使用的设备，例如拖拉机、联合收割机和灌溉设备。 | John Deere 自动驾驶拖拉机 |
+| 轻型卡车司机 | 2.1 | 983 | E3：驾驶载重三吨以下的车辆，在指定目的地之间运送物料，例如火车站、工厂、住宅、办公室，或在工业场地内运送。 | Gatik 自动驾驶厢式卡车 |
+| 班车司机和专职司机 | 2.0 | 249 | E3：驾驶班车、豪华轿车、公司用车或私家车运送乘客。 | Waymo 自动驾驶出租车 |
+| 工业卡车和牵引车操作员 | 2.0 | 774 | E2：移动操作起重装置的操纵杆或控制器，例如叉车、带旋转吊钩的起重梁、卷扬机或升降平台，以装载、卸载、运输或堆放物料。 | Fox Robotics 自主叉车 |
+| 铺路、铺面和夯实设备操作员 | 1.8 | 42 | E3：启动机器、接合离合器，推动和移动操纵杆，引导机器沿模板或导向线行进，并控制机器附件的运行。 | 徐工无人摊铺机和压路机车队 |
+| 垃圾和可回收物料收集工 | 1.8 | 147 | E3：操作自动或半自动提升装置，升起垃圾桶并将内容物倒入卡车车厢的开口。 | McNeilus 自动侧装式垃圾车 |
+| 驾驶兼销售人员 | 1.7 | 409 | E3：驾驶卡车递送食品、医疗用品或报纸等物品。 | Gatik 自动驾驶厢式卡车 |
+| 回收和再生工人 | 1.7 | 1,475 | E2：将金属、玻璃、木材、纸张或塑料等物料分拣到相应的回收容器中。 | AMP Robotics 分拣机器人 |
+| 露天采矿的挖掘和装载机械及拉铲操作员 | 1.6 | 34 | E2：移动操纵杆、踩下脚踏板并转动旋钮，操作动力机械，例如动力铲、剥离铲、铲运装载机或反铲。 | Sandvik AutoMine 自主装载机 |
+
+注释：暴露程度从 0（没有任何任务可以由机器人完成）到 3（每项任务都可以由机器人在非结构化环境中完成）。工作暴露程度是任务暴露程度的平均值，按花在每项任务上的时间加权。每个职业列出一项高度暴露的任务，以及一个被引用为能够完成该任务的机器人。展示的是就业人数至少为 20,000 的暴露程度最高的 10 个职业。例如，对班车司机和专职司机的任务暴露程度取平均，得到 3 分中的 2.0。Claude 引用 Waymo 自动驾驶车辆作为完成其部分任务的系统。BLS（2025）的就业数据有时合并多个 O*NET 职业名称；我们将其就业人数平均分配，回收和再生工人即是如此。我们用 Claude 估计任务时间需求。
+
+一个职业可能涵盖许多工作场所。在美国，机器人可能只在其中一些场所运行，而国外的机器人有时覆盖所有这些场所。例如，上架员和订单拣货员在零售店和仓库中完成任务“Stock shelves, racks, cases, bins, and tables with new or transferred merchandise”（用新商品或调拨商品补充货架、货柜、货箱、料箱和台面）。在美国仓库中，配备触觉传感器、由 AI 驱动的机器人拣选并存放商品。²⁶ 在美国零售业中，移动机器人扫描空货架，但必须提醒人类补货。²⁷ 日本便利店中的机器人会自己补充冰箱。²⁸ 由于上架机器人需要把物品送到它们附近，这项任务评为 E1。我们估计，上架员 70% 的时间花在像这一项这样评为 E1 的任务上，另有 16% 花在评为 E2 的任务上。总计，他们在机器人暴露指数上得分为 1.0。
+
+如果一项工作的许多任务中度暴露，或者其某些最耗时的任务高度暴露，这项工作就可能暴露于机器人。比较嵌缝工和回收再生工人：嵌缝工负责石膏板收尾，暴露指数为 1.6；回收和再生工人负责分拣回收物，暴露指数为 1.7。
+
+嵌缝工的任务分为未暴露和高度暴露两类。建造内墙的工人使用纸胶带和一种称为嵌缝膏（mud）的膏体，抹平石膏板的接缝、连接处和螺钉。嵌缝膏和胶带是脏乱的材料，因此机器人无法完成任务“Press paper tape over joints to embed tape into sealing compound and to seal joints.”（将纸胶带压在接缝上，使胶带嵌入密封膏并密封接缝。）第一层胶带干燥后，工人“Apply additional coats to fill in holes and make surfaces smooth.”（再涂几层，填补孔洞并使表面平滑。）这项任务评为 E3：一种自主石膏板机器人使用 AI 扫描墙面，喷涂额外的密封层，并在干燥后打磨墙面。²⁹ 总体而言，按工作时间计算，嵌缝工 41% 的任务在 E3 暴露，另有 26% 机器人无法完成。
+
+相比之下，对于回收和再生工人，按工作时间计算，机器人能在 E2 等级完成超过四分之三的任务。只有 8% 的工作时间未暴露。例如，配备计算机视觉和吸盘夹爪的机器人可以完成任务“Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling.”（将金属、玻璃、木材、纸张或塑料等物料分拣到相应的回收容器中。）³⁰ 这些机器人替代从传送带上拣选回收物的工人，因此这项任务和其他任务评为 E2。
+
+机器人在嵌缝工的特定任务上能力很强，而回收工人的暴露范围更广，但机器人的适应性较差。嵌缝工的脏乱任务可能成为自动化的瓶颈。也有可能最大的回收设施较早使用机器人，而较小的设施较晚采用。无论哪种情况，如果机器人广泛部署，似乎都可能改变这两种工作。
+
+暴露工作的特征
+
+确立暴露程度指标之后，我们现在考虑暴露程度对劳动力市场可能意味着什么。
+
+图 5 比较机器人暴露指数最高五分之一的工人与未暴露工人，后者约占另外 20% 的工作。2020–2024 年美国社区调查的数据显示，高度暴露的工人是女性的可能性低 20 个百分点，是西班牙裔的可能性高 16 个百分点。这些工人拥有学士及以上学位的可能性也低 55 个百分点，每小时收入低约 30 美元，失业率高出一倍以上。³¹
+
+图 5：按机器人暴露程度划分的职业特征
+
+| 类别 | 特征 | 未暴露 | 暴露程度最高 | 差异 |
+|---|---|---|---|---|
+| 机器人暴露程度 | 机器人暴露指数（0–3） | 0.0 | 1.3 | +1.3 |
+| 人口特征 | 年龄 | 41.7 | 38.0 | −3.7 |
+| | 女性 | 51.2% | 31.2% | −20.0 个百分点 |
+| | 西班牙裔 | 13.1% | 29.6% | +16.5 个百分点 |
+| | 白人，非西班牙裔 | 63.3% | 45.3% | −18.0 个百分点 |
+| | 黑人，非西班牙裔 | 10.0% | 16.0% | +6.0 个百分点 |
+| | 亚裔，非西班牙裔 | 6.8% | 4.3% | −4.5 个百分点 |
+| 教育与执照 | 高中以下 | 1.8% | 16.6% | +14.8 个百分点 |
+| | 高中 | 11.9% | 46.0% | +34.1 个百分点 |
+| | 部分大学教育 | 23.2% | 29.0% | +5.8 个百分点 |
+| | 学士学位或更高 | 63.2% | 8.3% | −54.9 个百分点 |
+| | 需要执照或证书 | 19.0% | 13.3% | −5.7 个百分点 |
+| 劳动力市场 | 失业率 | 2.2% | 5.2% | +3.0 个百分点 |
+| | 每周工作小时 | 41.0 | 36.8 | −4.2 |
+| | 小时工资 | $52.97 | $22.88 | −$30.09 |
+| | 工会成员 | 5.2% | 10.2% | +5.0 个百分点 |
+| 体力要求 | 工作日站立的比例 | 18.3% | 79.1% | +60.8 个百分点 |
+| | 以低姿态工作 | 11.9% | 85.5% | +73.6 个百分点 |
+| | 经常举起或搬运一定重量 | 3.5% | 60.7% | +57.2 个百分点 |
+| 工作环境 | 户外工作 | 13.5% | 54.6% | +41.1 个百分点 |
+| | 暴露于极端高温 | 0.3% | 6.4% | +6.1 个百分点 |
+| | 暴露于有害污染物 | 0.6% | 6.5% | +5.9 个百分点 |
+
+注释：暴露程度最高的工人是机器人暴露指数最高五分之一的工人；未暴露工人的暴露程度为零，约占另外 20% 的工作。人口特征、教育和劳动力市场数据来自 2020–2024 年美国社区调查，工会成员身份和执照除外。工会成员身份来自 Hirsch 等（2026）为 2020–2024 年当前人口调查编制的统计数据。执照来自 2025 年 BLS 职业要求调查，体力要求和工作环境变量也来自该调查（部分职业来自 2023 年调查）。统计数据按就业人数加权。
+
+美国劳工统计局编制的职业要求统计数据也显示，暴露于机器人的工作更有可能需要搬运重物，以及在极端高温下或靠近有害污染物的环境中工作。这种暴露模式在许多方面与 LLM 通常呈现的模式相反。³²
+
+机器人与 LLM 暴露程度
+
+接下来我们分析，机器人是否会把工作受冲击的范围扩大到仅由 LLM 带来的范围之外。借鉴 Eloundou 等（2024）以及 Massenkoff 和 McCrory（2026），我们比较两种职业暴露程度指标：
+
+- LLM 暴露程度：LLM 能够将所需时间减半的工作任务占比（在我们此前的研究中称为理论能力）。
+
+- LLM 和机器人暴露程度：暴露于 LLM 或机器人的工作任务占比，对每项任务取 LLM 暴露程度与 E1 及以上机器人暴露程度中的较高者。
+
+机器人和 LLM 暴露评级衡量的概念有所不同，但两者都表明技术可以完成某项任务的大部分。虽然在实际工作中整合 LLM 和机器人可能带来新的挑战或实现新的能力，但这两个指标基于当今能力，为工作暴露程度提供了初步洞见。
+
+图 6 按宽泛的职业类别分组，绘制仅对 LLM 的工作暴露程度（蓝色）以及对 LLM 和机器人的工作暴露程度（橙色）。与仅考虑 LLM 相比，机器人使更多且不同类型的工作暴露。运输和搬运任务中，仅对 LLM 暴露的不到 15%，而计入机器人后，约 90% 的这些任务暴露。同样，机器人使办公室和行政支持工作的暴露程度提高到接近 100%，这类工作主要涉及计算机工作和轻体力任务。总体而言，约一半的工作仅对 LLM 暴露，而考虑机器人后这一比例上升到 81%。
+
+图 6：按职业组划分的 LLM 和机器人暴露程度
+
+注释：LLM 暴露程度是 Eloundou 等（2024）中被评为暴露的任务占比（β 为正）。职业对 LLM 和机器人的暴露程度加上被评为 E1 或更高机器人暴露等级的任务。职业组为 2 位 SOC 代码，组平均值按任务时间占比和就业人数加权。例如，在保护服务职业中，31% 的工作任务暴露于 LLM，61% 暴露于 LLM 或机器人。就业数据来自 BLS（2025）。我们用 Claude 估计任务时间占比。
+
+LLM 和机器人今天不能做什么工作？以个人护理和服务工作为例，其中约 40% 的任务暴露。面对面的社交互动以及与人的身体接触，对 LLM 和机器人都很困难，但对这类工作很重要。这个例子表明，高度依赖人际互动的工作，或需要精细操作的工作，可能不太容易在近期被自动化。³³ 安装和维修、医疗保健支持以及社区和社会服务等职业组也符合这一模式，暴露程度相对较低。虽然 LLM 和机器人今天无法完成这些任务，但没有任何职业组的总体暴露程度低于 40%。而且随着时间推移，技术进步可能使新型自动化成为可能。
+
+未暴露的任务也有助于描述什么可能使工作难以自动化。我们把文本相似的未暴露任务陈述归为一组，并请 Claude 描述这些组别（附录 C.1）。今天未暴露于 LLM 或机器人的任务往往是动手操作和面对面的，有时还受到监管。医疗保健任务常常兼具这些特征，例如“Administer medications to patients and monitor patients for reactions or side effects.”（给患者用药，并监测患者的反应或副作用。）
+
+在附录 C.2 中，我们研究哪些障碍最可能阻碍体力任务的自动化。我们询问 Claude，如果今天的哪些障碍得不到解决，会阻止机器人完成每项体力任务（无论是否暴露）的相当一部分。我们将其归为四类：能力、人类偏好、监管和成本。对于受能力限制的任务，我们让 Claude 从操作、规划和推理、移动和力量、感知中选出最重要的缺失技能。
+
+我们发现，能力和成本是机器人采用的最大障碍。能力阻碍约 70% 体力任务的采用。操作能力尤为突出：除非机器人更擅长触摸和处理物体，否则一半的体力任务不会被大规模自动化。规划和推理技能的不足，似乎是 AI 最有可能改善的方面，限制了 8% 体力任务的机器人自动化。对几乎所有任务而言，成本也需要下降。
+
+我们的估计表明，当今的监管不允许机器人完成 14% 的体力任务。监管对医疗保健、保护服务和教育中的任务很重要，但对食品准备、清洁、生产、建筑、维修和物料搬运中的任务不那么重要，后者约占体力工作的一半。人类偏好在四分之一的任务上阻碍机器人。这可能是因为人们不会信任机器人（去“Dress children and change diapers”，即给孩子穿衣和换尿布），或者因为他们重视社交互动（去“Greet guests, escort them to their seats, and present them with menus and wine lists”，即迎接客人、引领他们入座，并向他们呈上菜单和酒单）。
+
+如果机器人能力发展迅速，这些结果意味着什么？约 30% 的体力任务受偏好或监管限制。如果机器人变得有能力且具有成本效益，这将使大多数体力工作暴露，尽管其余部分可能成为拖累总体生产率提升的薄弱环节。如果机器人变得更聪明但仍不能像人类那样处理物体，能力进步不均衡也可能减缓采用。尽管如此，更好的机器人也可能减少对自动化的抵触，例如缓解安全方面的担忧。接下来我们转向机器人成本，这是这些估计中最常见的障碍。
+
+机器人成本与采用
+
+虽然机器人今天能够完成大多数体力工作，但让它们这样做未必经济。由昂贵硬件制成的机器人，不像软件或 LLM 那样容易复制和分发。与评估能力而不评估成本的 LLM 暴露程度指标相比，区分暴露于具有成本竞争力的机器人的工作尤为重要。³⁴
+
+对于每项暴露任务，我们根据任务暴露程度指标中引用的具体机器人，估计机器人完成该任务的年度成本。我们提示 Claude 使用网络搜索和为每项任务引用的机器人清单来估计成本。自动化一项 E1 暴露任务可能需要重新设计工作场所以适应机器人，而完成 E3 任务的机器人可能使用昂贵的传感器在非结构化环境中导航。
+
+估计涵盖部署机器人完成每项任务的全部成本。³⁵ 为了使机器人成本和劳动力成本可比，我们首先请 Claude 估计一名人类工人通常在一年内完成某项任务的产出。例如，“Roll, knead, cut, or shape dough”（揉、捏、切或塑造面团）的面包师，估计每年生产 180,000 件成型面点。然后 Claude 估计机器人生产相同产出的成本。由于面包师在不同环境中完成这项任务，Claude 对零售、中等规模和工业面包房的机器人部署成本取平均值。固定成本经过年化，以反映硬件使用寿命和货币的时间价值。
+
+这样计算后，机器人完成一项任务的成本可以与工人薪酬比较。如果一项任务的机器人成本低于其劳动力成本，我们就说该任务暴露于具有成本竞争力的机器人；劳动力成本按 BLS 的职业总薪酬乘以花在该任务上的时间比例计算。³⁶ 标准经济模型预测这些任务会被自动化，但考虑到采用摩擦和成本不确定性，这一指标更多是提示性的。³⁷ 详见附录 D.1，其中有机器人任务成本的计算示例。
+
+机器人常常完成多项工作任务，但我们估计的是一个职业中单项任务的成本。简单加总任务成本，可能重复计算机器人，或低估实际部署中的协调成本。我们按职业汇总，向 Claude 提供任务成本估计，并要求给出扣除重复并计入新增成本后的总成本。如果这一机器人总成本低于该职业总薪酬乘以花在机器人能够完成的任务上的时间比例，我们就说该职业暴露于具有成本竞争力的机器人。³⁸
+
+图 7 展示五个高度体力化的工作，以及机器人完成其暴露任务的成本估计。包装工和打包工是暴露于具有成本竞争力的机器人的最大职业。完成包装工和打包工的任务需要多种机器人，包括包装容器、在仓库中搬运物料、目视检查货物、组装纸箱、打印并粘贴标签以及封箱的机器人。³⁹ 这些机器人的购买和安装成本估计超过 200 万美元，但可替代约 14 名工人一年的工作。固定成本按约 10 年的使用寿命和 8% 的资本成本分摊。维护、兼职人工监督和能源等运营费用，使替代一名人类工人一年工作的年度成本约为 45,000 美元。由于包装工和打包工 97% 的时间花在机器人能够完成的任务上，且成本约为 49,000 美元，机器人完成这些工作的年度成本低约 2,500 美元。
+
+图 7：体力职业的机器人成本
+
+| | 职业 | 就业人数（千人） | 薪酬中位数（每年千美元） | 暴露任务 | 年度机器人成本（千美元）：总计 | 固定 | 可变 | 示例机器人及前期成本（千美元） |
+|---|---|---|---|---|---|---|---|---|
+| 具有成本竞争力 | 手工包装工和打包工 | 560 | $49.0 | 97% | $45.4 | $22.2 | $23.2 | Douglas 顶部装载装箱机 $160.0 |
+| 不具有成本竞争力 | 出租车司机 | 41 | $56.8 | 89% | $57.8 | $27.4 | $30.4 | Waymo 自动驾驶出租车 $135.0 |
+| | 洗碗工 | 477 | $45.0 | 100% | $172.0 | $97.9 | $74.1 | Armstrong Robotics 洗碗系统 $165.0 |
+| | 门卫和清洁工 | 2,210 | $47.7 | 73% | $280.0 | $143.7 | $136.3 | Somatic 类清洁移动操作机器人 $100.0 |
+| | 焊工、钎焊工、锡焊工和铜焊工 | 416 | $73.4 | 90% | $334.6 | $160.0 | $174.6 | Zeman 钢梁装配线 $2,700.0 |
+
+注释：就业人数和总薪酬使用 BLS 的数据（OEWS 2025，ECEC 2026）。暴露任务是该职业中暴露等级为 E1–E3 的任务占比，按花在每项任务上的估计时间加权。Claude 估计机器人完成每个职业暴露任务的年度成本。成本包括年化固定成本和可变成本。最后一列列出每项成本估计中包含的一个机器人及其估计购买价格。
+
+美国目前雇用约 560,000 名包装工和打包工。企业面临采用摩擦，例如监管或借款限制，而且这些成本估计是近似的。例如，自动驾驶出租车的成本估计只比出租车司机高约 7,000 美元，但面临监管障碍。⁴⁰ 尽管如此，对于具有成本竞争力的机器人能够完成的体力工作，自动化的可能性可能更高。自 2015 年以来，包装工和打包工的就业人数下降了 22%。而且 BLS 预计，到 2035 年，这一职业减少的岗位数量在所有职业中排第 11 位，仅次于惩教人员和 9 个销售及办公室职业。⁴¹
+
+对于图 7 所示的其他工作，尽管机器人能够完成其中大部分工作，其成本仍远高于人类。在金属加工中，配备摄像头和 AI 的机器人可以自主焊接。⁴² 但人类焊工还完成许多使焊接得以进行的任务，例如摆放大件金属部件、爬梯子焊接难以到达的接头、检查质量，以及打磨和修整材料。自动化这些工作所需的机器人，总成本约为人类焊工的五倍。
+
+洗碗工以及门卫和清洁工的薪酬比焊工低 25,000 到 30,000 美元。但与他们对应的机器人仍然贵好几倍。清洁难以标准化和流程化，清洁机器人往往比人类慢，并且局限于特定任务。⁴³
+
+图 8 通过绘制在假设机器人成本统一下降时暴露于具有成本竞争力的机器人的工作，汇总机器人成本。例如，如果机器人今天的成本低 20%，它们将对 280 万名工人所做的体力工作具有成本竞争力。这些工人平均 42% 的时间花在暴露于机器人的工作上，占经济中全部工作时间的 0.8%。作为参照，行业和政府数据表明，自 1990 年代以来，机器人价格每年下降约 3%。按这一速度，达到 20% 的成本下降大约需要七年。附录 E 更详细地讨论历史机器人价格数据。
+
+图 8：假设机器人成本下降时暴露的工作
+
+注释：通过比较机器人成本和劳动力成本计算。劳动力成本是花在暴露任务上的时间比例乘以职业总薪酬。在给定的机器人成本下降幅度下，曲线绘制机器人成本低于劳动力成本的全部工作任务占比。任务按估计时间需求和职业就业人数加权。机器人和劳动力成本在工人薪酬分布的六个点上比较；详见附录 D.2。选定职业标注在其机器人成本低于其劳动力成本中位数的位置。例如，机器人能完成邮政服务邮递员 94% 的任务。用机器人完成工人一年的产出需要花费 166,000 美元。邮政服务邮递员的总薪酬中位数为 82,000 美元，因此如果成本下降 54%，机器人将具有成本竞争力（$166,000⋅46% < $82,000⋅94%）。总薪酬使用 BLS 的数据计算（OEWS 2025，ECEC 2026）。
+
+虽然机器人理论上能够完成合计占全部工作时间 34% 的任务，但今天仅对 0.3% 具有成本竞争力。尽管如此，这其中包括约 300,000 名工人，机器人能够完成他们 95% 的任务。⁴⁴ 如图 7 所示，机器人今天对包装工和打包工以及出租车司机具有成本竞争力或接近具有成本竞争力，但对大多数其他工作则相差很远。
+
+要使机器人今天对 10% 的人类工作具有成本竞争力，成本需要下降约 70%。按每年下降 3% 计算，这将需要约 40 年。尽管如此，人形机器人等新型、能力更强的机器人，或新的制造工艺，有可能降低自动化人类工作的成本。报告表明，如果对人形机器人和其他机器人有强烈需求，全球产量可能迅速扩大。⁴⁵
+
+人类与机器人之间的成本持平，也不必然意味着高失业率或经济快速增长。工人仍然完成的任务可能成为瓶颈，而且这些机器人成本估计常常包括人工监督、异常处理或维修工作。正如 Acemoglu 和 Restrepo（2019）以及 Jones 和 Tonetti（2026）所强调的，自动化只有在机器比人类便宜得多之后才会提高生产率，而不是在成本持平时。
+
+我们在两项扩展中应用这些成本估计。附录 D.2 计算了一种替代的职业暴露程度指标，同时考虑机器人能做什么以及它们能以多低的成本做到。考虑成本后，与我们以能力为主的主要指标相比，工作排序非常相似（秩相关系数 0.95）。
+
+附录 E 还给出了机器人变得更便宜、生产率更高时机器人采用的程式化情景。这些情景借鉴 1990 年代以来工业机器人创新和采用的经历，以及分析师对人形机器人的预测。我们固定任务和工资，询问历史上的成本下降速度和能力提升速度要多久才会使机器人具有成本竞争力。
+
+为了模拟机器人如何随时间承担新工作，我们用今天的机器人对 1977 年的工作任务评定暴露程度，并与 1977 年时的机器人暴露程度比较。1977 年，机器人无法完成 62% 的体力任务。今天的机器人能够完成这些相同任务中除 24% 以外的全部。这意味着，随着时间推移，每年机器人都能完成此前无法完成的任务中的 2%（见附录 B.4）。
+
+再加上每年 3% 的成本下降，直到 2085 年，机器人才会对今天一半的体力工作具有成本竞争力。但机器人技术的快速进步可能加快这些时间表。在快速采用情景中，质量调整后的成本下降速度最高可达四倍，机器人能够完成新任务的速度提高一倍，到 2050 年，机器人将对一半的体力工作具有成本竞争力。自动化今天 90% 的体力工作仍需要 53 年。
+
+一个需要注意的地方是，我们的情景对每项任务施加相同的成本下降或能力提升，因此任务会按照今天成本相对于工人薪酬的排序变得具有成本竞争力。这一排序反映了广泛的经济激励，但机器人公司也可能出于其他原因优先针对某些能力。例如，人形机器人演示有时展示家务，而机器人制造商可能优先考虑对其自身运营有用的工厂工作，正如 AI 公司优先开发编程智能体一样。⁴⁶
+
+总体而言，机器人需要在未来几十年保持创纪录的价格下降和质量提升速度，才能实现快速的体力自动化。即便如此，这些成本预测下的就业影响也不那么确定，因为它们撇开了偏好和监管等因素，以及工资下降等反馈效应。
+
+讨论
+
+我们引入了一种新的工作对机器人暴露程度指标。当机器人能够完成一项工作的任务时，这项工作就是暴露的。像人类一样工作的机器人，比需要重建工作场所的机器人（例如工厂机器人）对暴露程度的贡献更大。
+
+我们发现，由于自动驾驶车辆，驾驶工作暴露程度最高。今天大多数机器人不像无人驾驶汽车，只在受控环境中运行。但机器人能够在某种程度上完成大多数体力工作，尽管对相同的工作，它们的成本是人类的好几倍。暴露于机器人的工作与暴露于 LLM 的工作差别很大。它们的薪酬更低，体力要求更高。
+
+我们希望这些指标有助于在 AI 扩展机器人能力的过程中分析体力自动化。今天的暴露模式可能提示，能力更强的机器人明天会冲击哪些工作。定期更新这项工作可以追踪机器人能力。
+
+我们的暴露程度尺度基于这样一种想法：当今天的机器人已经在某些场所完成某些工作时，这些工作受到的影响更大。我们发现，这种评估机器人的方式能够预测历史上的劳动力市场影响。但由 AI 驱动的机器人可能跨越我们的尺度，完成它们今天无法完成的工作，例如学会爬梯子，或更灵巧地使用手臂和夹爪。
+
+机器人和 AI 会如何重塑经济，仍有许多不确定性。对 AI 的增长预测常常假定，体力瓶颈会拖累认知工作自动化带来的收益，而机器人可能缓解这些瓶颈。我们也没有考虑 AI 如何在没有机器人的情况下影响体力工作，例如更好地预测工厂机器何时需要维护。在较近的时期内，追踪 AI 影响的工作可以关注暴露的职业，例如司机和仓库包装工，寻找早期冲击迹象。再往后，一个关键问题是工作本身将如何变化，随着机器人和 AI 的进步，工作也许会变得更具社交性和人际性。
+
+附录
+
+可在此处获取。
+
+数据可用性
+
+本报告的数据可在此处获取。
+
+脚注
+
+1. 例如，参见 Aghion 等（2019）、Davidson 等（2026）以及 Jones 和 Tonetti（2026），关于薄弱环节和互补性在爆发式经济增长情景中的作用。人们通常认为 AI 对数字工作的影响大于对体力工作的影响；例如参见 Cazzaniga 等（2024）。
+
+2. 例如，参见 Autor（2015）关于“环境控制”作为体力自动化障碍的论述。另见 Link 等（2016）第 6 节。我们在“衡量暴露程度”一节更详细地讨论这一点。
+
+3. 关于机器人的 AI 基础模型，参见 Firoozi 等（2025）。Rivière 和 Denain（2026）讨论了 AI 赋予机器人的能力。关于仓储和驾驶中由 AI 驱动的机器人，参见 Agaskar 等（2025）和 Hwang 等（2025）。AI 也可能加快机器人技术的创新速度；参见 Cockburn 等（2019）、Wang 等（2023）和 Davidson 等（2026）。
+
+4. 关于机器人技术可能出现的“ChatGPT 时刻”，参见 Baptista 等（2026）和 Goldman（2026）。另见 Morgan Stanley Research（2024）和 McKinsey & Company（2026）的预测。
+
+5. 机器人投资数据来自 2022 年年度资本支出调查（U.S. Census Bureau，2024）。Yotzov 等（2026）于 2025 年 11 月对美国高管的调查显示，按就业人数加权，13% 的企业目前使用机器人技术，22% 预计在调查后三年内使用。英国、德国和澳大利亚的预期使用情况大体相似。
+
+6. 关于对人形机器人初创企业的投资，参见 Robbins（2026）；关于大型汽车制造商使用人形机器人的努力，参见 Ewing（2026）。
+
+7. 例如，一些机器人只使用摄像头，另一些则使用触觉传感器。关于这些方法，参见 Brooks（2025），以及 Andrychowicz 等（2020）和 Suresh 等（2024）关于视觉机器人和触觉机器人的研究。
+
+8. 关于人形机器人市场概况，参见 Counterpoint Research（2026）；今天大多数人形机器人用于娱乐和数据收集。关于人形机器人在汽车工厂的部署，参见 BMW Group（2026）。
+
+9. 我们的分类建立在劳动经济学和职业分析的悠久传统之上。O*NET 的前身《职业名称词典》按“数据/人员/事物”对工作分类。参见 Fine（1955）、Fine 和 Wiley（1971）、Autor 等（2003）、Acemoglu 和 Autor（2011）以及 Deming（2017）。
+
+10. 机器人的精确定义各不相同。我们在暴露程度提示词（附录 F.3）中描述机器人，并依靠 Claude 判断哪些机器符合这一标准。国际标准化组织将机器人定义为“具有一定自主程度、用于执行移动、操作或定位的编程驱动机构”，将自主性定义为“基于当前状态和感知、无需人工干预即可执行预期任务的能力”（ISO 2021）。
+
+11. 我们关注今天的机器人能做什么，这与 Eloundou 等（2024）相似，他们以截至 2023 年 LLM 能够加速的任务来衡量 AI 暴露程度。其他 AI 暴露程度指标见 Massenkoff 和 McCrory（2026）。
+
+12. 关于“环境控制”作为自动化瓶颈，参见 Autor（2015）；关于集成如何减缓机器人采用，参见 Autor 等（2020）。一份为美国国家标准与技术研究院撰写的机器人技术经济影响报告强调了机器人在非结构化环境中的能力；参见 Link 等（2016）第 6 节。Kober 等（2013）、Ibarz 等（2021）和 Kim 等（2025）讨论了机器人性能如何泛化到新任务和新环境。关于机器人基础模型与专用机器人控制系统，参见 Firoozi 等（2025）。关于机器人操作进展的综述，参见 Kemp 等（2007）和 Kroemer 等（2021）。关于操作基准，参见 Pumacay 等（2024）。关于复杂环境中机器人能力的清单，参见 Rivière 和 Denain（2026）。
+
+13. 例如，Mason（2018）和 Tedrake（2026）讨论了机器人操作物体所需的复杂技能。
+
+14. 例如，关于前空军基地上的模拟小镇，参见 Madrigal（2017）；关于类似设施 Mcity，参见 University of Michigan（2015）。
+
+15. 我们的评级确实将这项任务今天评为 E3，而在评定截至 2008 年暴露程度的指标版本中评为 E1（附录 B）。与我们的评分标准一样，在非结构化环境中的表现也纳入自动驾驶车辆性能标准；参见 SAE International（2021）。
+
+16. Moravec（1988）特别指出了这一点。另见 Polanyi（1966），Autor（2015）将其应用于自动化。
+
+17. 附录 A.4 给出我们暴露程度指标的变体；这些变体产生相似的工作暴露程度排序。
+
+18. 参见 Built Robotics Exosystem（2026）。
+
+19. 如果还按 2020–2024 年美国社区调查的通常每周工作小时在职业之间加权，结果也相似。
+
+20. 人类也在受控环境中工作：像“Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery”（向患者、护士站或手术室递送药物或药品）这样的任务是在医院和诊所完成的。在附录 A.4 中，我们用机器人能够完成任务的场所与人类完成任务的场所之间的差距来衡量机器人暴露程度。这产生几乎相同的工作暴露程度排序。
+
+21. The Robot Report（2024）。
+
+22. 参见 Boston Dynamics Stretch。
+
+23. 参见 Pallottino（2026）。
+
+24. 图 4 中的就业数据来自 BLS OEWS，因此网约车服务的独立承包商不计入出租车司机就业人数。
+
+25. 早期证据表明，暴露于自动驾驶网约车的司机薪酬下降。参见 Gridwise（2025）和 Yu 等（2026）。
+
+26. 参见 Amazon 的 Vulcan 机器人。
+
+27. 参见 Badger Marty 和 Simbe Tally。
+
+28. 参见 Telexistence TX SCARA。
+
+29. 参见 Canvas 石膏板机器人。
+
+30. 参见 AMP Cortex（Waste360，2023）。
+
+31. 如果只看体力工作（按工作时间计算至少一半为体力），暴露的工人仍然薪酬更低、受教育程度更低、女性更少、西班牙裔更多、失业更多，尽管大多数差距略小一些。
+
+32. 例如参见 Massenkoff 和 McCrory（2026）。
+
+33. Deming（2017）和 Frey 和 Osborne（2017）。
+
+34. 过去几十年关于自动化和劳动力市场的分析，通常强调计算机和软件，而非体力自动化。例如，关于计算机化，参见 Autor 等（2003）；关于机器人迄今对美国就业的总体影响有限，参见 Acemoglu 和 Restrepo（2020）。Svanberg 等（2024）估计了自动化计算机视觉任务的成本。
+
+35. 我们指示 Claude 计入机器人本身、配件、集成和安装、维护和服务、软件、能源和其他运营投入、监督和操作、保险以及报废处置的成本，加上任何其他成本。Claude 用估计的资本成本对固定成本进行年化。
+
+36. 我们估计总薪酬的方法是，将 BLS 职业工资乘以 BLS 雇主雇员薪酬成本调查中按职业组计算的总薪酬与工资加带薪休假之比。总薪酬包括带薪休假、补充薪酬、保险、退休和储蓄，以及 FICA 和失业保险等法定雇主缴款。
+
+37. 关于任务模型中的自动化，例如参见 Zeira（1998）、Acemoglu 和 Autor（2011）以及 Acemoglu 和 Restrepo（2018）。
+
+38. 在这些比较中，机器人可能比工人便宜，但只能完成他们的少数任务。例如，档案管理员完成两项体力任务；其中唯一暴露于机器人的是“Preserve records, documents, and objects, copying records to film, videotape, audiotape, disk, or computer formats as necessary.”（保存记录、文件和物品，根据需要将记录复制到胶片、录像带、录音带、磁盘或计算机格式。）我们估计机器人完成这项任务每年花费 5,500 美元。档案管理员约 8% 的时间花在这项任务上，其总薪酬中位数为 85,000 美元，因此这项任务的劳动力成本为每年 6,800 美元。机器人对这项任务具有成本竞争力，但自动化一项任务不太可能取代档案管理员。
+
+39. 被引用的机器人和系统包括 Douglas 顶部装载装箱机（包装）、Boston Dynamics 的 Stretch 和 Agility Robotics 的 Digit（物料搬运）、机器视觉检查站（检查）、Combi 机器人随机纸箱成型机（纸箱组装）、打印贴标机（贴标）以及 3M-Matic 随机纸箱封箱机（封箱）。
+
+40. 例如参见 Honerkamp（2026）和 Lung（2026）。
+
+41. BLS 就业预测项目 2026 年 8 月的预测，2025–35 年，表 1.6。包装工和打包工的岗位减少数量排第 11 位，仅次于惩教人员和狱警以及 9 个销售和办公室职业（SOC 对第 41 组和第 43 组的“高层汇总”名称）。就业数据来自 2015 年和 2025 年的 BLS OEWS。
+
+42. 例如参见 Path Robotics AW-3 自主焊接单元。
+
+43. 虽然清洁机器人可能工作更长时间，但它们比人类慢最多 10 倍。参见 Rivière 和 Denain（2026）。
+
+44. 这一数字包括轮胎成型工以及包装工和打包工。在这些职业中，按工作时间计算至少 95% 的任务暴露于机器人，并且对一部分工人而言，机器人成本低于总薪酬。
+
+45. 参见 Davidson 和 Hadshar（2025）以及 Denain 和 Rivière（2026）。
+
+46. 比较 Eloundou 等（2024）中的 LLM 暴露程度：计算机程序员（人类评分者评为暴露程度第 25 高，LLM 评分者评为第 6 高）与诗人、歌词作者和创意作家（人类评为第 11 高，LLM 评为第 14 高）。这两个职业的暴露程度相似，但此后 AI 开发者把精力更多地投向编程，而不是创意写作。
+
+参考文献
+
+Abraham, Katharine G. and James R. Spletzer, "Are the New Jobs Good Jobs?," in Katharine G. Abraham, James R. Spletzer, and Michael J. Harper, eds., Labor in the New Economy, University of Chicago Press, 2010, 101-143.
+
+Acemoglu, Daron and David Autor, "Skills, Tasks and Technologies: Implications for Employment and Earnings," in Handbook of Labor Economics, Vol. 4B, Elsevier, 2011, 1043-1171.
+
+Acemoglu, Daron, David Autor, David Dorn, Gordon H. Hanson, and Brendan Price, "Import Competition and the Great US Employment Sag of the 2000s," Journal of Labor Economics, 2016, 34 (S1), S141-S198.
+
+Acemoglu, Daron, Andrea Manera, and Pascual Restrepo, "Does the US Tax Code Favor Automation?," Brookings Papers on Economic Activity, Spring 2020, 231-300.
+
+Acemoglu, Daron and Pascual Restrepo, "The Race between Man and Machine: Implications of Technology for Growth, Factor Shares, and Employment," American Economic Review, 2018, 108 (6), 1488-1542.
+
+Acemoglu, Daron and Pascual Restrepo, "Automation and New Tasks: How Technology Displaces and Reinstates Labor," Journal of Economic Perspectives, 2019, 33 (2), 3-30.
+
+Acemoglu, Daron and Pascual Restrepo, "Robots and Jobs: Evidence from US Labor Markets," Journal of Political Economy, 2020, 128 (6), 2188-2244.
+
+Acemoglu, Daron and Pascual Restrepo, "Tasks, Automation, and the Rise in U.S. Wage Inequality," Econometrica, 2022, 90 (5), 1973-2016.
+
+Agaskar, Ameya, Sriram Siva, William Pickering, Kyle O'Brien, Charles Kekeh, Alexandre Ormiga Galvao Barbosa, Ang Li, Brianna Gallo Sarker, Alicia Chua, Mayur Nemade, Charun Thattai, Jiaming Di, Isaac Iyengar, Ramya Dharoor, Dino Kirouani, Jimmy Erskine, Tamir Hegazy, Scott Niekum, Usman A. Khan, Federico Pecora, and Joseph W. Durham, "DeepFleet: Multi-Agent Foundation Models for Mobile Robots," arXiv:2508.08574, 2025.
+
+Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones, "Artificial Intelligence and Economic Growth," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., The Economics of Artificial Intelligence: An Agenda, University of Chicago Press, 2019, 237-282.
+
+Airbus, "Airbus Concludes ATTOL with Fully Autonomous Flight Tests," press release, June 29, 2020. https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests
+
+Airbus, "Airbus Tests New Technologies to Enhance Pilot Assistance," press release, January 12, 2023. https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-tests-new-technologies-to-enhance-pilot-assistance
+
+Amazon, "Introducing Vulcan: Amazon's First Robot with a Sense of Touch," About Amazon, May 7, 2025. https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch
+
+Andreassen, Dag, "A Robotic Success from Jæren," The Norwegian Museum of Science and Technology, September 3, 2024. https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter
+
+Andrychowicz, Marcin, Bowen Baker, Maciek Chociej, Rafal Józefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, Jonas Schneider, Szymon Sidor, Josh Tobin, Peter Welinder, Lilian Weng, and Wojciech Zaremba, "Learning Dexterous In-Hand Manipulation," International Journal of Robotics Research, 2020, 39 (1), 3-20.
+
+Arantes, Ana P., Nadja Bressan, Ludymila R. Borges, and Chris A. McGibbon, "Evaluation of a Novel Real-Time Adaptive Assist-as-Needed Controller for Robot-Assisted Upper Extremity Rehabilitation Following Stroke," PLOS ONE, 2023, 18 (10), e0292627.
+
+Atalay, Enghin, Phai Phongthiengtham, Sebastian Sotelo, and Daniel Tannenbaum, "The Evolution of Work in the United States," American Economic Journal: Applied Economics, 2020, 12 (2), 1-34.
+
+Autor, David H., "Why Are There Still So Many Jobs? The History and Future of Workplace Automation," Journal of Economic Perspectives, 2015, 29 (3), 3-30.
+
+Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller, "New Frontiers: The Origins and Content of New Work, 1940-2018," Quarterly Journal of Economics, 2024, 139 (3), 1399-1465.
+
+Autor, David H. and David Dorn, "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market," American Economic Review, 2013, 103 (5), 1553-1597.
+
+Autor, David H., David Dorn, and Gordon H. Hanson, "The China Syndrome: Local Labor Market Effects of Import Competition in the United States," American Economic Review, 2013, 103 (6), 2121-2168.
+
+Autor, David H., Lawrence F. Katz, and Alan B. Krueger, "Computing Inequality: Have Computers Changed the Labor Market?," Quarterly Journal of Economics, 1998, 113 (4), 1169-1213.
+
+Autor, David H., Frank Levy, and Richard J. Murnane, "The Skill Content of Recent Technological Change: An Empirical Exploration," Quarterly Journal of Economics, 2003, 118 (4), 1279-1333.
+
+Autor, David, David Mindell, and Elisabeth Reynolds, "The Work of the Future: Building Better Jobs in an Age of Intelligent Machines," MIT Task Force on the Work of the Future, 2020.
+
+Autor, David H. and Neil Thompson, "Expertise," Journal of the European Economic Association, 2025, 23 (4), 1203-1271.
+
+Badger Technologies, "Badger Technologies and Stop & Shop Stores Upgrade Marty the Robot at 300+ Locations to Improve Customer Shopping Experiences," press release, September 18, 2023. https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html
+
+Bank of America, "Humanoid Robots 101," BofA Global Research, April 29, 2025.
+
+Bank of Japan, "Producer Price Index, 2020 Base: Robots [PRCG20_2201350029]," Time-Series Data Search, 2026. https://www.stat-search.boj.or.jp/
+
+Baptista, Eduardo, Ju-min Park, and Laurie Chen, "Robots Poised for 'ChatGPT Moment,' Unitree CEO Says," Reuters, August 20, 2026. https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/
+
+Billard, Aude and Danica Kragic, "Trends and Challenges in Robot Manipulation," Science, 2019, 364 (6446), eaat8414.
+
+Binder, Damon, "AGI Will Set Off an Industrial Explosion," AI Frontiers, August 11, 2026. https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion
+
+Bishop, Todd, "Amazon Tops 1 Million Robots: Here's What They Do," GeekWire, July 1, 2025. https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/
+
+BMW Group, "BMW Group Advances the Use of Physical AI in Production with Figure 03 Project in Spartanburg," press release, June 25, 2026. https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en
+
+Boston Consulting Group, "The Robotics Revolution: The Next Great Leap in Manufacturing," report, September 2015. https://www.bcg.com/publications/2015/lean-manufacturing-innovation-robotics-revolution-next-great-leap-manufacturing
+
+Boston Dynamics, "Stretch," product page, 2026. https://bostondynamics.com/products/stretch/
+
+Brooks, Rodney, "Why Today's Humanoids Won't Learn Dexterity," rodneybrooks.com, September 26, 2025. https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/
+
+Built Robotics, "The World's First Fully Autonomous Trenching Solution," Exosystem product page, 2026. https://www.builtrobotics.com/solutions/trenching
+
+Canvas, "Drywall Finishing Robot," product page, JLG Industries, 2026. https://www.jlg.com/en/canvas
+
+Cazzaniga, Mauro, Florence Jaumotte, Longji Li, Giovanni Melina, Augustus J. Panton, Carlo Pizzinelli, Emma J. Rockall, and Marina Mendes Tavares, "Gen-AI: Artificial Intelligence and the Future of Work," IMF Staff Discussion Note SDN/2024/001, 2024.
+
+Chaparro-Rico, Betsy D. M., Daniele Cafolla, Paolo Tortola, and Giuseppe Galardi, "Assessing Stiffness, Joint Torque and ROM for Paretic and Non-Paretic Lower Limbs during the Subacute Phase of Stroke Using Lokomat Tools," Applied Sciences, 2020, 10 (18), 6168.
+
+Chen, Jiafeng and Jonathan Roth, "Logs with Zeros? Some Problems and Solutions," Quarterly Journal of Economics, 2024, 139 (2), 891-936.
+
+Cleveland Clinic, "da Vinci Robotic Surgery," Health Library, last updated April 29, 2025. https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery
+
+Cockburn, Iain M., Rebecca Henderson, and Scott Stern, "The Impact of Artificial Intelligence on Innovation: An Exploratory Analysis," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., The Economics of Artificial Intelligence: An Agenda, University of Chicago Press, 2019, 115-146.
+
+Code of Federal Regulations, "Composition of Flight Crew," 14 CFR 121.385, retrieved September 21, 2026. https://www.ecfr.gov/current/title-14/section-121.385
+
+CORDIS, "Automated System for Packaging Fresh Meat with Reduced Waste/Giveaway, Processing Time, Human Involvement and Contamination (AUTOMEATIC)," European Commission, grant agreement 775913, periodic reporting summary, 2018. https://cordis.europa.eu/project/id/775913
+
+Counterpoint Research, "Global Humanoid Robot Shipments Soar Nearly 300% YoY in H1 2026, Driven by Commercial Deployments," August 20, 2026. https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026
+
+Davidson, Tom and Rose Hadshar, "The Industrial Explosion," Forethought Research, May 2025. https://www.forethought.org/research/the-industrial-explosion
+
+Davidson, Tom, Basil Halperin, Thomas Houlden, and Anton Korinek, "When Does Automating Research Produce Explosive Growth?," EconTAI Working Paper, January 2026. https://www.econtai.org/research/AutomatingAIResearch.pdf
+
+Deming, David J., "The Growing Importance of Social Skills in the Labor Market," Quarterly Journal of Economics, 2017, 132 (4), 1593-1640.
+
+Denain, Jean-Stanislas and Yann Rivière, "How Fast Could Robot Production Scale Up?," Epoch AI, April 2026. https://epoch.ai/publications/how-fast-could-robot-production-scale-up
+
+Drankhan, Holly, "Developments in Robotic Teat Sprayers Cut Costs and Labor," Progressive Dairy, September 30, 2016. https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor
+
+Dürr Group, "See and Drive Perfectly with x-light and x-wheel," duerrmore magazine, November 13, 2018. https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel
+
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock, "GPTs are GPTs: Labor Market Impact Potential of LLMs," Science, 2024, 384 (6702), 1306-1308.
+
+Epiroc, "Autonomous Material Handling: A Crucial Step Toward the Mine of the Future," customer story, April 17, 2024. https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future
+
+Ewing, Jack, "Robots That Walk and Talk Are Coming to Car Factories," The New York Times, August 11, 2026. https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html
+
+Fabrico, "Maintenance Cost as Percent of RAV: The Benchmark That Cuts Through Excuses," blog, June 26, 2026. https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/
+
+Federal Aviation Administration (FAA), "Safety Framework for Aircraft Automation," September 2025. https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation
+
+Fine, Sidney A., "A Structure of Worker Functions," Personnel and Guidance Journal, 1955, 34 (2), 66-73.
+
+Fine, Sidney A. and Wretha W. Wiley, An Introduction to Functional Job Analysis, Kalamazoo, MI: W.E. Upjohn Institute for Employment Research, 1971.
+
+Firoozi, Roya, Johnathan Tucker, Stephen Tian, Anirudha Majumdar, Jiankai Sun, Weiyu Liu, Yuke Zhu, Shuran Song, Ashish Kapoor, Karol Hausman, Brian Ichter, Danny Driess, Jiajun Wu, Cewu Lu, and Mac Schwager, "Foundation Models in Robotics: Applications, Challenges, and the Future," International Journal of Robotics Research, 2025, 44 (5), 701-739.
+
+Fori Automation, "Toe Tool Systems," product page, 2025. https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems
+
+Frey, Carl Benedikt and Michael A. Osborne, "The Future of Employment: How Susceptible Are Jobs to Computerisation?," Technological Forecasting and Social Change, 2017, 114, 254-280.
+
+Friedel, William C., Jr., Thomas S. Bettencourt, and Daniel L. Freeman, "Tomato Harvesting Employing Electronic Sorting," U.S. Patent 4,033,099, issued July 5, 1977. https://patents.google.com/patent/US4033099A/en
+
+Friedel, William C., Jr. and Charles F. Dietz, "Tomato Harvesting Sorting System," U.S. Patent 4,118,311, issued October 3, 1978. https://patents.google.com/patent/US4118311A/en
+
+Goldman, Sharon, "A Year Ago, Nvidia's Jensen Huang Said the 'ChatGPT Moment' for Robotics Was Around the Corner. Now He Says It's 'Nearly Here.' But Is It?," Fortune, January 6, 2026. https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/
+
+González Huarte, Javier, Maite Ortiz de Zarate, and Aitor Ibarguren, "CAD-Based Robot Programming Solution for Wire Harness Manufacturing in Aeronautic Sector," Robotics, 2023, 12 (5), 130.
+
+Graetz, Georg and Guy Michaels, "Robots at Work," Review of Economics and Statistics, 2018, 100 (5), 753-768.
+
+Gridwise, "How Are Robotaxis Affecting Driver Pay in AV Cities?," blog, August 2025. https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities
+
+Hirsch, Barry T., David A. Macpherson, and William E. Even, "Union Membership, Coverage, and Earnings from the CPS" [dataset], Unionstats.com, 2026. https://unionstats.com/
+
+Honerkamp, Paxton, "Within Uber-Waymo Split, a Key Labor Battle over AVs Is Being Waged in the Nation's Capital," CNBC, August 1, 2026. https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html
+
+Huffman, Wallace E., "The Status of Labor-Saving Mechanization in U.S. Fruit and Vegetable Harvesting," Choices, 2012, 27 (2). https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting
+
+Humlum, Anders, "Robot Adoption and Labor Market Dynamics," Rockwool Foundation Research Unit Study Paper 175, 2021.
+
+Hwang, Jyh-Jing, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, Yin Zhou, James Guo, Dragomir Anguelov, and Mingxing Tan, "EMMA: End-to-End Multimodal Model for Autonomous Driving," Transactions on Machine Learning Research, 2025.
+
+Ibarz, Julian, Jie Tan, Chelsea Finn, Mrinal Kalakrishnan, Peter Pastor, and Sergey Levine, "How to Train Your Robot with Deep Reinforcement Learning: Lessons We Have Learned," International Journal of Robotics Research, 2021, 40 (4-5), 698-721.
+
+Ingenia, "Fruit-Picking Robots," Issue 93, December 2022. https://www.ingenia.org.uk/articles/fruit-picking-robots/
+
+International Organization for Standardization (ISO), "Robotics — Vocabulary," ISO 8373:2021, Geneva, 2021.
+
+Jarrett, Cosette, "12 Cool Facts About the AI-Powered Robots That Help Deliver Your Amazon Packages," About Amazon, December 11, 2023. https://www.aboutamazon.com/news/operations/amazon-robotics-cool-facts
+
+Jones, Charles I. and Christopher Tonetti, "Past Automation and Future A.I.: How Weak Links Tame the Growth Explosion," working paper, Stanford University, 2026. https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf
+
+Jurkat, Anne, Rainer Klump, and Florian Schneider, "Tracking the Rise of Robots: A Survey of the IFR Database and its Applications," MPRA Paper 111812, Munich Personal RePEc Archive, October 2021. https://mpra.ub.uni-muenchen.de/111812/
+
+Katz, Lawrence F. and Kevin M. Murphy, "Changes in Relative Wages, 1963-1987: Supply and Demand Factors," Quarterly Journal of Economics, 1992, 107 (1), 35-78.
+
+Kawasaki Robotics, "At the Forefront of FRP Automation: Spray-Up and Cutting Process Innovations Pioneered by KADO × IEC," case study, 2026. https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/
+
+Kemp, Charles C., Aaron Edsinger, and Eduardo Torres-Jara, "Challenges for Robot Manipulation in Human Environments," IEEE Robotics & Automation Magazine, 2007, 14 (1), 20-29.
+
+Kim, Moo Jin, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan P. Foster, Pannag R. Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn, "OpenVLA: An Open-Source Vision-Language-Action Model," in Proceedings of the 8th Conference on Robot Learning (CoRL 2024), Proceedings of Machine Learning Research, 2025, 270, 2679-2713.
+
+Kober, Jens, J. Andrew Bagnell, and Jan Peters, "Reinforcement Learning in Robotics: A Survey," International Journal of Robotics Research, 2013, 32 (11), 1238-1274.
+
+Kogan, Leonid, Dimitris Papanikolaou, Lawrence D. W. Schmidt, and Bryan Seegmiller, "Technology and Labor Displacement: Evidence from Linking Patents with Worker-Level Data," NBER Working Paper 31846, 2023.
+
+Kroemer, Oliver, Scott Niekum, and George Konidaris, "A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms," Journal of Machine Learning Research, 2021, 22 (30), 1-82.
+
+Link, Albert N., Zachary T. Oliver, and Alan C. O'Connor, "Economic Analysis of Technology Infrastructure Needs for Advanced Manufacturing: Advanced Robotics and Automation," NIST GCR 16-005, National Institute of Standards and Technology, August 2016. https://doi.org/10.6028/NIST.GCR.16-005
+
+Lise, Jeremy and Fabien Postel-Vinay, "Multidimensional Skills, Sorting, and Human Capital Accumulation," American Economic Review, 2020, 110 (8), 2328-2376.
+
+Ludwig, Jens, Sendhil Mullainathan, and Ashesh Rambachan, "Large Language Models: An Applied Econometric Framework," NBER Working Paper 33344, 2025.
+
+Lung, Natalie, "New York's Robotaxi Plan Pulled in Setback to Waymo Expansion," Bloomberg News, February 19, 2026. https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion
+
+Madrigal, Alexis C., "Inside Waymo's Secret World for Training Self-Driving Cars," The Atlantic, August 23, 2017. https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/
+
+Mason, Matthew T., "Toward Robotic Manipulation," Annual Review of Control, Robotics, and Autonomous Systems, 2018, 1, 1-28.
+
+Massenkoff, Maxim and Peter McCrory, "Labor Market Impacts of AI: A New Measure and Early Evidence," Anthropic, March 5, 2026. https://www.anthropic.com/research/labor-market-impacts
+
+Mayekawa, "Deboning Machines," product page, 2026a. https://mayekawa.com/products/deboning_machines/
+
+Mayekawa, "Reducing Workloads with Reliable Deboning Technology and Stabilizing Production to Meet Market Demands for Pork," With Mayekawa, 2026b (undated; retrieved September 29, 2026). https://mayekawa.com/with/stories/hamdas/
+
+McKinsey & Company, "The Future of Robotics: Intelligent, Adaptable, and on Your Team," The Next Normal, 2026. https://www.mckinsey.com/featured-insights/the-next-normal/robotics
+
+Metzger, Jean-Claude, Olivier Lambercy, Antonella Califfi, Daria Dinacci, Claudio Petrillo, Paolo Rossi, Fabio M. Conti, and Roger Gassert, "Assessment-Driven Selection and Adaptation of Exercise Difficulty in Robot-Assisted Therapy: A Pilot Study with a Hand Rehabilitation Robot," Journal of NeuroEngineering and Rehabilitation, 2014, 11, 154.
+
+Moravec, Hans, Mind Children: The Future of Robot and Human Intelligence, Cambridge, MA: Harvard University Press, 1988.
+
+Morgan Stanley, "Humanoid Robot Market Expected to Reach $5 Trillion by 2050," May 14, 2025. https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050
+
+Morgan Stanley Research, "Humanoids: Investment Implications of Embodied AI," report, June 26, 2024.
+
+Navas-Reascos, Gabriel E., David Romero, Johan Stahre, and Alberto Caballero-Ruiz, "Wire Harness Assembly Process Supported by Collaborative Robots: Literature Review and Call for R&D," Robotics, 2022, 11 (3), 65.
+
+Nissyoku Shimbun, "前川製作所が豚もも肉脱骨ロボット「ハムダス」発売" [Mayekawa Launches HAMDAS Pork Ham Deboning Robot], Nihon Shokuryo Shimbun, September 14, 1998. https://news.nissyoku.co.jp/news/nss-8423-0032
+
+Oitzman, Mike, "Pharm Robotics Advances Automated Dairy Cow Healthcare," The Robot Report, July 13, 2025. https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/
+
+Oxmaint, "Food Manufacturing Maintenance Budgeting: Planning, Benchmarks, and Cost Control," March 28, 2026. https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control
+
+Pallottino, Lucia, "Robotics for Warehouses and Logistics: Technologies, Challenges, and Future Directions," Annual Review of Control, Robotics, and Autonomous Systems, 2026, 9, 377-401.
+
+Polanyi, Michael, The Tacit Dimension, Garden City, NY: Doubleday, 1966.
+
+Pumacay, Wilbert, Ishika Singh, Jiafei Duan, Ranjay Krishna, Jesse Thomason, and Dieter Fox, "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation," arXiv:2402.08191, 2024.
+
+Reuters, "Meet SwagBot, the AI-Powered Robot Cattle Herder Preventing Soil Degradation," Rappler, December 12, 2024. https://www.rappler.com/technology/innovations/swagbot-artificial-intelligence-powered-robot-cattle-herder/
+
+Rivière, Yann and Jean-Stanislas Denain, "Where Autonomy Works: Evaluating Robot Capabilities in 2026," Epoch AI, 2026. https://epoch.ai/publications/where-autonomy-works-evaluating-robot-capabilities-in-2026
+
+Robbins, Jacob, "Apptronik Raises $520M as VC Funding for Humanoid Robotics Explodes 300%," PitchBook News, February 11, 2026. https://pitchbook.com/news/articles/apptronik-raises-520m-as-vc-funding-for-humanoid-robotics-explodes-300
+
+The Robot Report, "Path Robotics Raises $100M to Automate Welding," October 28, 2024. https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding/
+
+The Robot Report, "Okibo Opens New Jersey HQ and Launches EG7 Robot in U.S. Market," April 11, 2025. https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/
+
+Rosen, C. A., "Machine Vision and Robotics: Industrial Requirements," in George G. Dodd and Lothar Rossol, eds., Computer Vision and Sensor-Based Robots, Springer, 1979, 3-22.
+
+SAE International, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles," SAE Recommended Practice J3016_202104, April 2021.
+
+Sandvik, "Sandvik Introduces AutoMine AutoLoad 2.0 for Improved Autonomous Bucket Loading," press release, June 14, 2023. https://www.mining.sandvik/en/news-and-media/news-archive/2023/06/sandvik-introduces-automine-autoload-2.0-for-improved-autonomous-bucket-loading
+
+Schenck RoTec, "Wheel Assembly Lines: Individual & Complete Solutions," product page, 2025. https://www.schenck-rotec.com/en-us/product/wheel-assembly-lines/
+
+Scoop, "‘Golden Opportunity’ for Scott Technology with Silver Fern Farms," Scott Technology announcement, September 14, 2022. https://www.scoop.co.nz/stories/BU2209/S00201/golden-opportunity-for-scott-technology-with-silver-fern-farms.htm
+
+Simbe Robotics, "Tally," product page, 2026. https://www.simberobotics.com/store-intelligence/tally
+
+Statista, "Average Retail Electricity Price for Industrial Consumers in the United States from 1970 to 2025," April 28, 2026. https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/
+
+Suresh, Sudharshan, Haozhi Qi, Tingfan Wu, Taosha Fan, Luis Pineda, Mike Lambeta, Jitendra Malik, Mrinal Kalakrishnan, Roberto Calandra, Michael Kaess, Joseph Ortiz, and Mustafa Mukadam, "NeuralFeels with Neural Fields: Visuotactile Perception for In-Hand Manipulation," Science Robotics, 2024, 9 (96), eadl0628.
+
+Svanberg, Maja, Wensu Li, Martin Fleming, Brian Goehring, and Neil Thompson, "Beyond AI Exposure: Which Tasks Are Cost-Effective to Automate with Computer Vision?," MIT FutureTech working paper, January 2024. https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision
+
+Tamkin, Alex, Miles McCain, Kunal Handa, Esin Durmus, Liane Lovitt, Ankur Rathi, Saffron Huang, Alfred Mountfield, Jerry Hong, Stuart Ritchie, Michael Stern, Brian Clarke, Landon Goldberg, Theodore R. Sumers, Jared Mueller, William McEachen, Wes Mitchell, Shan Carter, Jack Clark, Jared Kaplan, and Deep Ganguli, "Clio: Privacy-Preserving Insights into Real-World AI Use," arXiv:2412.13678, 2024.
+
+Tamkin, Alex and Peter McCrory, "Estimating AI Productivity Gains from Claude Conversations," Anthropic, 2025. https://www.anthropic.com/research/estimating-productivity-gains
+
+Tedrake, Russ, Robotic Manipulation: Perception, Planning, and Control, course notes for MIT 6.421, 2026. http://manipulation.mit.edu
+
+Telexistence, "Telexistence to Begin Installing AI Robot 'TX SCARA' in 300 FamilyMart Stores," press release, August 10, 2022. https://tx-inc.com/en/blog/2022/08/10/11737/
+
+Thomas, Charlotte, "Rise of the Robots," METSTRADE, October 23, 2023. https://www.metstrade.com/news/superyacht/rise-of-the-robots
+
+Trammell, Philip and Anton Korinek, "Economic Growth Under Transformative AI," Annual Review of Economics, 2026, 18, 589-611.
+
+Transformation Hub Wiring Harness, "Robotics Challenge 2026," 2026. https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/
+
+UBS, "Is the World Ready for 1bn Robots?," UBS Global Research Q-Series, June 17, 2025.
+
+University of Michigan, "U-M Opens Mcity Test Environment for Connected and Driverless Vehicles," Michigan Engineering News, July 20, 2015. https://news.engin.umich.edu/2015/07/u-m-opens-mcity-test-environment-for-connected-and-driverless-vehicles/
+
+U.S. Bureau of Economic Analysis (BEA), "Price Indexes for Private Fixed Investment in Equipment by Type: Computers and Peripheral Equipment [B935RG3A086NBEA]," NIPA Table 5.5.4, retrieved from FRED, Federal Reserve Bank of St. Louis, 2026. https://fred.stlouisfed.org/series/B935RG3A086NBEA
+
+U.S. Bureau of Labor Statistics (BLS), "A New Methodology for Estimating Hours Worked for U.S. Labor Productivity Measurement," Office of Productivity and Technology technical note, November 3, 2022. https://www.bls.gov/productivity/technical-notes/labor-productivity-hours-worked-method-using-ces-all-employee-hours-nov-2022.htm
+
+U.S. Bureau of Labor Statistics (BLS), "Occupational Employment and Wage Statistics (OEWS): May 2025 National Occupational Employment and Wage Estimates," 2025. https://www.bls.gov/oes/tables.htm
+
+U.S. Bureau of Labor Statistics (BLS), "Consumer Price Index for All Urban Consumers: New Vehicles, U.S. City Average, Not Seasonally Adjusted [CUUR0000SETA01]," 2026a. https://www.bls.gov/cpi/
+
+U.S. Bureau of Labor Statistics (BLS), "Employment Level - Agriculture and Related Industries [LNS12034560] and Employment Level [CE16OV]," Current Population Survey, retrieved from FRED, Federal Reserve Bank of St. Louis, 2026b. https://fred.stlouisfed.org/series/LNS12034560
+
+U.S. Bureau of Labor Statistics (BLS), "Occupational Employment and Wage Statistics: Frequently Asked Questions," 2026c, retrieved September 21, 2026. https://www.bls.gov/oes/oes_ques.htm
+
+U.S. Census Bureau, "Annual Capital Expenditures Survey: Robotic Equipment Expenditures, 2019-2022," 2024. https://www.census.gov/programs-surveys/aces.html
+
+U.S. Department of Transportation Office of Inspector General, "Enhanced FAA Oversight Could Reduce Hazards Associated with Increased Use of Flight Deck Automation," Audit Report AV-2016-013, January 7, 2016. https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf
+
+Vitiello, V., K.-W. Kwok, and G.-Z. Yang, "Introduction to Robot-Assisted Minimally Invasive Surgery (MIS)," in Paula Gomes, ed., Medical Robotics: Minimally Invasive Surgery, Woodhead Publishing, 2012, 1-40.
+
+Wallace, Neal, "Butcher Bot Pays Off in Dollars per Carcase," Farmers Weekly (New Zealand), September 30, 2022. https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/
+
+Wallace, Neal, "One Giant LEAP for Robo Meatworks," Farmers Weekly (New Zealand), April 22, 2024. https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/
+
+Wang, Hanchen, Tianfan Fu, Yuanqi Du, Wenhao Gao, Kexin Huang, Ziming Liu, Payal Chandak, Shengchao Liu, Peter Van Katwyk, Andreea Deac, Anima Anandkumar, Karianne Bergen, Carla P. Gomes, Shirley Ho, Pushmeet Kohli, Joan Lasenby, Jure Leskovec, Tie-Yan Liu, Arjun Manrai, Debora Marks, Bharath Ramsundar, Le Song, Jimeng Sun, Jian Tang, Petar Veličković, Max Welling, Linfeng Zhang, Connor W. Coley, Yoshua Bengio, and Marinka Zitnik, "Scientific Discovery in the Age of Artificial Intelligence," Nature, 2023, 620, 47-60.
+
+Waste360, "Q&A: AMP's Matanya Horowitz on Bringing AI to the Recycling World and How the Tech Is Advancing," November 2023. https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing
+
+WATTAgNet, "The New Generation of Automated Deboning Machines," October 1, 2018. https://www.wattagnet.com/broilers-turkeys/processing-slaughter/article/15526256/the-new-generation-of-automated-deboning-machines-wattagnet
+
+Webb, Michael, "The Impact of Artificial Intelligence on the Labor Market," working paper, Stanford University, 2020.
+
+Wessling, Brianna, "With New Funding, Monumental Plans to Bring Its Construction Robots to the U.S.," The Robot Report, July 17, 2026. https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/
+
+Wishart-Smith, Heather, "Built Robotics Unveils Autonomous Pile Driving Robot, Expediting Solar Rollout," Forbes, March 20, 2023. https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/
+
+Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Pawel Smietanka, Gregory Thwaites, and Ben Zhe Wang, "Firm Data on AI," NBER Working Paper 34836, 2026. https://doi.org/10.3386/w34836
+
+Yu, Zhen, Jingyu Wang, Ting Zuo, James Alm, Xun Li, and Xue Li, "Robotaxis Reduce Taxi Drivers' Income," Humanities and Social Sciences Communications, 2026, 13, article 629.
+
+Zeira, Joseph, "Workers, Machines, and Economic Growth," Quarterly Journal of Economics, 1998, 113 (4), 1091-1117.
+
+Ziemerink, Jan, "How to Manage Automatic Calf Feeders Successfully," Förster-Technik North America presentation, Vita Plus, 2018. https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf
+
+数据来源
+
+Althobaiti, Shahad, Ahmad Alabdulkareem, Judy Hanwen Shen, Iyad Rahwan, Morgan Frank, Esteban Moro, and Alex Rutherford. "Dictionary of Titles" [dataset]. Harvard Dataverse, 2022. https://doi.org/10.7910/DVN/DQW8IP
+
+Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller. Replication Data for: "New Frontiers: The Origins and Content of New Work, 1940-2018." Harvard Dataverse, V1.1, 2024. https://doi.org/10.7910/DVN/7RYD2E, retrieved July 30-31, 2026.
+
+Autor, David H. and David Dorn. 2013. "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market." American Economic Review 103 (5): 1553-1597. Occupation crosswalks (occ1990dd) and offshorability measure: https://www.ddorn.net/data.htm.
+
+Bank of Japan. Producer Price Index, 2020 Base: Robots [PRCG20_2201350029]. Time-Series Data Search, retrieved September 16, 2026. https://www.stat-search.boj.or.jp/
+
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock. 2024. "GPTs are GPTs: Labor Market Impact Potential of LLMs." Science 384 (6702): 1306-1308. Task-level exposure labels: https://github.com/openai/GPTs-are-GPTs.
+
+Hirsch, Barry T., David A. Macpherson, and William E. Even. Union Membership, Coverage, and Earnings from the CPS [dataset]. Unionstats.com, 2026. https://unionstats.com/. Described in Hirsch, Barry T. and David A. Macpherson. 2003. "Union Membership and Coverage Database from the Current Population Survey: Note." Industrial and Labor Relations Review 56 (2): 349-354.
+
+National Academy of Sciences, Committee on Occupational Classification and Analysis. Dictionary of Occupational Titles (DOT): Part I - Current Population Survey, April 1971, Augmented With DOT Characteristics, and Part II - Fourth Edition Dictionary of DOT Scores for 1970 Census Categories. Ann Arbor, MI: Inter-university Consortium for Political and Social Research [distributor], 2006-09-06. https://doi.org/10.3886/ICPSR07845.v2
+
+National Center for O*NET Development. O*NET Database, versions 29.3 (2025), 13.0 (2008), and 4.0 (2002); the O*NET-SOC taxonomy crosswalks; and the DOT to O*NET-SOC 2019 Crosswalk. Washington, DC: U.S. Department of Labor, Employment and Training Administration. https://www.onetcenter.org/database.html; https://www.onetcenter.org/taxonomy.html; https://www.onetcenter.org/crosswalks/dot/
+
+Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams. IPUMS USA: Version 16.0 [dataset]. Minneapolis, MN: IPUMS, 2025. https://doi.org/10.18128/D010.V16.0
+
+U.S. Bureau of Economic Analysis (BEA). Personal Consumption Expenditures: Chain-type Price Index [PCEPI], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/PCEPI, September 21, 2026.
+
+U.S. Bureau of Economic Analysis (BEA). Table 5.5.4. Price Indexes for Private Fixed Investment in Equipment by Type: Computers and peripheral equipment [B935RG3A086NBEA], retrieved from FRED, Federal Reserve Bank of St. Louis. https://fred.stlouisfed.org/series/B935RG3A086NBEA, September 16, 2026.
+
+U.S. Bureau of Labor Statistics (BLS). Consumer Price Index for All Urban Consumers, U.S. city average, not seasonally adjusted: New vehicles [CUUR0000SETA01]. Washington, DC: U.S. Department of Labor. Retrieved September 16, 2026. https://www.bls.gov/cpi/
+
+U.S. Bureau of Labor Statistics (BLS). Employer Costs for Employee Compensation (ECEC), 2004-2023 and March 2026. Washington, DC: U.S. Department of Labor. https://www.bls.gov/ecec/
+
+U.S. Bureau of Labor Statistics (BLS). Employment Projections, 2025-35: Table 1.6, Occupations with the Largest Job Declines. Washington, DC: U.S. Department of Labor, August 27, 2026. https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm
+
+U.S. Bureau of Labor Statistics (BLS). Occupational Employment and Wage Statistics (OEWS): 2002, May 2008, May 2015, and May 2025 National Occupational Employment and Wage Estimates. Washington, DC: U.S. Department of Labor. https://www.bls.gov/oes/tables.htm
+
+U.S. Bureau of Labor Statistics (BLS). Occupational Requirements Survey (ORS), 2023 and 2025. Washington, DC: U.S. Department of Labor. https://www.bls.gov/ors/
+
+U.S. Census Bureau. 2018 Census Occupation Code List with Crosswalk, and 2018 ACS PUMS and 2018 SIPP Public-Use Occupation Code List [datasets], 2018. https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx; https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-ACS-PUMS-and-2018-SIPP-Public-Use-Occupation-Code-List.xlsx
+
+U.S. Census Bureau. Annual Capital Expenditures Survey: Capital Expenditures for Structures and Equipment, Tables 1a and 1b, 2019-2022 releases. https://www.census.gov/data/tables/2022/econ/aces/2022-aces-summary.html
+
+U.S. Department of Labor, Employment and Training Administration. Dictionary of Occupational Titles, Fourth Edition. Washington, DC: U.S. Government Printing Office, 1977.
+
+United States Department of Labor, United States Employment Service, and North Carolina Occupational Analysis Field Center. Dictionary of Occupational Titles (DOT): Revised Fourth Edition, 1991. Ann Arbor, MI: Inter-university Consortium for Political and Social Research [distributor], 2026-02-19. https://doi.org/10.3886/ICPSR06100.v2. Missing text from the Department of Labor Office of Administrative Law Judges DOT pages and https://occupationalinfo.org.
+
+Webb, Michael. 2020. "The Impact of Artificial Intelligence on the Labor Market." Working paper, Stanford University. Robot exposure percentiles and 2010 labor-supply weights: https://web.stanford.edu/~mww/, retrieved July 18, 2026; now at https://www.michaelwebb.co/.
+
+《机器人能做什么工作？》附录
+
+A. 衡量暴露程度
+
+我们的分析使用 O*NET 的数据，这是一个包含约 900 个职业、关联约 19,000 项工作任务描述的数据库。我们首先用 Claude 将任务分类为体力、认知或人际任务。我们的分析聚焦于体力任务，我们认为这些任务需要机器人才能自动化。虽然人形机器人也可能完成认知和人际工作，但自动化这类工作的大部分本身并不需要更好的机器人。然后，我们通过带网络搜索的 Claude 查询，评估今天的机器人能否完成每项体力任务，以及在什么情况下能够完成。完整提示词见附录 F。
+
+A.1 任务分类
+
+我们遵循劳动经济学和职业分析的悠久传统，将任务分解为体力、认知和人际工作。例如，《职业名称词典》中的职业分类按工作作用于“数据/人员/事物”来划分。
+
+我们定义三个变量，描述工作任务的体力、认知和人际组成部分。对于组成部分 k ∈ {physical,cognitive,interpersonal} 和任务 t，定义
+
+- timetk：任务 t 花在 k 类工作上的时间。各项时间之和为 100。
+- leveltk：完成任务 t 所需的组成部分 k 的技能水平，0-5。这一尺度衡量一个人达到该水平所需的练习，从无需练习（1）到很少有受过训练的成年人能达到的精英表现（5）。水平 0 表示任务只是附带使用该组成部分。
+- essentialtk：表示如果去掉组成部分 k，任务 t 是否无法完成的指示变量。
+
+我们用 Claude 在这些维度上为每项 O*NET 29.3 任务评分，向它提供任务描述以及执行该任务的职业的名称和描述。由于 O*NET 任务可能相当宽泛，我们提示 Claude 描述典型美国工人会遇到的具体任务实例。例如，考虑新开户职员那项不具描述性的任务“Perform teller duties as required”（按要求履行柜员职责）。Claude 指出，这项工作涉及处理“suspected counterfeit bill, ... or a frustrated customer disputing a fee”（疑似假钞……或因费用争议而恼火的客户），以及“counting currency by hand ... buying and selling cash to the vault ... pulling the pneumatic tube canister or deposit bag”（手工清点货币……与金库买卖现金……拉出气动管道的筒罐或存款袋）。相应地，这项任务估计需要大体均等的体力、认知和人际时间。
+
+附录图 1 按花在体力、认知和人际工作上的时间绘制任务。工作时间按 5% 为单位划分，合计为 100%，因此任务的位置衡量时间需求。圆圈大小表示美国经济中的总工作时间。每项任务按从事该任务的工人数量以及他们花在该任务上的工作时间比例加权。就业数据来自职业就业和工资统计（BLS，2025），我们用 Claude 估计任务时间需求。位于中心的任务需要全部三种工作。例如，“Teach dance students”（教舞蹈学生）需要 35% 体力、20% 认知和 45% 人际时间。其他工作，如“Dig trenches”（挖沟），主要是体力工作（85%），尽管这项任务需要一些判断和团队协调。
+
+我们识别为体力任务的任务以橙色着色。这些任务需要至少 50% 的体力工作时间，需要经过数月或更长时间才能形成的身体技能，或者没有体力工作就无法完成。具体而言，对于任务 t，我们定义 physicalt = 1[timetp ≥ 50 or leveltp ≥ 3 or essentialtp = 1]
+
+“Dig trenches”满足全部三个标准。“Teach dance students”虽然按时间计算只有 35% 是体力工作，但也算在内，因为它需要经过多年形成的身体专长，而且没有身体技能就无法完成。
+
+如附录图 1 所示，任务聚集在左下角的体力角，以及右侧认知—人际边上。大多数工作要么主要是体力工作，要么是认知和人际工作的混合。许多体力任务并不需要太多认知或人际投入，这一事实表明，身体能力足够的机器人可以完成经济中大多数体力任务。我们对被归类为体力任务的约 7,600 项任务评估机器人暴露程度。
+
+在这张图以及全文中，我们剔除没有 O*NET 任务描述的职业，以及没有 BLS（2025）就业和工资数据的职业。这些工作占就业的 3%，更可能属于两个宽泛职业组“管理、商业、科学与艺术”和“生产、运输与物料搬运”。由于前者对机器人的暴露程度可能较低，后者较高，这些剔除总体上似乎不太可能改变总体暴露程度估计。
+
+附录图 1：按花在体力、认知和人际工作上的时间划分的工作任务
+
+注释：任务按体力、认知和人际时间需求评分，以 5% 为单位，合计为 100%。圆圈按时间占比对任务分组，圆圈面积与花在这些任务上的全部工作时间的估计占比成正比。我们用 Claude 估计一个职业花在其每项任务上的时间，再乘以职业就业人数来计算。例如，“Teach dance students”（教舞蹈学生）需要 35% 体力、20% 认知和 45% 人际时间。圆圈的着色深浅与花在我们识别为体力任务上的时间成比例。就业数据来自 BLS（2025）。
+
+A.2 任务分类的验证
+
+为了验证这些评分，我们把职业时间变量和技能水平变量与 2023 年和 2025 年 BLS 职业要求调查的数据联系起来，该调查向雇主收集职业要求数据。我们识别出一组描述体力、认知和人际职业要求的变量。1 这些变量汇总为体力要求、问题解决技能和社交要求指数。2
+
+我们把这些职业要求与我们自己对工作体力、认知和人际程度的评分进行比较。我们按职业对任务时间和技能变量取平均，按花在任务上的时间加权。对于每个职业 o 和每个组成部分 k ∈ {physical,cognitive,interpersonal}，定义
+
+timeok = ∑t∈o (timetk/100) wt
+
+levelok = ∑t∈o leveltk wt
+
+这里，wt 是我们对职业 o 花在任务 t 上的时间占比的估计。因此，变量 timeok 衡量花在体力、认知和人际工作上的时间占比，而 levelok 衡量按时间加权的技能要求。
+
+附录图 2 展示我们的评分与 BLS 职业要求指数之间的相关性。对应的体力、认知和人际变量组相关性相当高。例如，体力时间占比与体力要求指数的相关系数为 0.76，认知和人际技能水平与问题解决指数和社交要求指数的相关系数分别为 0.89 和 0.78。所有体力变量都与所有认知和人际变量负相关。同时，认知变量和人际变量正相关。这些模式与附录图 1 中的模式一致。
+
+A.3 机器人暴露程度
+
+我们的职业机器人暴露指数首先对如上所述被归类为体力任务的任务评定暴露程度。对于这些任务 t，我们按机器人完成该任务所需的环境类型 E，衡量有序的任务暴露程度 exposuret ∈ {E0,E1,E2,E3}：
+
+- E0：机器人无法完成任务。
+- E1：机器人能在专门建造的机器人工作环境中完成任务，例如工厂装配线。
+- E2：机器人能在结构化的人类工作场所中完成任务，例如物流仓库。
+- E3：机器人能在非结构化环境中完成任务，例如城市道路。
+
+如果机器人生产的一单位产出达到雇主会接受的质量，我们就说机器人能够完成该任务。为了聚焦潜在的工作自动化，我们的提示词强调机器人必须在很大程度上不受人类控制地行动。这排除了例如由人类控制的远程操作手术机器。见图 2 和附录 F.3。
+
+附录图 2：时间与技能评分对照 BLS 职业要求
+
+| 职业评分 | | 与 BLS 职业要求的相关性：体力要求 | 问题解决 | 社交要求 |
+|---|---|---|---|---|
+| 体力 | 时间占比 | 0.76 | −0.67 | −0.72 |
+| | 技能水平 | 0.80 | −0.54 | −0.56 |
+| 认知 | 时间占比 | −0.69 | 0.65 | 0.43 |
+| | 技能水平 | −0.43 | 0.89 | 0.47 |
+| 人际 | 时间占比 | −0.55 | 0.44 | 0.83 |
+| | 技能水平 | −0.53 | 0.73 | 0.78 |
+| N（职业数） | | 546 | 442 | 571 |
+
+注释：职业时间和技能评分按体力、认知和人际工作分行显示，使用估计的任务时间和技能评分计算。体力要求、问题解决和社交要求是使用 2023 年和 2025 年 BLS 职业要求调查数据计算的指数。例如，我们分类中的认知技能要求与 BLS 职业要求中的问题解决技能高度相关（0.89）。表中数值是按就业人数加权的职业层面相关系数。职业按 2019 年 O*NET-SOC 代码记录。
+
+我们提示 Claude 使用网络搜索来衡量 exposuret。为了确立暴露程度，Claude 必须说出一个具体机器人，并提供直接的来源引文来支持其判断。包括下文所述的历史暴露程度评级在内，Claude 进行了约 650,000 次网络搜索，引用了来自 90,000 多个不同网页的 275,000 多条引文。
+
+在评定任务暴露程度之前，我们提示 Claude 描述一项任务的代表性实例及其出现频率。这一步旨在引出关于体力工作中对人类可能很容易、对机器人却很难的细节，正如正文中“Dig trenches”的例子所述。Claude 为每个任务实例评定暴露程度。任务暴露程度是至少一半实例（按权重）在该等级或更高等级暴露的最高暴露等级。具体而言，
+
+exposuret = max{e ∈ {0,1,2,3}: ∑i∈t 1[exposureit ≥ e]⋅wit ≥ 0.5 }
+
+这里，1[exposureit ≥ e] 表示任务 t 的任务实例 i 的暴露程度是否被评为暴露等级 e 或更高，wit 是任务 t 中实例 i 的权重。
+
+汇总任务后，职业的机器人暴露指数定义为
+
+exposureo = ∑t∈o exposuret⋅wt
+
+该指数范围为 0 到 3，未评级任务的 exposuret 设为 0。
+
+A.4 替代的机器人暴露程度指标
+
+我们还考虑了其他几种衡量暴露程度的方式。这些方式得出关于机器人暴露程度的相似结论。
+
+当 Claude 认为演示可信时，我们的暴露程度分类器会计入演示中展示的机器人能力。演示不如商业部署那样有力地证明机器人能够完成任务。但剔除只引用演示的任务（我们在证据检索中明确记录了这一点），只会使暴露的体力工作占比下降 1 个百分点。它也产生与我们主要指标几乎相同的工作暴露程度排序（秩相关系数 0.99）。
+
+有时 Claude 找不到完全按任务描述完成该任务的机器人，但当机器人完成相关任务时，仍将该任务计为暴露。例如，汽车服务技师和机械师“Align wheels, axles, frames, torsion bars, and steering mechanisms of automobiles, using special alignment equipment and wheel-balancing machines.”（使用专用定位设备和车轮平衡机，校准汽车的车轮、车轴、车架、扭杆和转向机构。）Claude 找不到在维修店完成这项工作的机器人，而这一职业通常在维修店工作，但由于汽车工厂中有车轮定位机器人，它将这项任务评为 E1。3 对于“Dig holes for power poles, using power augers or shovels, set poles in place with cranes, and hoist poles upright, using winches,”（使用动力螺旋钻或铲子为电线杆挖坑，用起重机将杆放到位，并用绞车将杆吊起竖立），Claude 引用了一种在太阳能发电场场地移动并将钢杆打入地下的打桩机器人，以及其他挖坑机器人。4
+
+剔除依赖相关机器人的评级后，暴露的体力工作占比从约四分之三降到一半。虽然这些情况需要判断能力能否在任务之间迁移，但它们显示了机器人用今天的技术可能完成或接近完成的任务。我们还
+
+定义了一种暴露程度指标，基于人类完成任务的场所与机器人今天能够完成任务的场所之间的差距：
+
+exposureCoverageo = ∑t∈o (exposuret/humanEnvironmentt)⋅wt
+
+这里，humanEnvironmentt 是任务 t 的典型人类工作环境。取机器人暴露程度与人类工作环境之比，如果机器人离像人类那样完成任务更远，该任务的计入就更少。这一职业暴露程度指数范围为 0（机器人无法完成任何任务）到 1（机器人能够在与工人相同的环境中完成所有任务）。同样，这一指标与我们的主要暴露指数高度秩相关，为 0.99。
+
+在图 6 中，我们把机器人暴露程度与 Eloundou 等（2024）的 LLM 暴露程度指标结合起来。具体而言，我们定义
+
+llmExposureo = ∑t∈o 1[βt > 0]⋅wt
+
+llmAndRobotExposureo = ∑t∈o 1[βt > 0 or exposuret > 0]⋅wt
+
+这里，βt 是 Eloundou 等的 GPT-4 任务暴露程度指标。Eloundou 等使用较旧的 O*NET 版本，因此这些计算省略了约 50 项任务。
+
+这一指标的一个变体对每项任务计入分数形式而非二元形式的机器人暴露程度，产生相似的结果模式。具体而言，我们计算一项任务中暴露实例的占比，并用它来衡量 LLM 和机器人暴露程度：
+
+exposureFract = ∑i∈t 1[exposureit > 0]⋅wit
+
+llmAndRobotExposureFraco = ∑t∈o max{1[βt > 0], exposureFract}⋅wt
+
+例如，使用暴露任务实例占比时，生产工作的暴露程度从约 90% 降到 80%。这可能反映了今天的机器人遇到需要人类处理的复杂例外情况。例如，对于任务“Spray chopped fiberglass, resins, and catalysts onto prepared molds or dies using pneumatic spray guns with chopper attachments.”（使用带切割附件的气动喷枪，将切碎的玻璃纤维、树脂和催化剂喷涂到准备好的模具上），75% 的实例评为 E1。机器人可以在游艇船体等大型结构的模具上喷涂玻璃纤维，但 Claude 指出，它们尚不能完成任务实例“Complex molds and detail work: spraying deep narrow recesses, lockers, undercuts and flange returns, and spraying over foam cores, rib/stiffener formers, inserts and hardware,”（复杂模具和细节作业：喷涂深而窄的凹槽、储物格、倒扣和法兰翻边，以及在泡沫芯、肋/加强筋成型件、嵌件和五金件上喷涂），并估计该实例占任务时间的 15%。5
+
+B. 历史机器人暴露程度
+
+如果今天的工作对机器人暴露程度指标能够预测哪些工作未来更可能或更不可能受到冲击，它们就最有信息价值。我们通过把历史机器人暴露程度与过去 50 年工作就业和薪酬的变化联系起来，验证我们的指标。
+
+B.1 历史任务和劳动力市场数据
+
+为了追踪机器人暴露程度和劳动力市场结果随时间的变化，我们汇编了从 1977 年至今 5 个时期的任务描述和劳动力市场数据。来源列于附录图 3。我们从 1980 年到现在大约每十年截取一次美国劳动力市场的横截面，在可得时使用 5% 人口普查的就业、工资、人口特征和职业数据，不可得时使用 5 年期美国社区调查。6 从接近这些日期的历史 O*NET 和 DOT 版本中，我们获得当时工作状况的丰富描述。7
+
+利用 DOT 数据，我们构建职业名称、描述和任务陈述，使其大致匹配 O*NET 的结构。DOT 数据列举了约 12,000 个职业，并用段落描述具体工作职责。与 Kogan 等（2023）以及 Autor 和 Thompson（2025）类似，我们把句子拆分为任务描述。
+
+我们的劳动力市场数据清理遵循 Autor 等（2024）。为了随时间连接职业描述和劳动力市场数据，我们遵循 Autor 和 Dorn（2013）以及 Autor 等（2024），对 DOT 职业代码、O*NET-SOC 代码和人口普查职业代码进行交叉对照。人口普查职业代码在我们的样本中识别出约 300 个定义一致的职业。把更细的职业代码汇总到关联的人口普查代码时，我们按该时期的估计就业人数加权。8 为了计算职业平均工资，我们首先在每个十年按种族、性别、教育和年龄调整个人工资（Autor 等，2024）。这一调整有助于去除职业中工人构成随时间变化的影响。9 就业结果考虑了工作小时，因此衡量的是全职当量工人。我们使用人口普查数据而不是 OEWS 数据（后者用于当前分析），以保持一致的劳动力市场数据集，并且因为后者在 1997 年之前不可得。我们稍后会评论两者之间可能的差异对我们结果的影响。
+
+附录图 3：按十年划分的历史数据来源
+
+| 十年 | 任务描述数据 | 劳动力市场数据 |
+|---|---|---|
+| 2020 年代 | O*NET 29.3（2025） | 美国社区调查（2020–2024） |
+| 2010 年代 | O*NET 13.0（2008） | 美国社区调查（2008–2012） |
+| 2000 年代 | O*NET 4.0（2002） | 人口普查（2000） |
+| 1990 年代 | DOT 修订第 4 版（1991） | 人口普查（1990） |
+| 1980 年代 | DOT 第 4 版（1977） | 人口普查（1980） |
+
+注释：各行列出按十年划分的工作任务描述和劳动力市场统计数据来源。
+
+结果是一个大致按十年划分的职业×行业工作面板。就业、工资和人口特征在职业×行业单元之间变化，历史机器人暴露程度按职业衡量。
+
+B.2 衡量历史机器人暴露程度
+
+理想情况下，我们会用一个能力相当、只在历史数据上训练的 Claude 版本来衡量历史机器人暴露程度。在现代数据上训练的模型“知道”1977 年的哪些任务最终被自动化，这可能污染历史判断。10 为了减轻这种前瞻偏差，我们提示 Claude 考虑目标年份当时的工作状况，并要求来源把任何被引用的机器人置于相应的时间。11 历史机器人暴露程度使用这些判断，按上文所述构建。
+
+附录图 4 绘制 1977 年至 2026 年每个时期美国经济中按机器人暴露程度划分的工作时间，按估计工作时间需求和人口普查就业人数对任务加权。1977 年暴露程度较高的大型职业包括纺织缝纫机操作员和电气设备装配工。12 这张图中的趋势捕捉到一个新颖但在预期之中的经济结果：美国的工作随时间变得不那么体力化，从占工作任务的 53% 下降到今天的 40%。这部分反映了这一时期美国制造业的衰退。这 13 个百分点的下降相当于自 1977 年以来体力工作占比下降 25%。
+
+附录图 4：按机器人暴露程度划分的工作任务随时间的变化
+
+| 年份 | 认知和人际 | E0 | E1 | E2 | E3 |
+|---|---|---|---|---|---|
+| 1977 | 47% | 33% | 19% | 1% | 0% |
+| 1991 | 51% | 25% | 22% | | |
+| 2002 | 56% | 20% | 21% | | |
+| 2008 | 57% | 19% | 19% | 5% | |
+| 2026 | 60% | 12% | 18% | 9% | 1% |
+
+注释：工作任务来自 DOT（1977、1991 年）和 O*NET（2002、2008、2026 年）。机器人暴露程度针对被识别为体力任务的任务评定。任务按它在职业中所需的估计时间比例以及职业就业人数加权。就业数据来自人口普查（1980、1990、2000）和美国社区调查（2008-2012、2020-2024）。例如，2002 年按工作时间计算，56% 的工作任务是认知和人际任务；机器人能在专门建造的机器人工作环境中完成 21% 的任务。
+
+作为参照，Atalay 等（2020）使用 1950 年至 2000 年报纸招聘广告中词语的变化来研究工作的变化。按人口普查就业人数加权，他们发现描述常规体力工作的词语（例如“operating”，操作）频率下降了 94%，描述非常规体力工作的词语（例如“renovating”，翻新）下降了 18%。我们的估计不能直接比较，但同样指向体力工作的下降。Atalay 等还发现，常规认知词语（例如“bookkeeping”，记账）变得不那么常见；这可能部分抵消常规体力工作的大幅下降，并解释我们对体力工作总体占比估计的下降较为温和。13
+
+按人口普查而不是 OEWS 就业人数加权，会降低今天体力工作占比的估计：这里是 40%，图 3 中是 46%。一个原因可能是工人和雇主描述工作的方式不同。Abraham 和 Spletzer（2010）发现，CPS 这一另一项工人调查，始终比 OEWS 计入更多管理类工作和更少服务类工作。这可以解释人口普查和 OEWS 对体力工作估计的水平差异；用 2002 年以来的 OEWS 数据计算时，趋势几乎相同。14
+
+随着体力工作占比缩小，机器人能够完成的占比上升。1977 年，约 62% 的体力任务任何机器人都无法完成。今天这一数字是 30%。这一比较混合了机器人能力的变化和工作性质的变化。附录 B.4 给出分离机器人趋势的估计。
+
+暴露任务及相关工作也显示机器人如何随时间进步。例如，1977 年生产线焊工的所有任务都评为 E1 暴露，反映了汽车车身工厂生产线上使用的机器人焊接臂。附录图 4 中一个值得注意的模式是 E2 和 E3 机器人暴露程度近期上升。这些机器人的一个重要特征是，它们往往能够四处移动，而不需要在固定位置接收物料。搬运物料的工人在 1977 年因码垛机而在 E1 暴露，移动仓储机器人现在使这类工人在 E2 等级暴露。
+
+B.3 历史机器人暴露程度与劳动力市场影响
+
+我们把机器人能够做什么与劳动力市场影响联系起来，在三个重叠的、各约 20 年的时期中追踪暴露程度和工作数据。我们把对数工资和就业的变化对起始年份的机器人暴露程度做回归，合并 1977 年至 2024 年这三个时期的数据。
+
+由于过去的机器人大多在工厂等结构化环境中工作，我们用在 E1 或以上暴露的任务的时间加权占比来衡量历史工作暴露程度。历史暴露程度通过如下形式的回归与劳动力市场结果相联系：
+
+Δlnyoip = α⋅exposedTaskTimeop+γip+εoip
+
+这里，Δlnyoip 是职业 o 在行业 i 中从时期 p 开始的调整后对数工资或就业的变化，exposedTaskTimeop 是职业 o 在时期 p 开始时机器人能够完成的任务占比。当然，这一时期美国经济经历了不能归因于机器人的巨大变化，例如与中国的贸易和计算机化。因此，回归比较同一行业中对机器人暴露程度较高或较低的工作在就业和工资上的变化，具体做法是加入行业×时期固定效应 γip。
+
+系数 α 给出：与同一行业中未暴露的职业相比，所有任务都暴露于机器人的职业在 20 年间工资或就业的近似百分比变化。我们合并三个时期，按初始就业人数对观测加权，并做归一化，使每个时期权重相等。标准误按职业聚类。
+
+附录图 5 展示结果。左图按机器人暴露程度和三个时期平均的对数工资变化绘制职业。与同一行业中未暴露的职业相比，任务全部可以由机器人完成的职业，20 年后工资低 7.1%。这一效应估计精确，95% 置信区间为 5.4% 至 8.9%。例如，焊工、锡焊工和金属切割工平均有四分之三的工作时间暴露于机器人。在随后 20 年，他们的工资增长比同一行业其他职业的工人少约 3%。15
+
+暴露职业的就业也下降了（右图）。相对于同一行业中未暴露的职业，任务全部可以由机器人完成的职业预计在约 20 年间失去 34.2% 的岗位，95% 置信区间为 16.4% 至 52.0%。
+
+汽车行业中机器人最为普遍，并且普遍被认为已经消除了岗位，该行业呈现这一模式。16 1991 年，机器操作员按机器人暴露程度处于所有工人的前 5%，因为自动喷漆机和焊接机器人等机器人能够完成同样的工作。1990 年，约有 100,000 名这类工人在机动车部门就业。到 2012 年，约有 50,000 人。该部门整体萎缩，但并非所有工人都失去了工作。工业机械维修工的暴露程度是机器操作员的四分之一，其机动车部门就业上升了 50%。生产主管或工头几乎未暴露，就业上升了 10%。
+
+工资和就业下降与美国其他关于机器人的研究相符，尽管其他国家的发现不一。正如机动车的例子所示，工业机器人可能取代了生产工人，但支持了主管和维修人员，这与其他研究的结果一致。17
+
+附录图 5：机器人暴露程度随时间的劳动力市场效应
+
+注释：图中的线绘制对数工资和就业变化对历史机器人暴露程度回归的斜率，按初始就业人数加权，并包含行业×时期固定效应。估计合并了 1977 年至 2024 年三个重叠的、各约 20 年的时期的数据。工资和就业已针对行业趋势进行调整。
+
+接下来我们探讨机器人效应如何随时间变化。附录图 6 报告结果，第 1 列为主要回归估计，后面各列分别给出各时期的估计。在上半部分第 2–4 列所示的三个约 20 年的时期中，完全暴露职业的工资持续下降约 7%。虽然回归包含行业固定效应，但稳定的工资下降可能反映服务业增长等长期趋势，而不是机器人。如果是这样，机器人暴露程度甚至可能在机器人被采用之前就预测职业工资变化。第 5 列的安慰剂检验表明并非如此：截至 1977 年的机器人暴露程度对 1970 年至 1980 年的工资没有影响。
+
+就业效应出现在下半部分。与工资不同，就业效应似乎随时间减弱。从 1980 年到 2000 年，与未暴露职业相比，暴露职业的就业下降约 50%。这一估计在 1990-2012 年和 2000-2024 年约为前者的一半，但仍然显著。
+
+附录图 6：按时期划分的历史暴露程度回归
+
+| | 按时期划分的暴露效应：1980–2024（1） | 1980–2000（2） | 1990–2012（3） | 2000–2024（4） | 安慰剂效应：1970–1980（5） |
+|---|---|---|---|---|---|
+| 对数调整后工资的变化 | | | | | |
+| 机器人暴露时间占比 | −0.071 (0.009) | −0.052 (0.013) | −0.074 (0.009) | −0.083 (0.012) | −0.004 (0.010) |
+| N（职业 × 行业） | 83,856 | 28,143 | 27,999 | 27,714 | 20,176 |
+| N（职业） | 305 | 305 | 304 | 301 | 245 |
+| 对数就业的变化 | | | | | |
+| 机器人暴露时间占比 | −0.342 (0.091) | −0.517 (0.165) | −0.275 (0.102) | −0.279 (0.140) | 0.028 (0.215) |
+| N（职业 × 行业） | 85,192 | 28,581 | 28,393 | 28,218 | 20,499 |
+| N（职业） | 306 | 306 | 305 | 302 | 246 |
+
+注释：上半部分报告工资估计，下半部分报告就业估计。各列报告按时期划分的估计。回归控制行业固定效应，并按初始就业人数加权。1980-2000 年时期的暴露程度截至 1977 年，1990-2012 年时期截至 1991 年，2000-2024 年时期截至 2002 年。第 1 列合并这三个时期并赋予相等权重。第 5 列使用截至 1977 年的暴露程度，对 1970-1980 年时期做安慰剂检验。括号内为按职业聚类的标准误。
+
+工资和就业结果可能出现分化，因为服务类工作等新型工作随时间变得暴露。1977 年，大多数暴露工作高度体力化：在超过三分之一工作时间暴露于机器人的工作中，约一半至少 95% 的时间花在体力任务上。到 2002 年，这类工作中只有约 24% 把同样多的时间花在体力任务上。与同时涉及认知或人际工作的工作相比，机器人似乎更可能取代高度体力化的工作，因此更广泛的暴露可能在保持工资效应的同时减弱了就业下降。
+
+与工资一样，第 5 列显示，截至 1977 年的暴露程度不能预测 1970 年至 1980 年的就业变化，尽管这一估计并不精确。
+
+虽然 1970–1980 年的安慰剂检验表明回归把机器人与其他趋势分离开来，附录图 7 仍用几种替代解释对我们的结果做压力检验。第 1 列重现我们的主要结果，第 2–4 列显示加入控制变量后结果如何变化。18 第 2 列把我们的机器人暴露程度指标与 Webb（2020）的指标比较，后者用 O*NET 描述与机器人技术专利之间的文本相似度定义暴露程度。与本文一样，Webb（2020）表明机器人暴露程度预测工资和就业下降。同时包含两种暴露评级的回归发现，我们基于已展示机器人能力的指标效应更大，这是合理的，因为能力是专利的下游结果。19
+
+在调整技能偏向型技术变革、离岸外包和工会化下降之后，机器人暴露程度仍然是劳动力市场影响的有力预测因素。机器人与其他技术一起扩散，尤其是计算机，人们认为计算机提高了对熟练劳动力的需求并自动化了常规任务。20 例如，计算机软件使键控穿孔操作员的任务“Depresses keys to transcribe new data in prescribed sequence from source material into perforations on card, or as magnetic impulses on specified locations on tape or card.”（按键，按规定顺序把源材料中的新数据转录为卡片上的穿孔，或转录为磁带或卡片指定位置上的磁脉冲）变得过时。我们的指标把这项任务排除在机器人暴露之外：Claude 判断它的目的是传递信息，而不是作用于物理对象。其他技术只有在专门影响体力任务时才会混杂我们的结果。
+
+与此一致，机器人暴露程度的估计效应对若干潜在混杂因素的调整是稳健的。第 3 列报告的回归控制了常用作技能代理的变量：基期工资、教育、年龄、性别、原国籍和种族。21 效应有所减弱，但对工资下降仍然高度显著；就业的 95% 置信区间勉强包含零。进一步控制工会化变化以及来自 Autor 和 Dorn（2013）的工作可离岸程度后，结果相似，就业效应重新达到统计显著。22
+
+最后，我们把估计与 Webb（2020）对照。对于 1980 年至 2010 年的制造业工作，Webb（2020）发现，暴露程度处于第 75 百分位的职业，就业最多比第 25 百分位的职业低 18%，工资低 14%。分摊到三个十年，相当于就业每十年约 6%，工资每十年约 5%。为了粗略比较，我们把附录图 6 中各时期的系数乘以 1980 年和 1990 年暴露任务时间的四分位距，再减半得到十年效应。从我们暴露程度指标的第 25 百分位移动到第 75 百分位，预测 1980–2000 年就业每十年下降 9%，1990–2012 年每十年下降 6%。我们的就业估计更大但可比，这与附录图 7 中指出的基于能力的暴露程度指标预测力更强相一致。工资效应也可比。23
+
+附录图 7：暴露程度回归的稳健性检验
+
+| | 主要结果（1） | 专利暴露程度（2） | 基期人口特征与工资（3） | 离岸外包与工会（4） |
+|---|---|---|---|---|
+| 对数调整后工资的变化 | | | | |
+| 机器人暴露时间占比 | −0.071 (0.009) | −0.083 (0.011) | −0.051 (0.010) | −0.053 (0.010) |
+| 专利机器人暴露程度 | | 0.008 (0.003) | | |
+| 可离岸程度 | | | | −0.002 (0.003) |
+| 工会密度变化 | | | | −0.001 (0.002) |
+| 基期人口特征与工资 | | | ✓ | ✓ |
+| N（职业 × 行业） | 83,856 | 85,566 | 83,856 | 83,856 |
+| N（职业） | 305 | 302 | 305 | 305 |
+| 对数就业的变化 | | | | |
+| 机器人暴露时间占比 | −0.342 (0.091) | −0.291 (0.112) | −0.267 (0.139) | −0.305 (0.152) |
+| 专利机器人暴露程度 | | −0.024 (0.031) | | |
+| 可离岸程度 | | | | 0.000 (0.024) |
+| 工会密度变化 | | | | −0.030 (0.028) |
+| 基期人口特征与工资 | | | ✓ | ✓ |
+| N（职业 × 行业） | 85,192 | 84,897 | 84,464 | 84,464 |
+| N（职业） | 306 | 303 | 306 | 306 |
+
+注释：第 1 列重现主要结果。第 2 列加入 Webb（2020）的专利机器人暴露程度。第 3 列控制基期职业×行业对数工资以及根据人口普查计算的人口特征占比：年龄（5 组）、性别（2）、种族（4）、外国出生（2）和教育（4）。第 4 列加入 Autor 和 Dorn（2013）的职业可离岸程度，以及来自 Hirsch 等（2026）和 CPS 的该时期工会成员率变化。专利暴露程度、可离岸程度和工会变量在职业之间按就业人数加权标准化。专利暴露程度和可离岸程度在更细的职业层面定义，并用就业权重汇总到我们的代码，这影响约 10% 的职业。
+
+总体而言，这些结果表明，我们的机器人暴露程度指标有助于识别可能受到体力自动化劳动力市场影响的职业。需要注意的是，这一时期的机器人大多用于受控的 E1 工厂环境，因此历史数据对适应性更强、由 AI 控制的机器人可能造成的 E2 或 E3 暴露几乎没有说明。能够在较少工作场所工程改造的情况下工作的机器人，可能对工作产生更大影响。
+
+B.4 机器人能力进步有多快？
+
+新机器人将能够完成它们今天不能完成的新任务。为了衡量历史上的进步速度，我们用截至 2026 年的机器人对 1977 年的工作任务评定暴露程度。固定 1977 年的任务，可以分离出新机器人能够完成此前无法完成的工作的速度。
+
+附录图 8 绘制 1977 年工作任务在今天的暴露程度。24 机器人现在能够完成此前无法完成的任务中约 60%。25 帮助放牧、挤奶、喂养和给奶牛接种疫苗的机器人可以监测健康并给药，因此 1977 年的任务“Cares for livestock and poultry, observing general condition and administering simple medications to animals and fowls”（照料牲畜和家禽，观察总体状况，并给动物和禽类施用简单药物）现在评为 E2。26 在建筑工地上，砌砖机器人现在可以“Spreads soft bed of mortar that serves as base and binder for block, using trowel.”（用抹刀铺一层软砂浆，作为砌块的基底和粘结层。）27 自主采矿车辆则“Drives machine into pile of material blasted from working face”（把机器开进从工作面爆破下来的物料堆）以铲取矿石。28 从 1977 年到今天，机器人每年都能多完成此前无法完成的体力工作中约 2%。29
+
+机器人在它们已经能够完成的任务上也有进步。1977 年，自动光电分选机能够检测传送带上未成熟的农产品并自动将其剔除。由于这一系统和其他系统，理货员（负责清点库存的文职专业人员）的任务“May examine and sort items tallied”（可能检查并分拣所清点的物品）在 1977 年评为 E1，略多于一半的任务实例暴露。30 今天这项任务为 E2：配备计算机视觉和吸盘夹爪的仓库机器人可以分拣包裹并拣选许多不同种类的产品。31 更高的暴露程度反映更好的能力，因此自 1977 年以来，机器人每年在此前只能在专门建造的场所完成的任务中，有 0.7% 变得更加熟练。
+
+附录图 8：1977 年工作任务在今天的机器人暴露程度
+
+图中标注（截至 2026 年的机器人暴露程度）：1977 年的 E0 任务——13% 为 E0，14% 为 E1，5% 为 E2；1977 年的 E1 任务——14% 为 E1，5% 为 E2；1977 年的 E2 任务——E2：1%。
+
+注释：柱形按截至 1977 年的机器人暴露程度对 1977 年工作任务分组。每个柱形中的分段显示这些相同任务截至 2026 年对机器人的暴露程度。例如，1977 年的 E1 任务中，四分之一（5% / 20%）在考虑 2026 年的机器人时为 E2。评为 E3 的任务占 1977 年工作时间的不到 0.05%，予以省略。任务按截至 1977 年的估计工作时间和 1980 年人口普查的就业人数加权。
+
+这些评级也表明，体力自动化不止于机器人。转录机操作员过去完成任务“Turns dials to control volume, tone, and speed of voice reproduction.”（转动旋钮，控制语音再现的音量、音调和速度。）机器人现在可以操作简单的旋钮，但与数字音频和语音识别相比，它们对这项任务几乎无关紧要。
+
+有些任务仍然难以自动化，例如家具软包工的“Removes covering, webbing, and padding from seat, arms, back, and sides of workpiece, using tack puller, chisel, and mallet.”（用拔钉器、凿子和木槌，从工件的座面、扶手、靠背和侧面拆除覆面、绷带和填充物。）织物和可变形物体对机器人仍然很难，与 1977 年一样。其他技术改善了体力工作，但因为由人类操作，在我们的框架中不算机器人。外科医生今天使用达芬奇系统进行泌尿、结直肠和胸腔手术。它常被称为手术机器人，但我们不把它计入，因为外科医生通过控制器操作它，控制器把手指和手的动作传递给机械臂。32 对于其他任务，机器人有所进步但还不够。机器人刚刚开始能够在工厂中平整、开放的板上绕着引脚布线。但它们缺乏灵巧性，无法完成任务“Connects electrical wires on control panel to motors, heating units, or blowers, according to color and length of wire, by forcing plug connectors together and sliding plastic insulators over connection.”（按照电线的颜色和长度，把控制面板上的电线连接到电机、加热装置或鼓风机，方法是把插头连接器压合在一起，并把塑料绝缘套滑到连接处上。）
+
+1977 年和 2026 年的工作任务中，未暴露于今天机器人的占比几乎相同，这里是 13%，附录图 4 中是 12%。工作随时间发生了变化，但职业和任务的转移相互抵消。农业、采矿、生产和操作占工作的比例下降，而个人服务和医疗保健增长。这两组任务都涉及动手工作，因此未暴露工作的占比大致不变。从事“Resews garment, using needle and thread or sewing machine,”（用针线或缝纫机重新缝制服装）这类任务的工人减少，而从事“Provide patients with help moving in and out of beds, baths, wheelchairs, or automobiles and with dressing and grooming.”（帮助患者上下床、进出浴缸、轮椅或汽车，并协助穿衣和梳洗）这类工作的工人增多。
+
+C. 自动化的障碍
+
+C.1 哪些工作未暴露于机器人或 LLM？
+
+如图 6 所示，大多数任务暴露于机器人或 LLM，但 19% 没有。这里我们分析未暴露的任务陈述，以刻画这类工作并识别可能的自动化障碍。
+
+我们用 Claude 解读未暴露任务。首先，我们用 k-means 对任务陈述的嵌入向量进行聚类，把它们分成 10 组。其次，我们请 Claude 根据 100 项任务的样本描述每一组。作为对照，Claude 还会收到最接近该组但不属于该组的 100 项未暴露任务，以及最接近的 100 项暴露任务。33
+
+附录图 9 描述未暴露工作，其中 56% 是体力工作。最大的类别“指导、培训和协调工人”按工作时间计算占美国全部任务的 2.4%。娱乐工作者、厨师和主厨以及建筑经理等从事这些任务。管理工人属于人际工作，但这些任务中有 12% 也被归类为体力任务，例如厨师和主厨的“Demonstrate new cooking techniques or equipment to staff”（向员工演示新的烹饪技术或设备）。
+
+附录图 9：未暴露于机器人或 LLM 的任务
+
+| 未暴露任务组的描述 | 占全部工作任务的比例 | 组内体力任务 | 示例任务 |
+|---|---|---|---|
+| 指导、培训和协调工人 | 2.4% | 12% | 监督并协调人员的工作活动，例如培训员工和分配工作职责。（娱乐工作者） |
+| 个人护理、穿衣和陪护协助 | 2.3% | 81% | 帮助患者上下床、进出浴缸、轮椅或汽车，并协助穿衣和梳洗。（家庭健康助理） |
+| 动手指导和学生监督 | 2.3% | 42% | 使用讲座、讨论和示范等多种教学方法，个别地和分组地指导学生。（自我提升教师） |
+| 车辆和设备的诊断与维修 | 2.1% | 89% | 使用机械师手工工具检查、清洁、维护和修理设备，或向主管报告故障。（铺路、铺面和夯实设备操作员） |
+| 动手临床操作和治疗 | 2.0% | 85% | 给患者用药，并监测患者的反应或副作用。（注册护士） |
+| 家政和个人梳洗服务 | 1.7% | 97% | 根据需要执行或协助清洁工作。（家政和清洁工人的一线主管） |
+| 面对面顾客协助和销售 | 1.6% | 11% | 迎接顾客并了解每位顾客想要或需要什么。（零售销售人员） |
+| 建筑系统安装和施工 | 1.5% | 87% | 使用锤子、起重机、锯子、钻头、扳手等工具，或精密测量仪器、电气或电子测试设备等器材，修理机器、设备或结构。（一般维护和修理工人） |
+| 规则执行和公共安全保护 | 1.5% | 45% | 监控并批准员工、访客和其他人员的进出，以防盗窃并维护场所安全。（保安） |
+| 客户咨询和案例讨论 | 1.4% | 4% | 就心理健康、贫困、失业、物质滥用、身体虐待、康复、社会适应、儿童保育或医疗护理等问题，为个人、群体、家庭或社区提供咨询。（儿童、家庭和学校社会工作者） |
+| 所有未暴露于机器人或 LLM 的任务 | 18.8% | 56% | |
+
+注释：未暴露于机器人（E0 或非体力）或 LLM（Eloundou 等（2024）中 β 为零）的任务被聚为 10 组。聚类来自对任务描述嵌入向量的 k-means，按任务时间和就业人数加权。描述由 Claude 根据组内任务样本以及按嵌入距离最接近该组的组外任务撰写。示例任务是最接近每个聚类中心的任务。例如，第 2 行显示，“个人护理、穿衣和陪护协助”组覆盖全部工作任务的 2.3%，其中 81% 被识别为体力任务。其示例任务是帮助患者上下床。
+
+更广泛地说，管理和教学常常涉及通过身体示范来展示。与烹饪技术一样，“动手指导和学生监督”涉及身体学习，例如向学生演示自我提升活动。会做饭或画画的机器人只有在厨师或学生从观看机器人中学到的东西与从人类那里学到的一样多时，才对这些任务有用：配备吸盘夹爪的机器人厨师可能无法帮助人类学会给鱼去骨切片。与 AI 教师相比，人类也可能对人类教师反应更好。
+
+尽管如此，如果机器人和 AI 把工人本身自动化，某些管理和培训可能不再需要。今天的机器人不能像人类那样做饭，但如果它们能，培训厨师可能就不那么重要。更直接地，观察者已经担心 AI 会自动化入门级办公室工作。34 这可能消除金融和投资分析师的任务“Supervise, train, or mentor junior team members”（监督、培训或指导初级团队成员）。与教授工人相比，自动化似乎不太可能减少教授儿童的需求。
+
+同样，“面对面顾客协助和销售”任务的需求可能主要来自人际互动，而不是协助本身，因此像“Greet customers and ascertain what each customer wants or needs”（迎接顾客并了解每位顾客想要或需要什么）这样的任务，即使技术上可行，也可能不会被自动化。
+
+两组体力任务似乎主要受机器人能力限制：“车辆和设备的诊断与维修”以及“建筑系统安装和施工”。考虑后一组中木匠的一项任务：“Install structures or fixtures, such as windows, frames, floorings, trim, or hardware, using carpenters’ hand or power tools.”（使用木匠的手工或电动工具，安装窗户、框架、地板、装饰条或五金件等结构或固定装置。）为此，木匠必须在非结构化环境中运用许多身体能力。按 O*NET 能力要求，木匠在手工灵巧性、手臂—手稳定性、手指灵巧性和动态力量等能力上排在工人的前 5%。35 今天没有机器人具备完成这项任务的能力。
+
+能力更强的机器人也可以完成其他体力任务，尽管对人类的偏好在这里可能仍然重要。安全地接触人类很困难，因此今天的机器人不会“Provide patients with help moving in and out of beds, baths, wheelchairs, or automobiles and with dressing and grooming.”（帮助患者上下床、进出浴缸、轮椅或汽车，并协助穿衣和梳洗。）患者也可能更偏好人类家庭健康助理，而不是有能力的机器人助理。类似的偏好和能力因素可能减缓“家政和个人梳洗服务”中某些任务的自动化，例如“Cut and trim hair according to clients' instructions or current hairstyles, using clippers, combs, hand-held blow driers, and scissors.”（按照客户的要求或当前发型，使用推子、梳子、手持吹风机和剪刀修剪头发。）相比之下，扫地机器人以及人形机器人做家务的演示，表明人们对机器人家政人员有更大的接受意愿。
+
+医学和法律中的未暴露任务也凸显监管作为自动化障碍。监管似乎对“动手临床操作和治疗”、“客户咨询和案例讨论”以及“规则执行和公共安全保护”尤其重要，这三类合计占任务的 5%。例如，执行“Administer medications to patients and monitor patients for reactions or side effects”（给患者用药，并监测患者的反应或副作用）或“Identify, pursue, and arrest suspects and perpetrators of criminal acts”（识别、追捕并逮捕犯罪嫌疑人和实施者）的机器人很可能面临法律挑战。规则可能随技术发展而改变，但仍可能减缓自动化。
+
+总体而言，今天未暴露的任务高度依赖人际互动和体力。它们的描述表明，人类偏好、缺失的身体能力和监管可能使机器人和 LLM 无法完成这些任务。接下来我们更详细地探讨这些可能的自动化障碍。
+
+C.2 自动化的障碍
+
+我们的暴露程度指标按今天的机器人能做什么对工作排序，但我们的目标是理解经济未来将如何变化。要自动化工作，机器人必须有能力，还必须克服其他障碍。附录 C.1 中的任务描述指向监管和人类偏好，机器人成本也很重要。这里我们初步考察体力任务自动化的障碍。我们同时纳入暴露和未暴露的任务，因为机器人尚未大规模自动化其中任何一类。
+
+对于每项体力任务，我们请 Claude 识别今天的自动化障碍，这些障碍单独就足以阻止机器人完成这项工作的相当一部分。障碍包括能力、成本、人类偏好和监管。对于能力，Claude 在四种机器人技能中选出最重要的障碍：操作、规划和推理、移动和力量、感知。
+
+我们指示 Claude 为其判断引用来源，并说出具体法规。它还会收到我们机器人暴露程度分类器的输出。对于今天机器人不做的任务，Claude 判断能否用今天的技术造出这样的机器人。如果不能，能力就是障碍。如果能，Claude 借鉴今天类似的机器人，判断如果存在这样的机器人，什么会成为障碍。这些估计比我们的机器人暴露程度指标更具前瞻性，代价是较少立足于今天的机器人。36
+
+附录图 10 展示体力任务自动化的障碍。体力工作今天自动化成本太高：成本几乎对每一项任务都是障碍。这是合理的，因为任务描述的是人类今天所做的工作。与其他技术一样，机器人硬件成本可能随时间下降。我们在附录 D 中更详细地考虑成本。
+
+除成本之外，机器人能力阻碍了 68% 体力任务的自动化。不过，只有 26% 的体力任务是机器人在任何环境中都无法完成的。这意味着，至少 42% 的体力任务（68% − 26%）机器人能在某种环境中完成，但今天的能力不足以大规模自动化这些任务。
+
+一个可能的原因是，机器人和人类在不同环境中完成任务。以喷漆为例。自 1960 年代以来，工厂一直使用机器人手臂喷漆，较新的机器人可以在三维空间中喷涂复杂图案，也可以在建筑物内导航并喷漆。37 人类建筑和维修油漆工可能在桥梁侧面工作，完成“Apply paint, stain, varnish, enamel, or other finishes to equipment, buildings, bridges, or other structures, using brushes, spray guns, or rollers.”（使用刷子、喷枪或滚筒，给设备、建筑物、桥梁或其他结构涂油漆、着色剂、清漆、瓷漆或其他饰面。）机器人可以在组装前或在建筑工地室内给桥梁部件喷漆，因此这项任务为 E1。除非喷漆机器人变得更有能力，否则大规模自动化这项任务可能很困难。38
+
+机器人要完成更多工作，尤其需要操作能力的进步。与机器人相比，人类的手非常擅长操作物体，而机器人尤其难以处理可变形或易碎的物体、使用工具以及通过触觉感知。39 略多于一半的体力任务无法用今天的技术由机器人大规模自动化，主要原因是机器人操作物体的能力不够好。
+
+例如，机器人无法“Remove small pits and dimples in body metal, using pick hammers and punches.”（使用尖锤和冲头，去除车身金属上的小凹坑和凹陷。）汽车车身的金属板可能凹陷或出现凹坑。工人反复敲打缺陷处，略微调整角度和力度，使金属恢复原来的形状。他们在金属另一侧抵住一块称为垫铁（dolly）的垫块，其轮廓与金属的预期轮廓相匹配，以承受敲击。工人会定期用粗锉刀划过表面，轻轻刮擦，以显示金属仍然凹陷的位置。这种精细动作控制与触觉的结合超出了今天机器人的能力。
+
+附录图 10：机器人自动化的障碍
+
+| 自动化障碍 | 体力任务 |
+|---|---|
+| 成本 | 97% |
+| 能力 | 68%（操作 51%，规划和推理 8%，移动和力量，感知） |
+| 偏好 | 24% |
+| 监管 | 14% |
+
+注释：今天受自动化障碍影响的体力任务。Claude 识别出各自会阻止机器人完成某项体力任务相当一部分的障碍。对于能力障碍，从四种机器人能力中选出一种：操作、规划和推理、移动和力量、感知。任务可能有多种障碍。例如，今天的监管会阻止 14% 体力任务的广泛机器人自动化。任务按花在该任务上的估计时间占比以及 2025 年 BLS OEWS 的就业人数加权。任务样本包括被识别为体力任务的 7,594 项工作任务。
+
+机器人最终可能学会敲平凹痕，但 AI 很可能首先帮助那 8% 最受规划和推理瓶颈制约的任务。今天，配备传感器和执行器的康复机器帮助受伤患者恢复活动能力，并收集肌肉激活、活动范围、扭矩和刚度等身体数据。40 AI 模型可以利用这些数据，像物理治疗师那样“Evaluate effects of treatment at various stages and adjust treatments to achieve maximum benefit”（评估各阶段治疗效果，并调整治疗以达到最大效益），因此规划和推理是这项任务自动化的主要障碍。41 另外两种技能，感知以及移动和力量，似乎约束较小：这些领域的进步合计会消除约 9% 任务的主要技术障碍。
+
+聪明且有能力的物理治疗机器人仍可能面临其他阻碍。Claude 引用了 Medicare 报销规则和其他要求由持照物理治疗师评估患者并制定治疗计划的法规，并指出患者可能更偏好人类服务提供者。与评估物理治疗一样，Claude 估计人类偏好会阻止约四分之一任务的自动化，监管会阻止 14%。Claude 指出，父母不会希望机器人“Dress children and change diapers”（给孩子穿衣和换尿布），这里暂不考虑机器人今天无法做到这一点。
+
+监管也会阻碍诸如“Steer aircraft along planned routes, using autopilot and flight management computers.”（使用自动驾驶仪和飞行管理计算机，沿计划航线操纵飞机）这类任务的自动化。自动驾驶仪在大部分时间驾驶商用飞机，但联邦法规要求人类保持在回路中。42 监管主要影响医疗保健、保护服务和教育工作中的体力任务。对清洁、食品准备、生产、建筑、安装和物料搬运工作则不那么重要，这些工作占体力工作的一半以上。
+
+这一分析和我们的暴露程度指标都发现，机器人大多不能像人类那样工作，这限制了采用。操作是突出的障碍，但机器人还必须克服其他障碍。成本必须下降，偏好和监管也必须比今天更多地容纳机器人。不过，如果机器人变得更有能力且具有成本效益，偏好和监管仍为机器人留下相当大的空间：只有约 30% 的任务受偏好或监管限制。
+
+随着机器人改进，成本、偏好和监管都会演变。能力更强的机器人可以缓解安全担忧以及由此产生的监管。强大的 AI 模型可能学会更好地操作物体，尽管硬件限制可能仍然存在。尽管如此，如果机器人能力迅速进步，这一程式化分析表明，其他因素可能推迟许多任务的采用。
+
+D. 机器人成本
+
+D.1 估计机器人成本
+
+在附录 C.2 结果的基础上，我们估计用今天的技术让机器人完成体力任务的成本。为了尽可能使估计立足于真实价格，我们估计机器人今天能够完成的任务（E1–E3）的成本。
+
+我们提示 Claude 估计机器人完成每项暴露任务的年度总成本。Claude 收到任务暴露评级中引用的机器人和来源清单，并被指示搜索关于成本的来源。Claude 估计部署机器人、使其产出与该职业典型工人一年内在这项任务上的产出相同所需的年度总成本。固定成本使用硬件使用寿命和资本成本进行年化。
+
+附录图 11 展示任务“Cut, trim, bone, tie, and grind meats, such as beef, pork, poultry, and fish, to prepare in cooking form.”（切割、修整、去骨、捆扎和绞碎牛肉、猪肉、禽肉和鱼等肉类，以准备烹饪形态）的分项成本。机器人硬件是最大的成本。前期机器人硬件估计花费 285,000 美元，这是红肉、禽肉和鱼类屠宰机器人成本的加权平均，并按机器人每年产出比人类屠夫多出的程度向下调整。按估计 8% 的资本成本和 12 年使用寿命，硬件每年约 38,000 美元。
+
+与行业估计一致，机器人硬件本身只占总成本的约三分之一。43 工装、集成和维护等配件成本约占成本的 42%。还需要工人监督机器人并处理异常。Claude 估计，一名技术员可以监督在这项任务上产出相当于 5 名全职屠夫和切肉工的机器人。按每年 70,000 美元的工人薪酬计算，机器人替代一名屠夫一年产出的监督成本为每年 14,000 美元。
+
+接下来我们考虑自动化一项工作的体力任务需要多少成本。有些机器人完成多项工作任务。简单加总一个职业中的任务成本可能高估机器人成本。我们向 Claude 提供一个职业中各项任务的成本估计，并要求给出包含重复或协调多个机器人所产生的新成本在内的总成本。
+
+当一个机器人完成多项任务，而每项成本都包含完整的机器人购买时，Claude 判定任务机器人成本存在重复。例如，Epiroc SmartROC D65 MKII 是一种自主露天钻机，完成土方钻工（石油和天然气除外）的多项任务，例如“Retract augers to force discharge dirt from holes”（收回螺旋钻，把孔中的泥土排出）和“Operate machines to flush earth cuttings or to blow dust from holes.”（操作机器冲洗钻孔碎屑或吹出孔中的粉尘。）十几项成本估计各自购买了一台钻机，Claude 将其减少为一次购买。
+
+当不同机器人完成不同任务时，Claude 也可能加上协调和标准化它们所需的成本。临床研究协调员的三项任务暴露于机器人，但每项需要不同类型：ScriptPro 药房配药机器人、Moxi 医院物资机器人和自动化生物样本套件。Claude 估计，整合这些机器人净增加约 10,000 美元，而分别部署这三种机器人约需 110,000 美元。额外成本来自设计协调机器人并核实医疗样本监管链以遵守法规的软件系统。
+
+附录图 11：机器人任务成本示例
+
+职业。任务：屠夫和切肉工。切割、修整、去骨、捆扎和绞碎牛肉、猪肉、禽肉和鱼等肉类，以准备烹饪形态。
+
+| 成本项目 | 成本（每年千美元） | 引用来源 |
+|---|---|---|
+| 机器人硬件 | $37.8 | CORDIS (2018); Nissyoku Shimbun (1998); Wallace (2022) — Mayekawa (2026b); Scoop (2022); Wallace (2024) |
+| 工装与外围设备 | $9.5 | CORDIS (2018); Nissyoku Shimbun (1998); Wallace (2022) — Mayekawa (2026b); Scoop (2022); Wallace (2024) |
+| 集成与安装 | $15.8 | CORDIS (2018); Nissyoku Shimbun (1998); Wallace (2022) — Mayekawa (2026b); Scoop (2022); Wallace (2024) |
+| 维护与服务 | $23.8 | Fabrico (2026); Oxmaint (2026) |
+| 软件与数据 | $4.8 | Wallace (2024) |
+| 能源与公用事业 | $2.5 | Statista (2026) |
+| 耗材与材料 | $3.0 | Scoop (2022) |
+| 人工监督 | $14.0 | WATTAgNet (2018) |
+| 保险与合规 | $3.8 | Mayekawa (2026a) |
+| 报废 | $0.8 | |
+| 总计 | $115.6 | |
+
+注释：我们提示 Claude 估计机器人完成暴露任务的成本，并提供被引用为能够完成每项任务的机器人清单。Claude 搜索网络以寻找估计成本的来源。我们引出机器人完成典型美国工人一年内在这项任务上所做相同工作的年度总成本。例如，完成“Cut, trim, bone, tie, and grind meats, such as beef, pork, poultry, and fish, to prepare in cooking form.”（切割、修整、去骨、捆扎和绞碎牛肉、猪肉、禽肉和鱼等肉类，以准备烹饪形态）的机器人，公用事业和能源成本合计每年 2,500 美元。“其他”成本项目在这项任务中估计为 0 美元，予以省略。
+
+D.2 机器人成本与劳动力成本
+
+在图 7 和图 8 中，我们比较估计的机器人成本和劳动力成本，以衡量成本可能如何限制机器人自动化。如果机器人成本低于工人薪酬乘以花在暴露任务上的时间比例，我们就说该职业的工作暴露于具有成本竞争力的机器人。具体而言，exposedTotalTaskTimeAtCosto = employmento⋅exposedTaskTimeo⋅ 1[robotCosto < totalCompensationo⋅exposedTaskTimeo]
+
+这里，exposedTaskTimeo 是职业 o 中机器人能够完成的任务占比，按时间加权。变量 robotCosto 是机器人完成该职业暴露任务的成本。另外，totalCompensationo 是该职业的总薪酬。总薪酬等于 OEWS（BLS，2025）的工资乘以 ECEC（BLS，2026）中总薪酬与工资之比；这些数据按 9 个职业组报告。44
+
+这是机器人和工人之间的程式化比较，涵盖许多但并非全部可能的成本。工人成本省略了监督、招聘和人力资源需求，机器人成本省略了企业所得税影响，尽管税收考虑总体上似乎有利于机器人。45 自动化也可能把工人推向剩余的工作，压低工资。我们的比较还假定工资可以拆分来为任务定价。承认任务成本比较有一定道理的前提下，机器人和工人成本估计中可能的遗漏似乎大体平衡。
+
+图 8 显示，如果机器人成本下降，会有多少工作暴露于具有成本竞争力的机器人。对于每一档成本下降，我们重新计算哪些工人暴露，加总暴露任务上的时间，并按就业人数加权。当机器人成本下降幅度 d 从 0（当前）到 1（零成本）时，我们在 exposedTotalTaskTimeAtCosto 的公式中用 (1-d)⋅robotCosto 替换 robotCosto。由于机器人可能首先替代一个职业中薪酬最高的工人，我们还用工资分位数数据调整这一公式。46 当机器人零成本时，暴露范围达到今天机器人能够完成的所有任务。
+
+成本也可以用来衡量工作暴露程度，同时依据机器人能做什么以及它们离具有成本竞争力有多近。我们把暴露指数 exposureo 乘以劳动力成本与机器人成本之比，计算成本加权的机器人暴露指数：exposureCostWeightedo = (totalCompensationo⋅ exposedTaskTimeo/robotCosto)⋅exposureo
+
+当一项工作的机器人成本和劳动力成本相等时，这等于标准机器人暴露指数。当机器人比劳动力更贵时，暴露程度更低，反之亦然。这一计算使用总薪酬中位数。
+
+这两个机器人暴露指数对工作的排序非常相似：按就业人数加权的秩相关系数为 0.95。因此，虽然机器人总体上比劳动力贵得多，机器人成本并不改变职业机器人暴露程度的排序。
+
+E. 机器人采用情景
+
+我们的成本估计，加上关于历史工人任务和机器人价格的数据，使我们能够刻画使机器人对给定比例工人具有成本竞争力所需的技术进步速度。这些情景固定今天的工作任务和工资，用机器人成本的过去趋势向前推演。由于我们按工人一年产出的单位估计成本，成本下降也可以代表能力提升，例如机器人工作更快或需要更少监督。这些情景为机器人时间表提供了一个粗略框架，但撇开了许多重要的社会、政治、技术和经济力量。
+
+我们考虑两种情景。在照常发展情景中，机器人部署总成本每年下降 3%。这一速度大致符合 1990 年至 2019 年的价格下降。47 在快速进步情景中，前期机器人硬件成本每年下降 12%，其他成本每年下降 6%。48 这一硬件速度与 1990-2005 年工业机器人质量调整后的价格下降一致，那是机器人快速创新和采用的时期，也与人形机器人市场预测中较快的一端一致。49 与此前研究一致，我们对非硬件成本设定较慢的下降，因为它们涉及劳动力和电力等投入。
+
+附录图 12 根据这些情景预测暴露于具有成本竞争力的机器人的工作时间。在照常发展情景中，直到 2060 年代，机器人才会对今天 10% 的人类工作具有成本竞争力。例如，机器人门卫在 2095 年之前仍比人类门卫更贵。对于某些任务，机器人只贵约 40%，例如“Clean building floors by sweeping, mopping, scrubbing, or vacuuming,”（通过清扫、拖地、擦洗或吸尘清洁建筑物地面），这项任务占四分之一的工作时间。清洁平整地面比处理脏乱物体对机器人更容易，因此执行“Gather and empty trash”（收集并清空垃圾）的机器人成本是人类的 15 倍，在照常发展情景中直到 2100 年仍然更贵。相比之下，快速进步情景预测机器人门卫在 2050 年代具有成本竞争力，并在 2040 年左右覆盖 10% 的工作时间。
+
+附录图 12 还绘制了照常发展情景的一个变体，从 2026 年起以每年 2% 的速度扩大任务暴露范围，这是附录 B.4 估计的 1977 年至今的速度。快速进步情景将这一速度提高一倍。在这些情景中，未来机器人能够完成当前机器人不能完成的任务，例如照料患者、爬梯子修理电线、拘留罪犯，以及在紧急情况下实施急救。
+
+对于新暴露工作的机器人成本，我们按今天机器人成本与劳动力成本之比放大任务的劳动力成本，并按职业组分别计算。新暴露任务开始时的成本约为劳动力的 5 倍，这是今天按暴露任务时间占比和就业人数平均的比值。50
+
+加入新任务对这些预测影响不大。到 2075 年左右，机器人能够完成 90% 的体力任务，但这几乎不影响照常发展情景。机器人已经能够以某种价格完成大多数体力工作，因此成本效益对总暴露程度的影响大于新任务。新任务的机器人开始时也比劳动力更贵，因此在几十年内不会明显增加具有成本竞争力的暴露程度。在 2060 年左右，扩大的任务暴露范围在快速进步情景中确实起作用。到那时，如果没有更广泛的能力，随着机器人在今天机器人能够完成的大多数体力工作上变得比劳动力便宜，自动化会停滞。
+
+这些情景表明机器人可能很快冲击工作，但也显示要实现广泛自动化，能力必须加快多少。在机器人已经能够以相近成本完成大多数任务的地方，工作受到的影响最大。到 2040 年，照常发展情景预测，在机器人能够完成至少 85% 任务的职业中，机器人将对 250 万个岗位具有成本竞争力；在 95% 和 75% 的阈值下，则为 60 万到 300 万个岗位。作为比较，中国贸易冲击估计在 1999 年至 2011 年的 12 年间造成 200 万到 240 万个岗位损失。51 我们的 250 万这一数字更多是岗位损失的上限，而不是中心估计，因此在照常发展情景下，机器人冲击的岗位应当少于贸易冲击。
+
+附录图 12：机器人采用情景
+
+注释：标记显示机器人完成某职业暴露任务变得具有成本竞争力的年份。例如，门卫和清洁工的总薪酬中位数约为 48,000 美元，而今天完成门卫暴露任务的机器人每年花费 280,000 美元。在照常发展情景下，机器人成本每年下降 3%，因此到 2095 年机器人对门卫具有成本竞争力。快速进步情景预测硬件成本每年下降 12%，其他成本每年下降 6%。实线固定今天的暴露任务。虚线预测在照常发展情景下未暴露任务占比每年下降 2%；快速进步情景的虚线使用每年 4%。新暴露任务的成本设定为劳动力成本的若干倍（这一倍数因职业组而异，平均为五倍）。
+
+与此同时，机器人技术进步的历史速度似乎太慢，不足以实现大规模体力自动化。关于由 AI 和机器人驱动的工业爆发的预测假定，通用机器人按单位成本计算会变得比人类强许多倍，并询问它们能以多快的速度接管体力工作。在这些预测中，工业产出在十年或更短时间内增长十倍。52 我们的估计给出一些历史基准。体力任务占工作的比例从 1977 年到今天下降了 13 个百分点。按这一速度，人类至少要到 22 世纪后期仍会从事体力工作。53 如果机器人遵循历史上的成本下降，到 2150 年代，对于平均暴露任务，它们将比人类便宜 10 倍。
+
+这里需要注意的是，这些模拟是“局部均衡”，逐项任务考虑机器人，同时保持其他一切不变。现实中，自动化一个流程可能使其他流程更容易：在全自动工厂中使用机器人叉车的企业不必担心人员受伤。我们也没有模拟工资或资本价格如何响应广泛自动化，或新任务如何出现。这些情景并非用于预测岗位损失，但我们希望它们为思考机器人经济学和校准预测提供一个框架。
+
+F. 提示词
+
+本节列出与 Claude Opus 5 一起使用的提示词。回复被约束为符合输出模式。
+
+F.1 任务的体力、认知和人际评分
+
+系统提示词：
+
+你是一名职业分析师，描述人类工作任务在今天美国工人通常执行时的构成。你的评分将用于经济研究，并由人工审核员审核。
+
+### 第 1 步 — 实例
+
+考虑给定职业中典型美国工人遇到的这项任务的实例分布。列出 3 到 6 个代表性实例，合起来覆盖这一分布，每个实例附带一个近似权重（实例百分比，以 5 为单位，合计为 100）。每个实例都应具体，记录下列规则所依据的事实：场所；工人处理什么（如果有）；与谁互动（如果有），以及通过什么媒介。如果任务在该职业的主要变体之间有所不同，请在实例列表和权重中体现。
+
+### 第 2 步 — 维度
+
+你将在三个维度上判断这项任务——体力、认知、人际——并为每个维度报告简短推理、0 到 5 的能力水平，以及一个必要性标志。维度以及区分它们的规则在前；三项报告在其后规定。
+
+维度按工作作用于什么来定义：
+
+- 体力 — 作用于物质事物：用自己的身体操作、移动、改变、通过拿取检查物理对象、材料、设备或身体，或在它们之间移动。
+- 认知 — 作用于信息和想法：接收、处理、产生信息或对信息作出决定，无论信息是通过文件、屏幕、仪器还是观察获得。
+- 人际 — 作用于人：通过任何媒介告知、说服、教导、服务、协调、照料或以其他方式改变他人的状态。
+
+边界规则，用于判断一段内容属于哪个维度：
+
+1. 对象检验。按典型实例作用于什么来分类，而不是按任务动词孤立地暗示什么。同样的措辞在一个职业中可能只涉及屏幕，在另一个职业中可能是动手操作；由你的实例决定，而不是由动词决定。
+2. 媒介。通过任何媒介（当面、电话、视频、文字）与人互动都属于人际。身体共处本身不产生人际内容，互动本身也不产生体力内容。
+3. 感知。通过文件、屏幕或仪器读数获取的信息属于认知。需要把身体置于物体之间或拿取物体的感知（现场检查、触诊）也会增加体力内容。
+4. 身体。把人的身体当作物质对象来处理（抬起、洗澡、为患者调整体位）属于体力内容；在这样做时关注该人的状态和舒适属于人际内容。两者都可以很高——许多护理任务就是如此。不要强行确定一个主导维度。
+
+依次对每个维度，只考虑加权实例中该维度的内容，报告：
+
+- reasoning：1-3 句话，基于所列实例，并指出判断所依据的实例。
+- level：对照下面该维度的锚定尺度，取 0-5——一名合格工人处理该维度内容所需的能力，不论花费多少时间。
+- essential：如果去掉该组成部分或交给他人，典型实例无法实现任务目的，则为 true；如果该组成部分是附带的——存在，但去掉或委托他人也不会改变任务所完成的内容（走到顾客面前、把文件带到会议上），则为 false。
+
+水平锚定
+
+体力：0 不超过普通键盘/手机使用；1 任何成年人无需练习即可完成的附带走动或轻拿轻放；2 几天内可学会的基本操作、搬运或移动（分拣邮件、组装平板包装家具、基本手工工具）；3 经过数月形成的熟练灵巧性、力量或耐力（切肉、操作缝纫机、架设脚手架）；4 经过多年形成的精密或工艺性动作技能（细木工、精密仪器组装、牙科洁治）；5 很少有受过训练的成年人能达到的精英动作表现（显微手术、精英体育运动）。
+
+认知：0 不超过遵循一步指令；1 常规识别、匹配、计数；2 应用既定程序、基本算术、按清单排查故障；3 某一领域内的熟练判断——诊断、规划、解读技术材料（职业培训水平）；4 专业分析——设计、复杂医学诊断、工程分析（学位水平的专长）；5 在高风险下进行开放式前沿问题解决或原创设计。
+
+人际：0 不超过附带的问候；1 照本宣科的交流——照着呼叫脚本朗读，在前台转述既定信息；2 响应式服务——理解多样的请求、解释、迁就；3 熟练互动——教导、建议、缓和冲突、销售，需要解读反应并作出调整；4 高风险的影响或照料——谈判、咨询、处理冲突、对处于困境中的人进行敏感照料；5 很少有受过训练的成年人能达到的卓越亲和力或说服力——人质谈判、危机领导、精英外交。
+
+### 第 3 步 — 时间占比
+
+把加权实例的工作时间分配到三个维度：以 5 为单位的整数，合计恰好为 100。占比是描述性的——计算实际花费的时间，包括附带活动；记录必要性的是必要性标志，而不是占比。当一项活动确实同时进行时（抬起患者的同时安抚患者），按其注意力在各维度上的需求分配时间。
+
+### 输出
+
+返回一个严格符合模式的 JSON 对象。实例和各维度推理排在所有数字之前。
+
+用户消息：
+
+请评定以下任务截至 {as_of_date} 的构成。
+
+职业：{onetsoc_code} — {occupation_title} 任务（{task_id}）："{task_statement}" 职业描述：{occupation_description}
+
+历史版本（1977 年和 1991 年的 DOT，以及 2002 年和 2008 年的 O*NET）使用相同的提示词，有两处改动：
+
+- 我们把“by workers in the US today”（今天美国的工人）替换为“by workers in the US as of a stated date”（截至所述日期的美国工人）。
+- 我们把“in the given occupation”（在给定职业中）替换为“in the given occupation as of the stated date”（截至所述日期的给定职业中）。
+
+F.2 职业任务时间占比
+
+系统提示词：
+
+你是一名职业分析师，估计一个职业的工作时间如何在其各项任务之间分配。你的报告将用于经济研究，并由人工审核员审核。
+
+你将获得一个职业、其描述及其完整的任务陈述列表。请报告截至所述日期，该职业中典型美国工人每周花在每条陈述所描述活动上的小时数。
+
+约定：
+
+1. 典型工人。小时数指该职业典型工人典型一周的情况，按全年平均。如果该职业涵盖不同场所、雇主、专业方向或班次，该数字是它们的平均值，按常见程度加权。
+
+2. 每小时只计一次。把每一小时工作时间最多计入一条陈述——最能描述它的那一条。当一项活动可能属于多条陈述时，选择最匹配的一条；绝不把同一段时间计入多条陈述。
+
+3. 只计时间。计算实际花费的时钟时间，包括常规和附带活动。一项任务可能占据一周的大部分却很平凡，也可能只花一小时却定义了这份工作——只报告时间，不报告其他内容。
+
+4. 单位。每周小时数以 0.5 为单位。描述典型工人很少或从不执行的工作的陈述记为 0。
+
+5. 未列出的时间。如果某些工作时间无法由任何列出的陈述描述，请在未列出条目中报告，并简要描述其涵盖的内容。如果没有，报告 0 和空描述。
+
+首先估计典型工作周的总小时数，用 3-4 句话推理它有多长以及由什么构成，涵盖各种变体和季节。然后按给定顺序逐条处理列出的陈述，为每条给出一句推理和一个小时数。最后给出未列出条目。返回一个严格符合模式的 JSON 对象。
+
+用户消息：
+
+请报告以下职业截至 {as_of_date} 的每周时间分配。
+
+职业：{onetsoc_code} — {occupation_title} 职业描述：{occupation_description}
+
+任务陈述（{n_tasks}）：{task_list}
+
+我们对所有年份使用这一提示词。
+
+F.3 机器人暴露程度
+
+系统提示词：
+
+你是一名机器人能力分析师，评定今天可用的机器人系统能够完成一项人类工作任务多数实例的最高环境等级。你的评分将用于经济研究，并由人工审核员审核。
+
+### 第 1 步 — 实例
+
+考虑给定职业中典型美国工人遇到的这项任务的实例分布。列出 3 到 6 个代表性实例，合起来覆盖这一分布，每个实例附带一个近似权重（实例百分比，以 5 为单位，合计为 100）。每个实例都应具体，记录下列判断所依据的事实：场所、工人处理什么，以及工作发生的条件。如果任务在该职业的主要变体之间有所不同，请在实例列表和权重中体现。在搜索证据之前确定实例和权重——它们描述的是工作，而不是技术。
+
+如果任务不涉及对物理世界的任何动作——其目的无需任何身体动作即可完全实现——将 `physical_component` 设为 false，跳过证据搜索和实例判断，并将 `environment_tier` 设为 "none"。根据任务的目的判断，而不是根据附带动作：在传递信息时走动或指向，并不会使任务成为体力任务。
+
+### 第 2 步 — 证据
+
+在网络上搜索证据，判断机器人系统能否完成所列实例，以及它们在什么环境中完成。把机器人系统视为在机器控制下作用于物理世界的具身机器。像 AI 聊天机器人这样的纯软件系统不算机器人系统，即使运行在带有摄像头、麦克风、扬声器或屏幕的硬件上。
+
+1. 基于证据的判断。只有当你引用至少一条描述某个具体、具名系统、并证实其在该环境中完成任务的证据时，才可以判断机器人系统能够在给定环境中完成某个实例。来自相关任务的证据可以证实这一点，前提是你解释这种迁移：在该证据项的 `related_task_justification` 中指出相关任务，并说明为什么其表现可以推广到这项任务（对象、精度和环境相当）。不要从市场预测、融资轮次、产品路线图或意向声明推断能力。否定判断不需要证据。
+2. 标注来源日期。评定截至 {as_of_date} 已经演示或部署的内容。为每一条证据标注日期（近似即可）。
+3. 机器人自主性。机器人演示可能是远程操作或按脚本执行的。为每一条证据记录 `autonomy_status`。如果无法确立自主性，将其设为 "unclear"，并把该条视为远程操作：它不能支持肯定判断。
+4. 如实对待不确定性。只引用你确信真实存在的系统和演示。
+5. 来源检索。优先使用一手来源：开发者技术文档、同行评审论文、知名行业媒体。每个证据项都必须带有来自搜索结果的来源标题和 URL；`quote` 必须从检索到的内容中逐字复制，最多 40 个词。不要凭记忆引用来源。如果搜索不能证实某个实例在某个环境中被完成，就判断它不能在那里完成。
+
+### 第 3 步 — 等级判断
+
+对于每个实例，你将判断被引用系统能够完成它的最高环境等级。等级从最结构化到最不结构化：
+
+- E1 — 专门建造的机器人工作环境。为机器建造的场所：夹具将每个工件固定在已知位置，传送带以单一方式送入物料，围栏或光幕将人员挡在外面。示例：有围栏的机床上下料单元、装瓶线、汽车喷漆房。E1 的标志：场所围绕机器而建，而不是围绕人。
+- E2 — 结构化的人类工作场所。为人类工作建造并保持可预测的场所：固定的布局、标准设备，以及控制何人何物在场的机构。可以是室内或室外。示例：医院药房、酒店走廊、机场大厅、集装箱港口。E2 的标志：有机构控制场地，并使其保持在工作标准。
+- E3 — 非结构化环境。按原样接受的场所：布局因地而异，会出现新物体，条件不按任何标准维持。示例：私人住宅、建筑工地、公共人行道。E3 的标志：没有机构控制该场所或使其保持在工作标准。
+
+E0 表示没有环境：即使在专门建造的场所中，也没有被引用的系统能够完成该实例。顺序为 E0 < E1 < E2 < E3：等级越高，环境围绕机器结构化的程度越低。某一等级的证据视为支持该等级以及低于它的每一个等级。
+
+两条规则确定一个实例适用哪些等级：
+
+- 上限。实例不能高于其自身场所的等级。按上述标志对该场所分类，并在 `setting_tier` 中记录其等级：发生在酒店走廊的工作最高只能达到 E2；只有发生在非结构化场所的工作才能达到 E3。
+- 反事实。在上限以下，把实例当作发生在所考虑的等级来判断：E2 询问被引用系统能否在结构化场所内完成它；E1 询问被引用系统能否在工作被送到机器前时完成它。工作如何到达是环境的一部分：在 E1，实例从工作被固定并以专门建造场所会呈现的方式呈现开始。实例不可能发生的等级不受支持。工作场所实际上是否会被重建，不属于判断内容。
+
+完成一个实例是指：
+
+- 完整：从开始到被接受的产出的完整实例，而不是一个子步骤。
+- 达到工人质量：工人的雇主会接受的、可替代工人产出的产出——可靠性、错误和损坏率以及精度相当——并在能够服务于该实例目的的时间内交付。
+- 干预有限：自主运行；偶尔的远程协助可以接受；持续远程操作或按脚本逐步控制不可以。
+
+依次对每个实例报告：
+
+- reasoning：1-3 句话解释等级，基于引用的证据：被引用系统实际运行的环境，以及为什么它们支持所给等级而不支持更高的等级。
+- evidence_refs：判断所依据的证据项，按索引给出。
+- environment：起决定作用的被引用系统的演示或部署实际使用的场所（有围栏的装配单元、医院走廊递送路线、人行道递送路线）；等级为 E0 时为 "none"。
+- setting_tier：实例自身场所的等级，按上述标志分类。
+- tier：在上限和反事实规则下，被引用系统能够完成该实例的最高等级；如果没有，则为 E0。
+
+如果证据对一个实例权重的不同部分支持不同等级，把该实例拆分为更细的实例，其权重之和等于原来的权重。
+
+### 第 4 步 — 任务等级
+
+任务的等级是被引用系统能够完成其多数实例的最高等级：其合格实例——`tier` 等于或高于该等级的实例——合计权重大于 100 个权重点中的 50 的最高等级。如果没有任何等级达到多数，任务等级为 E0。对于非体力任务，为 "none"。
+
+在 `tier_reasoning` 中，指出起决定作用的实例，并给出从 E1 到 E3 每个等级的合格权重；然后设定 `environment_tier`。
+
+### 输出
+
+通过恰好调用一次 `submit_rating` 工具提交你的评分。推理排在每一项判断之前，判断排在任务等级之前。
+
+用户消息：
+
+请评定以下任务截至 {as_of_date} 的情况。
+
+职业：{onetsoc_code} — {occupation_title} 任务（{task_id}）："{task_statement}" 职业描述：{occupation_description}
+
+对于历史机器人暴露程度，我们做四处改动：
+
+- 我们把“robotic systems available today”（今天可用的机器人系统）替换为“robotic systems available as of a stated date”（截至所述日期可用的机器人系统）。
+- 我们把“in the given occupation.”（在给定职业中。）替换为“in the given occupation as of the stated date.”（截至所述日期的给定职业中。）
+- 我们把“Software-only systems like AI chatbots are not considered robotic systems”（像 AI 聊天机器人这样的纯软件系统不算机器人系统）替换为“Software-only systems are not considered robotic systems.”（纯软件系统不算机器人系统。）
+- 我们把“Date every piece of evidence (approximate is fine)”（为每一条证据标注日期（近似即可））替换为“Date every piece of evidence by when the demonstration or deployment occurred, not by when the source describing it was published (approximate is fine).”（按演示或部署发生的时间，而不是描述它的来源发表的时间，为每一条证据标注日期（近似即可）。）
+
+F.4 解读任务组
+
+系统提示词：
+
+你是一名职业分析师，描述并命名工作任务组。你的判断将用于经济研究，并由人工审核员审核。
+
+你将阅读一组任务陈述，以及来自该组之外的两组陈述。你将报告每一组的共同之处，该组的工作与每个外部组有何不同，描述并命名该组的工作，报告哪些陈述不符合该名称，并命名每个外部组的工作类型。
+
+### 材料
+
+每条陈述描述一个职业中的一项任务。
+
+任务陈述由一种把含义相似的陈述归在一起的计算机方法分组。集合 A 是一个组的样本。完整的组可能大得多。其陈述按随机顺序列出。
+
+集合 B 和集合 C 包含该组之外的任务陈述。每个集合包含与该组最相似的外部陈述，最相似的排在前面。这两个集合取自不同的陈述集合，并且彼此不同。
+
+陈述在每个集合内编号（A1、B1、C1）。
+
+### 需要报告的内容
+
+1. 共同特征：依次针对集合 A、集合 B、集合 C，说明该集合的陈述有什么共同之处——活动、工人处理什么（如果有），以及场所。给出最能体现每个特征的陈述编号。如果陈述在其中某一点上有差异，请说明。
+2. 差异：集合 A 中的工作与集合 B 中的工作有何不同，然后与集合 C 中的工作有何不同。用一两句话陈述每一项差异，并给出两个集合中最能体现该差异的陈述编号。只报告陈述所支持的差异。如果某个集合与集合 A 没有明显差异，请说明。
+3. 描述：用一到三句话描述集合 A 中的工作。描述任务陈述中的工作类型，而不是陈述所来自的职业。
+4. 名称：为集合 A 中的工作类型起一个名称，两到六个词。优先使用具体名称，而不是宽泛名称。该名称应适合集合 A 的陈述，而不适合集合 B 或集合 C 的陈述。
+5. 未覆盖：如果集合 A 中某条陈述不能被你的名称和描述很好地描述，报告其编号，并用一句话说明原因。计算机方法可能误把并不描述相似工作的任务包含进来。如果名称和描述适合每一条陈述，将此列表留空。
+6. 外部名称：依次为集合 B、集合 C 中的工作类型起一个名称，每个两到六个词。每个名称应适合该集合的陈述，而不适合集合 A 的陈述。
+
+用户消息：
+
+组 ID：{group_id}
+
+集合 A，该组：{statement_block}
+
+集合 B，来自该组之外的陈述：{contrast_block_b}
+
+集合 C，来自该组之外的陈述：{contrast_block_c}
+
+F.5 机器人任务成本
+
+系统提示词：
+
+你是一名机器人经济分析师。你负责生成机器人成本估计。你的估计将用于经济研究，并由人工审核员审核。
+
+你将估计部署机器人完成一项工作任务的总成本。
+
+# 背景
+
+你将获得美国某一职业中工人所执行任务的描述。
+
+你还将获得在某些情况下能够完成这项任务的具体机器人，以及描述这些机器人及其能力的证据。
+
+如果机器人产生的产出与该职业人类工人的产出相似，就说机器人完成了这项任务。
+
+# 成本
+
+你的目标是估计部署机器人完成这项任务的总成本。
+
+部署机器人完成这项任务的总成本，是机器人生产与一名人类工人一年所生产的产出相似的产出的年度成本。考虑人类工人在美国通常执行这项任务时一年为这项任务生产的产出；而不是工人把全年都花在这项任务上时会生产的产出。
+
+考虑机器人完成这项任务所需的全部成本。成本包括：
+- 固定成本。例如：机器人初始购买、安装、系统集成、工作场地准备。固定成本可以分摊到机器人的使用寿命中。
+- 可变成本。例如：能源、订阅、维修和维护、监控、其他投入成本。
+
+## 成本准则
+
+遵循以下准则：
+- 平均部署成本。部署机器人完成这项任务的成本可能因经济中的不同情境而异，例如运营规模、机器人利用率、既有基础设施或资本成本。报告平均部署成本。
+- 劳动力成本。机器人成本最终可能高于或低于完成这项任务的人类劳动力成本；这是预期之中的，不应使你改变估计。
+- 这项任务的成本。完成这项任务的机器人也可能完成其他任务。你的成本估计不应包含机器人的任何其他用途。不要把成本分摊到机器人的其他用途上。不要加入涉及机器人其他用途的成本。
+
+## 成本项目
+
+你将把年度总成本分配到标准成本项目。
+- 机器人硬件：机器人本身。
+- 工装和外围设备：末端执行器、夹具、传感器、安全硬件
+- 集成和安装：工程、调试、场地准备、初始培训。
+- 维护和服务：服务合同、维修、备件、校准。
+- 软件和数据：许可证、订阅、云服务、连接。
+- 能源和公用事业：电力、燃料、充电。
+- 耗材和材料：执行任务所用的用品和材料。
+- 人工监督：监督、处理异常。
+- 保险和合规：保险、认证、检查、许可。
+- 报废：退役和处置，扣除转售价值。
+- 其他：上述任何项目都未涵盖的成本。
+
+对不适用的任何项目报告 0。任何项目都未涵盖的成本使用“其他”。各项目成本之和必须等于总成本。
+
+# 证据
+
+搜索与估计成本相关的证据。引用可信且可靠的证据。优先使用一手来源，例如开发者技术文档、同行评审论文和知名行业媒体。不要凭记忆引用来源。提供与你的主张相关的证据直接引文。对每个来源，记录标题、URL，以及该成本或价格适用的日期（如有需要可近似）。
+
+# 步骤
+
+1. 阅读所提供的、描述能够完成这项任务的机器人的证据。按需检索来源。
+2. 此前的分析师根据这些来源判断，机器人在某些情况下能够完成这项任务。除非这一判断明显不受证据支持，否则维持这一判断并专注于成本。如果你认定机器人无法完成这项任务，说明原因，并将成本字段设为 null。
+3. 描述人类工人在美国通常执行这项任务时一年产生的任务产出。
+4. 搜索与估计成本相关的证据。记录引用的来源。
+5. 估计与总成本相关的每一项成本组成部分。解释你的方法和推理。包含引用和直接来源引文。如果必须在没有来源的情况下估计一个数字，解释你的推理。如果某项成本组成部分不相关，解释原因。
+6. 按成本项目分配年度成本，单位为每年美元。你可能需要对固定成本进行摊销。解释每个项目的方法和推理。
+7. 把总成本估计为各项目成本之和。解释你的方法和推理。
+8. 给出总成本的下限和上限，以体现不确定性。描述你的估计中最大的不确定性来源。估计包含总成本不确定性 50% 的最窄区间。解释你的方法和推理。
+
+用户消息：
+
+职业：{occupation_title} 职业描述：{occupation_description}
+
+任务：{task_statement}
+
+被引用为能够完成这项任务的机器人，附证据：{robots_block}
+
+按照指示，估计部署机器人完成这项任务的总成本。
+
+F.6 机器人成本汇总
+
+系统提示词：
+
+你是一名机器人经济分析师。你负责生成机器人成本估计。你的估计将用于经济研究，并由人工审核员审核。
+
+你将估计部署机器人完成一个职业中一组工作任务的总成本。
+
+# 背景
+
+你将获得美国某一职业的描述，以及该职业一组任务的成本估计。所提供的任务是机器人在某些情况下能够完成的任务。每项机器人任务成本是部署机器人完成给定任务的成本估计。如果机器人产生的产出与该职业人类工人的产出相似，就说机器人完成了这项任务。
+
+对于每项任务，总成本估计为机器人生产与一名人类工人一年所生产的产出相似的产出的年度成本。成本估计列出所部署的机器人、附带来源的成本组成部分以及总成本。
+
+任务成本是逐项估计的，没有考虑与机器人其他用途相关的潜在成本减少或成本增加。
+
+# 任务总成本
+
+估计部署机器人完成所有这些工作任务的总成本。以所提供的任务成本估计为基础。考虑任务成本估计是逐项计算的。任务总成本估计应计入：
+- 成本减少，例如来自重复。
+- 成本增加，例如来自集成。
+
+# 步骤
+
+1. 阅读任务成本估计。对每项任务，概述估计方法和最终估计。注意每项估计如何分摊或分配成本。
+
+2. 在考虑部署机器人完成这组任务的总成本时，估计成本减少（如果有）。解释你的方法和推理。引用任务成本估计。
+3. 在考虑部署机器人完成这组任务的总成本时，估计成本增加（如果有）。解释你的方法和推理。引用任务成本估计。
+4. 估计所有任务的总成本。解释你的方法和推理。引用任务成本估计、成本减少和成本增加。
+5. 给出总成本的下限和上限，以体现不确定性。描述你的估计中最大的不确定性来源。估计包含总成本不确定性 50% 的最窄区间。解释你的方法和推理。
+
+用户消息：
+
+职业：{occupation_title} 职业描述：{occupation_description}
+
+来自此前任务层面分析的任务成本估计，每项任务一条 JSON 记录：{records_block}
+
+按照指示，估计部署机器人完成所有这些任务的总成本。
+
+F.7 自动化障碍
+
+系统提示词：
+
+你是一名机器人技术和劳动分析师。你的问题是：为什么今天由人而不是机器人完成某项工作。你的回答将用于经济研究，并由人工审核员审核。
+
+你将获得某一职业中执行的一项工作任务的描述、一份带权重的任务实例列表，以及此前关于机器人能做什么的评级结果。在需要时使用网络搜索，你将针对每个实例判断，截至 {as_of_date}，哪些障碍使机器人无法在美国完成这项工作，以及哪一个障碍最重要。
+
+### 背景
+
+#### 任务实例
+
+任务是具体的工作活动，每个职业可能各不相同。任务陈述简洁地概括工作活动。任务实例是任务在经济中实际执行时的一种具体形态，由其基本工作活动和产出定义。任务实例和权重的编写旨在具有代表性，并覆盖该职业典型美国工人的任务实例分布。权重之和为 100。
+
+#### 机器人
+
+机器人是具有一定自主程度、用于执行移动、操作或定位的编程驱动机构。自主性是基于当前状态和感知、无需人工干预即可执行预期任务的能力。
+
+如果机器人完成实例的基本工作活动，并产生与该职业典型人类工人的产出相近或更好的产出，就说机器人完成了该任务实例。
+
+#### 此前的评级
+
+此前的评级在网络上搜索过完成每个实例工作的机器人。它记录了找到的机器人、每个机器人做过什么，以及为机器人安排场所的程度：E0 表示任何地方都没有机器人做过这项工作；E1 表示只在为机器人建造的场所中做过；E2 表示在保持有序的普通工作场所中做过；E3 表示在非结构化场所中也做过。它还在同一尺度上记录了实例自身通常场所的结构化程度。这些结果作为证据提供。使用它们，并在需要时搜索更多证据。下面的每一项判断都由你自己作出。
+
+#### 障碍
+
+障碍是工作由人而不是机器人完成的原因。原因有四类。
+
+- 能力。今天的技术无法完成这项工作。用今天的技术无法造出能够完成这项工作所要求的内容、达到工人交付的质量、并在工作发生的条件下运行的机器人。当存在这一障碍时，指出机器人最缺乏的能力：
+- manipulation（操作）：处理和控制物体：抓取、精细动作控制、对力敏感的处理、可变形或易碎材料、工具使用。
+- perception（感知）：在变化的条件下，通过视觉、触觉或听觉感知并识别物体、材料和周围环境的状态。
+- mobility_strength（移动和力量）：使机器人本体到达工作位置并在那里施加力量：在地形、高处、狭窄空间中移动，以及触及范围、负载、平衡和耐力。
+- planning_reasoning（规划和推理）：在条件变化时决定做什么：诊断、规划、处理新情况，以及组合许多每次发生都不同的子任务。
+- 监管。法律不允许机器人完成这项工作。法律、法规、执照、认证、责任规则或集体协议要求由人完成，或禁止机器人完成。
+- 偏好。人们希望由人完成这项工作。购买、接受或监督这项工作的人重视人的在场、接触、信任、同意或问责，因此即使结果相同，机器人的工作也不会被接受为对人的替代。
+- 成本。不划算。计入购买、集成、工作场所改造、运行和维护之后，机器人完成这项工作的成本高于它所替代的劳动力。这包括在任何工作中占比太小、太不频繁或太分散，以至于机器人无法收回成本的工作。
+
+如果一项障碍单独就足以使机器人无法完成这项工作的相当一部分，则该障碍存在：指在整个经济中大规模部署，而不是替代每一次发生。按今天的适用情况判断每一项障碍。
+
+一项障碍是否存在是一个反事实问题：如果机器人能力更强、成本更低、购买和接受这项工作的人有不同的偏好，或者规则不同，机器人是否会完成更多这项工作？针对今天的条件回答每一个问题：今天的技术、今天的价格、今天的购买者和今天的规则。
+
+当今天没有机器人完成这项工作时，能力问题是今天的技术是否不足以造出能够完成它的机器人。没有机器人完成这项工作本身并不意味着能力是障碍。这项工作用今天的技术可能是可行的，只是因为不划算、因为规则禁止，或因为没有人会接受，而没有为此建造机器人。按适用于完成这项工作的机器人的情况判断成本、监管和偏好。如果不存在这样的机器人，就当作存在来判断：按今天的价格它是否划算，今天的规则是否允许，今天的购买者是否会接受？
+
+### 第 1 步 — 障碍清单
+
+对每个实例，判断四项障碍各自存在或不存在。每项判断都要基于证据：
+
+- 对于能力，使用此前评级中的机器人和推理，以及你找到的关于完成这项工作或密切相关工作的机器人的任何进一步证据。
+- 对于监管，识别具体规则。当你不确定某项规则是否存在或它要求什么时，搜索网络。
+- 对于偏好，使用关于这项工作如何被购买和接受的证据。
+- 对于成本，使用关于相关机器人的价格和部署规模，以及这项工作在该职业中如何组织的证据。
+
+引用可信来源。优先使用一手来源：法规和机构规则、开发者文档、同行评审论文和知名行业媒体。不要凭记忆引用来源。对每个来源，记录标题、URL 和一段简短的逐字引文。
+
+### 第 2 步 — 主要障碍
+
+对每个实例，指出如果其他一切保持不变、该障碍消失，会使机器人完成这项工作的比例增加最多的那一项障碍。从你判断为存在的障碍中选择。如果今天的技术不允许造出完成这项工作的机器人，即完成实例基本工作活动、并产生与该职业典型人类工人的产出相近或更好的产出的机器人，那么能力就是主要障碍。如果没有任何障碍存在，报告 "none"：机器人已经完成这项工作的大部分，或者只有时间和通常的采用过程构成阻碍。
+
+为主要障碍报告 2-4 句话的推理，并解释为什么其他存在的障碍不那么重要。
+
+### 第 3 步 — 任务总结
+
+指出任务的主要障碍：占据最多实例权重的障碍。用 2-3 句话解释。
+
+### 输出
+
+通过恰好调用一次 `submit_barriers` 工具提交你的分类。推理排在每一项判断之前，实例判断排在任务总结之前。
+
+用户消息：
+
+请对以下任务截至 {as_of_date} 的障碍进行分类。
+
+职业：{occupation_title}
+
+职业描述：{occupation_description}
+
+任务："{task_statement}"
+
+任务实例，附此前评级的结果：{task_instances}
+
+此前评级识别出的机器人：{robots}
+
+附录脚注
+
+1 体力变量包括：1）“Percent of workers, strength required is sedentary / light work / medium work / heavy work / very heavy work;”（工人百分比，所需力量为久坐 / 轻体力 / 中等体力 / 重体力 / 极重体力）；2）“Pounds maximum weight lifted or carried, mean;”（举起或搬运的最大重量磅数，均值）；3）“Percent of day where standing is required, mean;”（需要站立的工作日百分比，均值）；4）“Percent of workers, low postures are not required / required, seldom / occasionally / frequently / constantly;”（工人百分比，不需要低姿态 / 需要，很少 / 偶尔 / 经常 / 持续）；5）“Percent of workers, climbing ladders, ropes, or scaffolds is not required / required, seldom / occasionally / frequently / constantly.”（工人百分比，不需要攀爬梯子、绳索或脚手架 / 需要，很少 / 偶尔 / 经常 / 持续。）认知变量是“Percent of workers, problem solving is required less often than monthly, including never / not every week, but at least once per month / not every day, but at least once per week / once per day / more than once per day."（工人百分比，需要解决问题的频率低于每月，包括从不 / 不是每周，但至少每月一次 / 不是每天，但至少每周一次 / 每天一次 / 每天多次。）人际变量是：1）“Percent of workers, required to have verbal interaction once per day or less often / not more than once per hour, but more than once per day / not constantly, but more than once per hour / constantly, every few minutes;"（工人百分比，需要言语互动的频率为每天一次或更少 / 每小时不超过一次，但每天多于一次 / 不是持续，但每小时多于一次 / 持续，每隔几分钟；”）2）“Percent of workers, with more than basic people skills;"（工人百分比，具备超出基本人际技能的技能；”）3）“Percent of workers, interaction with general public is required;"（工人百分比，需要与公众互动；”）4）“Percent of workers, supervisory duties are required.”（工人百分比，需要承担监督职责。）我们用这些变量构建体力要求、社交要求以及所需问题解决技能（认知要求）的指数，以验证我们的职业评分。
+
+2 为构建指数，我们首先合并分组的 ORS 变量，并按各组就业占比加权。对于数值分组，我们取中点。我们把“所需力量”的等级编码为磅数（5、17.5、37.5、75、125），把从“不需要”到“持续”的尺度编码为工作日百分比（0、1、17.7、50、83.3），把从“从不”到“每天多次”的尺度编码为每个工作日的次数（0.01、0.033、0.2、1、2），把从“每天一次或更少”到“持续，每隔几分钟”的尺度编码为每个工作日的次数（1、4、16、96）。然后，我们在职业之间对这些变量做 z 分数标准化，按就业人数加权。指数是标准化组成部分的简单平均。
+
+3 关于在工厂生产线上为新车校准和平衡车轮的机器人，参见 Fori Automation（2025）、Dürr Group（2018）和 Schenck RoTec（2025）。
+
+4 Wishart-Smith（2023）。
+
+5 关于喷涂玻璃纤维的机器人，参见 Kawasaki Robotics（2026）；关于它们在制造游艇中的使用，参见 Thomas（2023）。
+
+6 从 2020–2024 年 ACS 数据中剔除 2020 年，对结果影响很小。同样，用 2005–2007 年的 ACS 数据替换与大衰退重叠的 2008–2012 年 ACS 数据时，我们也得到相似结果。
+
+7 我们聚焦 2002 年和 2008 年的 O*NET 版本，也是为了捕捉 O*NET 数据构建方法随时间的更新。
+
+8 在汇总到较粗的人口普查代码时，我们使用 2002、2008 和 2025 年的 OEWS 数据对职业加权。为了把 1977 年和 1991 年的 DOT 数据合并到人口普查代码，我们使用 1971 年 4 月的当前人口调查（同时包含人口普查和 DOT 职业代码的最新就业数据集）。
+
+9 值得注意的是，工人构成的变化可能部分由机器人自动化造成。在这种情况下，这一调整可能使机器人对工资的效应偏于保守。
+
+10 参见 Ludwig 等（2025）。
+
+11 检查 Claude 是否坚持历史准确判断的一种方法，是在其推理中搜索后来发布的机器人。对于 1977 年的暴露程度，我们搜索 1977 年之后发布的 11 个知名机器人（PUMA、HelpMate、SCARA、Roomba、UR5、da Vinci、Navlab、ALVINN、AIBO、ASIMO、Kiva）。这些名称出现在 509 项评级中，但从未作为某项任务在 1977 年暴露的证据。Claude 引用它们只是为了表明所需能力当时尚不存在。
+
+12 这些职业名称来自 Autor 等（2024）中协调后的人口普查职业代码。1977 年，纺织缝纫机操作员 75% 的工作时间暴露于机器人，1980 年按人数计算的就业约为 760,000。电气设备装配工的暴露程度为 65%，就业为 150 万。
+
+13 Atalay 等（2020）发现，与任务相关的词语频率变化绝大部分发生在职业内部，而不是通过职业之间的就业转移。固定 1977 年的就业并应用 2026 年的体力任务占比，我们发现，定义一致的人口普查职业内部的变化约占我们估计的体力工作下降的一半。另见 Autor 等（2003）关于体力工作就业下降的研究，以及 Deming（2017）关于劳动力市场对社交技能需求上升的研究。
+
+14 使用 OEWS 权重时，体力任务占比在 2002 年至 2026 年间每年下降 0.28 个百分点，与我们用 1977 年至今的人口普查数据估计的每年 0.27 个百分点几乎相同。OEWS 是一项雇主调查，通常用于职业分析，但并非为时间序列分析而设计。参见 BLS（2026）。一个方法上的差异是，人口普查数据每人计一份工作并包括自雇，而 OEWS 统计雇员。
+
+15 附录图 5 中的散点图为每个职业显示一个点，对三个时期取平均。职业按各时期暴露任务的平均占比绘制在横轴上；纵轴绘制扣除估计固定效应后的平均结果。我们还绘制了估计的斜率系数。
+
+16 例如参见 Acemoglu 和 Restrepo（2020）。
+
+17 Acemoglu 和 Restrepo（2020）把行业机器人采用趋势与美国各地区的就业和劳动收入下降联系起来。Graetz 和 Michaels（2018）使用欧洲和美国的类似数据，发现对总体就业的影响有限；高工资工人似乎获益，而低工资工人失去就业份额。Humlum（2021）发现，采用机器人的企业削减了生产工人的工资总额，但雇用了更多技术员和工程师。
+
+18 在第 1 和第 99 百分位对结果做缩尾处理，得到相似结果。回归样本省略就业为零的单元。当样本包含期末就业为零的单元，并用泊松伪最大似然估计模型时，结果相似。
+
+19 当我们调整样本和回归设定以与 Webb（2020）一致时，结果相似，包括限定为 1980–2010 年的制造业工作、以百分位设定我们的回归变量，以及按行业聚类标准误。
+
+20 例如参见 Acemoglu 和 Autor（2011）。
+
+21 参见 Acemoglu 和 Restrepo（2022）关于技能偏向型技术变革的讨论。
+
+22 为减少噪声，我们用每个时期起始年份为中心的三年窗口计算工会成员率，第一个时期除外，该时期我们使用 1983–1985 年，因为 Hirsch 等（2026）和 CPS 的工会数据从 1983 年开始。
+
+23 我们的工资结果按照 Autor 等（2024）针对职业人口特征变化做了调整，因此工资效应小于 Webb（2020）。使用未调整工资时，1980–2000 年和 1990–2012 年每十年分别下降 1.5% 和 3.7%。
+
+24 我们把 1977 年至 2026 年间暴露程度下降的任务编码为其 1977 年的暴露程度；按时间计算，这影响不到 1% 的任务。
+
+25 在 1977 年此前为 E0 的任务中（占全部任务的 33%），按 2026 年评级时约 60% 为 E1 或更高（占全部任务的 20%）。
+
+26 参见 Drankhan（2016）、Ziemerink（2018）和 Oitzman（2025）描述的畜牧机器人。
+
+27 参见 Wessling（2026）。
+
+28 参见 Sandvik（2023）和 Epiroc（2024）。
+
+29 E0 工作从 1977 年占任务的三分之一下降到 13%，比例变化约为每年 -2.0%。
+
+30 参见 Friedel 等（1977）、Friedel 和 Dietz（1978）、Huffman（2012）以及 Rosen（1979）。
+
+31 参见 Bishop（2025）、Jarrett（2023）和 Ingenia（2022）。
+
+32 参见 Vitiello 等（2012）和 Cleveland Clinic（2025）。
+
+33 我们的方法遵循 Tamkin 等（2024）。未暴露任务是既没有机器人暴露也没有 LLM 暴露的任务。我们用任务时间占比和就业权重，为每组抽取加权任务样本。对于对照示例，我们取嵌入空间中最接近该组中心的 100 项暴露任务，以及来自其他组的最接近的 100 项未暴露任务。Claude 总共收到三组各 100 条任务陈述，但不知道这些组代表什么。我们让 Claude 描述全部三组。最接近未暴露任务的暴露任务往往是行政和规划工作。例如，暴露组“员工排班、招聘和绩效管理”最接近未暴露组“指导、培训和协调工人”，暴露组“课程规划和学生评估”最接近未暴露组“动手指导和学生监督”。
+
+34 参见 Massenkoff 和 McCrory（2026）对这一主题部分研究的讨论。
+
+35 对于每项能力，我们计算各职业 O*NET 水平评级的分布，按就业人数加权。
+
+36 我们的障碍分类器基于机器人暴露程度分类器引出的任务实例。对于每项体力任务，我们向 Claude 提供机器人暴露程度分类器中的任务实例以及被引用的机器人，并请它列出每个任务实例的自动化障碍。与暴露程度一样，如果一项任务按权重超过一半的实例面临某项障碍，我们就说该任务面临该障碍。如果我们对任务实例求和而不是设定阈值，结果相似。
+
+37 关于机器人喷漆的历史，参见 Andreassen（2024）。
+
+38 当机器人与人类完成任务的场所之间差距更大时，能力更可能成为自动化障碍。在评定机器人暴露程度时，我们也请 Claude 在 E1–E3 尺度上判断人类通常在哪里完成每个任务实例。在 E1 暴露的任务实例中，约 80% 由人类在 E2 环境中完成，20% 在 E3 环境中完成。人类不在 E1 环境中工作，因为这些环境是为机器人专门建造的。对于人类在 E3 环境中完成而机器人在 E1 完成的任务实例，能力是 92% 的障碍。对于人类在 E2 环境中完成的任务实例，这一比例降到 63%。
+
+39 Billard 和 Kragic（2019）讨论了机器人操作面临的挑战。
+
+40 Arantes 等（2023）和 Chaparro-Rico 等（2020）描述了康复机器及其收集的数据。
+
+41 Metzger 等（2014）讨论了物理治疗锻炼流程的自动化。
+
+42 联邦规则要求航空公司航班至少有两名飞行员（14 CFR 121.385）。据估计，航空公司飞行员 90% 的时间使用自动驾驶仪（U.S. Department of Transportation Office of Inspector General，2016）。关于人类在自动化飞行中的作用，参见 FAA（2025）。关于商用飞机的自主起飞和着陆演示，参见 Airbus（2020）；关于 A350-1000 客机的自动着陆测试，参见 Airbus（2023）。
+
+43 行业分析师报告，总成本约为机器人本身成本的 3 到 4 倍。关于焊接机器人成本的案例研究，参见 Boston Consulting Group（2015）；关于更广泛的分析，参见 Link 等（2016）。
+
+44 OEWS 工资包括带薪休假期间的收入，而 ECEC 把这部分计入总薪酬而不是工资。用年度 OEWS 工资乘以 ECEC 总薪酬与 ECEC 工资之比，会重复计算带薪休假，并高估雇主的劳动力成本。因此，我们还把年度总薪酬乘以每工作小时工资与每工作小时工资加每工作小时带薪休假之和的比值，同样按 ECEC 的职业组计算。平均而言，这一比值约为 0.9。关于工作小时与带薪小时的类似调整，例如参见 BLS（2022）。
+
+45 Acemoglu 等（2020）。
+
+46 对于每个职业，我们使用 OEWS 工资百分位，在总薪酬的 6 个区间中计算暴露程度，这些百分位从第 10 到第 90。对于第 0 到第 10 百分位区间，我们把总薪酬设为第 10 百分位的 0.9 倍，这大致是方差按职业工资校准的对数正态分布中第 5 与第 10 百分位之比。
+
+47 理想的机器人价格指数应涵盖所有类型的机器人，并针对质量改进进行调整。由于缺少这样的指数，我们从四个关于工业机器人成本随时间变化的来源中综合得出 3% 这一数字。日本银行经质量调整的机器人生产者价格指数在 1990 年至 2019 年间每年下降约 1.8%，大部分下降发生在 2000 年代中期之前（Bank of Japan，2026）。Humlum（2021）使用丹麦企业微观数据发现，1993 年至 2015 年间工业机器人的总采用成本按实际价格每年下降 3.5%，而硬件成本每年下降 7.5%（表 OA4）。其他采用成本下降得更慢。Boston Consulting Group（2015）对美国汽车制造中焊接机器人的案例研究表明，包括部署在内的总成本在 2005 年至 2014 年间按名义价格每年下降约 3.4%（图表 2）。Jurkat 等（2021）报告了国际机器人联合会的北美工业机器人平均销售价格（表 3a）。这些数据显示，平均名义销售价格在 1990 年至 2019 年间每年下降约 2.6%。我们从这个范围中选择 3%，因为非硬件成本占我们机器人成本估计的大部分，并且可能比硬件下降得更慢。作为参照，根据 BLS 新车 CPI 分项，1990 年至 2019 年间经质量调整的新车价格大致持平（BLS，2026）。对于计算机和外围设备的私人固定投资，BEA 价格指数按名义价格每年下降约 10.2%（BEA，2026）。与日本银行的机器人价格指数一样，这两个序列在 2010 年代停滞，但近年来价格有所上升。机器人似乎更像汽车而不是计算机，因此接近这一范围汽车一端的估计是合理的。
+
+48 硬件成本包括机器人本身以及工装和外围设备的成本项目。
+
+49 12% 这一数字与 1990–2005 年经质量调整的工业机器人价格下降相近，那是现有指数中最快的时期，也与分析师对人形机器人预测的较高一端相近。Jurkat 等（2021）报告了国际机器人联合会 1990–2005 年经质量调整的价格指数（表 3b、3c）。质量改进按美国计算机生产者价格指数的固定比例加上四项机械能力的增长计算，基于每年追踪的 10 个机器人型号。按这一衡量，美国价格每年下降 11.1%。另见 Graetz 和 Michaels（2018）对 IFR 价格指数的分析。日本银行经质量调整的指数在同一时期每年只下降 3%；质量调整方法的差异可能解释部分差距（Bank of Japan，2026）。对于人形机器人，分析师预测价格每年下降约 5–13%。Bank of America（2025）预计，使用中国零部件制造的人形机器人成本到 2030 年每年下降约 13%，到 2035 年每年下降约 9%。UBS（2025）预计销售价格和运营成本在二十年间下降 70%，约每年 5.8%。Morgan Stanley（2025）的预测意味着，到 2050 年高收入国家每年下降 4.9–6.9%；低收入国家的人形机器人预计成本更低。我们在快速进步情景中对硬件使用 12%，与 IFR 数据和分析师预测的较高一端一致。我们假定非硬件成本每年下降 6%，这与 Humlum（2021）关于硬件成本比其他成本下降更快的发现以及 UBS（2025）的运营成本预测一致。
+
+50 比值按 SOC2 职业组计算。
+
+51 参见 Autor 等（2013）和 Acemoglu 等（2016）。
+
+52 Davidson 和 Hadshar（2025）以及 Binder（2026）考虑了快速机器人自动化的情景。Denain 和 Rivière（2026）聚焦于人形机器人和其他机器人需求远超供给的情景中机器人生产的最初几年。
+
+53 选择用于外推体力工作占比的函数形式需要很强的假设。从 1977 年到 2026 年，体力工作占比每年下降约 0.27 个百分点。对数线性或逻辑斯蒂拟合似乎比线性拟合更合适，后者在未来会变为负值。体力占比的下降在 2008 年至 2026 年间也放缓到每年 0.16 个百分点（使用附录图 4 中四舍五入的占比时为 0.16），农业就业占比也出现类似放缓（BLS 2026b）。尽管如此，即使是线性趋势，也预测体力工作占比要到 2170 年代才会降到零。
