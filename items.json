@@ -1123,6 +1123,32 @@
   "added_at": "2026-12-14T15:33+08:00"
  },
  {
+  "id": "cur-20363e127177",
+  "kind": "curated",
+  "type": "article",
+  "source": "Epoch AI Gradient Updates",
+  "title": "What happens if AI revenue growth doesn't slow?",
+  "link": "https://epochai.substack.com/p/what-happens-if-ai-revenue-growth",
+  "date": "2026-12-10",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-20363e127177.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-20363e127177.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-20363e127177.orig.txt"
+   }
+  ],
+  "title_zh": "AI 收入增长未放缓的三种情景",
+  "added_at": "2026-12-27T22:01+08:00"
+ },
+ {
   "id": "cur-9567689201fd",
   "kind": "curated",
   "type": "article",
@@ -2098,6 +2124,32 @@
    }
   ],
   "added_at": "2026-12-01T08:57+08:00"
+ },
+ {
+  "id": "cur-1aac4b3cae94",
+  "kind": "curated",
+  "type": "article",
+  "source": "One Useful Thing (Ethan Mollick)",
+  "title": "The Organizational AI Gap",
+  "link": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+  "date": "2026-11-30",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1aac4b3cae94.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-1aac4b3cae94.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1aac4b3cae94.orig.txt"
+   }
+  ],
+  "title_zh": "组织内的 AI 断层：三人小团队飞速产出，公司整体却难以受益",
+  "added_at": "2026-12-27T22:01+08:00"
  },
  {
   "id": "cx-240-jiangjie-hesitation",
@@ -7661,6 +7713,32 @@
   ],
   "title_zh": "沙箱不足以约束越界智能体",
   "added_at": "2026-12-27T21:55+08:00"
+ },
+ {
+  "id": "cur-d046b8ba5d18",
+  "kind": "curated",
+  "type": "article",
+  "source": "Hamel Husain",
+  "title": "Claude’s new auto eval tool",
+  "link": "https://hamel.dev/blog/posts/claude-auto-evals/",
+  "date": "2026-09-30",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-d046b8ba5d18.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-d046b8ba5d18.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-d046b8ba5d18.orig.txt"
+   }
+  ],
+  "title_zh": "Claude 自动评估工具实测：数据探索比生成评估器更重要",
+  "added_at": "2026-12-27T22:01+08:00"
  },
  {
   "id": "cur-fd478e0e0292",
