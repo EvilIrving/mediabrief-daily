@@ -855,6 +855,32 @@
   "added_at": "2026-12-13T09:10+08:00"
  },
  {
+  "id": "cur-875abf782097",
+  "kind": "curated",
+  "type": "article",
+  "source": "SemiAnalysis",
+  "title": "Is the US Running Out of People to Build Datacenters?",
+  "link": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to",
+  "date": "2026-12-12",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-875abf782097.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-875abf782097.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-875abf782097.orig.txt"
+   }
+  ],
+  "title_zh": "美国数据中心施工人力：局部短缺、模块化与工资溢价",
+  "added_at": "2026-12-27T22:04+08:00"
+ },
+ {
   "id": "cur-14b755c13309",
   "kind": "curated",
   "type": "article",
