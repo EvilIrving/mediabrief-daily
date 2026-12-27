@@ -1,0 +1,317 @@
+https://www.onlycfo.io/p/anthropics-s-1-finance-takeaways
+
+The Anthropic S-1 Is Here!!!
+
+The long-anticipated Anthropic S-1 dropped today. Looks like they are really going public soon (likely in about 3 weeks)!
+
+The reason this IPO is so important is because it’s not just about Anthropic. Its effects will extend well beyond just Anthropic. Maybe more so than any other IPO in history:
+
+- What do Anthropic’s numbers tell us about the broader AI trade?
+- What do they mean for the chips, data centers, and power infrastructure behind the AI boom?
+- What do Anthropic’s results reveal about the application layer and more traditional SaaS companies?
+- Will AI take our jobs, create more jobs, or kill us all?
+
+I read the entire Anthropic S-1. Well…I skimmed a lot of the boring stuff (there were 94 pages of risk factors!)
+
+Below are some of the most interesting things I found 👇
+
+Financials
+
+Revenue
+
+Anthropic’s revenue growth is obviously insane. Whether they IPO at $1.5T or $2T, what they have accomplished is incredible
+
+Anthropic’s annualized revenue
+Quarterly revenue × 4 | USD billions
+Q1 2025: $1.50B
+Q2 2025: $3.15B (+109.3%)
+Q3 2025: $5.53B (+75.6%)
+Q4 2025: $8.16B (+47.6%)
+Q1 2026: $18.92B (+131.9%)
+Q2 2026: $46.22B (+144.2%)
+Q3 2026 (reported): $67.20B (+45.4%)
++4,368% in 6 quarters
+Source: Anthropic S-1 and reported Q3 revenue
+
+I laughed when I saw Jamin’s revenue growth benchmark for Anthropic compared to the public software companies. So…you’re saying Anthropic has pretty good growth?
+
+YoY Growth
+Anthropic: 1368%
+Top Decile: 34%
+Top Quartile: 26%
+Median: 17%
+Clouded Judgement
+
+source: substack.cloudedjudgement.com
+
+The number of customers generating at least $100K in TTM revenue has exploded. 900% NRR (see below) has definitely helped here
+
+Rapid growth of enterprise customer base
+≥$100K TTM revenue customers
+Dec 31, 2023: ~20
+Dec 31, 2024: ~200
+Dec 31, 2025: ~1,500
+Sept 30, 2026: >11,900
+
+Net Revenue Retention (NRR)
+
+Every CFO deeply feels Anthropic’s 900% NRR…Obviously great for Anthropic, but spending on Claude (and AI overall) has quickly become the largest expense line at every company. That’s OK if those customers are also seeing their revenue growth rate rapidly improve (or costs come down), but…not sure most of them are.
+
+And no…900% NRR isn’t normal. And also a reminder why you should use metric medians and not averages :)
+
+CJ Gustafson @cjgustafson
+Net dollar retention at IPO 👀
+
+Net revenue retention at IPO
+Latest figure in each company’s S-1, with measurement date
+100% = no net expansion
+Anthropic, Sep 2026: ~900%
+Snowflake, Jul 2020: 158%
+GitLab, Jul 2021: 152%
+CrowdStrike, Jan 2019: 147%
+Zoom, Jan 2019: 140%
+Fastly, Dec 2018: 132%
+Sources: company S-1 filings. Definitions vary by company (net revenue / dollar-based retention / expansion rate). Anthropic counts customers with $1+ of revenue a year earlier and excludes Pro and Max subscribers. Mostly Metrics analysis.
+
+Gross Margins
+
+Anthropic’s gross margin improvement is unprecedented…
+
+Anthropic’s calculated gross margins
+(Revenue − cost of revenue) ÷ revenue
+Full year
+FY 2024: -94.8%
+FY 2025: 39.5%
+First half
+H1 2025: 12.4%
+H1 2026: 85.4%
+COGS primarily covers customer-serving compute, plus certain personnel and overhead.
+Model development, internal-use compute, free-user compute, and channel fees sit outside COGS.
+Source: Anthropic S-1, Note 8. Margins calculated; H1 financial statements are unaudited.
+
+Jamin showed two lines in his benchmark analysis - the lower one is LTM and the higher one is L6M (gross margins are rapidly improving!)
+
+LTM Gross Margin
+Anthropic (L6M): 85%
+Anthropic (LTM): 79%
+Top Quartile: 80%
+Median: 76%
+Clouded Judgement @jaminball
+
+I don’t think most people thought the AI model companies could have gross margins this high.
+
+But before you get too excited…let me explain why this isn’t necessarily apples-to-apples. Anthropic disclosed:
+
+Model versions released in the six months ended September 30, 2026 accounted for over 80% of our revenue for the three months ended September 30, 2026.
+
+Model development sits in R&D (not in COGS). Typical software companies are similar. Essentially all software development costs go into R&D (with the exception of sometimes a small amount of capitalized software that hits COGS). But software companies have historically built something and then could benefit for several years from that original development. Anthropic is saying that 80% of their revenue is dependent on the very latest models.
+
+It raises the question of how much ongoing R&D is needed to sustain today’s revenue. R&D spend is very high at Anthropic…
+
+Year Ended December 31, 2023 / 2024 / 2025; Six Months Ended June 30, 2025 / 2026 (unaudited)
+Cost of revenue: 26; 752; 2,773; 1,019; 2,380
+Research and development: 422; 2,275; 6,338; 1,850; 9,741
+Sales and marketing: 76; 163; 911; 239; 3,808
+Bartz settlement: —; —; 1,500; —; —
+General and administrative: 68; 176; 1,123; 190; 1,050
+Total operating expenses: 592; 3,366; 12,645; 3,298; 16,979
+
+For illustrative purposes…below is what gross margins would be if you included 50% of R&D in COGS (arbitrary amount to show sensitivity).
+
+Anthropic gross margins: including 50% of R&D
+Illustrative margin = (revenue − reported COGS − 50% of R&D) ÷ revenue
+Reported-cost basis / Including 50% of R&D
+FY 2024: -94.8% / -389.5%
+FY 2025: 39.5% / -29.6%
+H1 2025: 12.4% / -67.2%
+H1 2026: 85.4% / 55.5%
+Source: Anthropic S-1, Note 8. Calculations use disclosed functional R&D expense.
+Illustrative reclassification—not a company-reported margin. Total operating income is unchanged.
+
+With 50% of R&D included in COGS, H1 2026 gross margin would be about 55.5%. Still pretty good tho. The point is that I don’t think the stated gross margins are very comparable to most other companies given the shelf-life on models. But if they do achieve recursive model training and need less R&D to build the new models….then…maybe it doesn’t matter anyway.
+
+Compute and infrastructure expense per dollar of revenue fell 81% from Q1 2025 to Q2 2026.
+
+Anthropic’s compute cost per $1 of revenue
+Q1 2025: $2.51
+Q2 2025: $1.77
+Q3 2025: $1.48
+Q4 2025: $1.44
+Q1 2026: $0.72
+Q2 2026: $0.48
+Source: Anthropic, PBC Form S-1, filed with the SEC on October 26, 2026. Quarterly compute and infrastructure expenses divided by quarterly revenue.
+
+source: Social Capital
+
+Profitability
+
+In H1, Anthropic had positive FCF of $3.4B, which is $3.9B of operating cash flow less $482M of capex. And before the SBC crowd comes out to say “what about SBC?!?!”….SBC was “only” $2.2B. So even after subtracting SBC, FCF was positive.
+
+Anthropic, PBC
+Consolidated Statements of Cash Flows
+(In millions)
+Year Ended December 31, 2023 / 2024 / 2025; Six Months Ended June 30, 2025 / 2026 (unaudited)
+Cash flows from operating activities:
+Net loss: (1,531); (8,309); (41,965); (12,969); (80,748)
+Adjustments to reconcile net loss to net cash provided by (used in) operating activities:
+Stock-based compensation expense: 29; 192; 1,158; 279; 2,185
+Depreciation and amortization: 3; 21; 40; 14; 97
+Change in fair value of convertible notes, derivative liabilities, and SAFEs: 1,045; 5,434; 34,308; 10,942; 72,388
+Donation matching program liability: —; —; 541; —; 126
+Recognition and change in fair value of other financial instruments: —; —; —; —; 8,720
+Other: —; 7; 11; 5; (7)
+Changes in operating assets and liabilities:
+Accounts receivable, net: (10); (90); (834); (384); (4,982)
+Prepaid expenses and other assets: (1,253); (3,190); 1,771; 212; 2,094
+Accounts payable, accrued expenses, and other liabilities: 84; 222; 2,079; 257; 2,679
+Lease liabilities: (1); —; 13; 7; (3)
+Deferred revenue: 7; 21; 241; 124; 1,380
+Net cash provided by (used in) operating activities: (1,627); (5,692); (2,637); (1,513); 3,929
+Cash flows from investing activities:
+Purchases of property and equipment: (2); (15); (131); (18); (482)
+Purchases of short-term investments: —; —; (3,082); —; (18,972)
+Sales and maturities of short-term investments: —; —; 213; —; 2,610
+Other investing activities: —; (7); (77); (31); (337)
+Net cash used in investing activities: (2); (22); (3,077); (49); (17,181)
+
+Adjusted operating margin goes from very negative to positive very quickly.
+
+Operating efficiency drives margin expansion
+Adjusted Operating Margin
+Q1’25: (221)%
+Q2’25: (129)%
+Q3’25: (93)%
+Q4’25: (84)%
+Q1’26: (13)%
+Q2’26: 19%
++240 ppts
+
+Revenue/FTE: Revenue per employee is $6.6M, up from $1.4M a year earlier 🤯
+
+Other Interesting Learnings
+
+Competitor Revenue Concentration Risk?
+
+Anthropic disclosed that 5-7% of their YTD revenue comes from companies using their products in violation of their policies.
+
+Applying the 6% midpoint to Q3 estimated ARR is ~$4B of ARR coming from current/future competitors 🤯
+
+What does this mean? This is primarily usage from other companies using Anthropic to “distill” their models so they can improve their own AI models. In other words…this is a “future/current competitor revenue concentration risk” lol
+
+Regular Customer Concentration Risk?
+
+Just two customers accounted for 24% of revenue in 2025. Both were below 10% in H1 2026, while customer C accounted for 11%.
+
+Year Ended December 31, 2023 / 2024 / 2025; Six Months Ended June 30, 2025 / 2026 (unaudited)
+Customer A: *; *; 12%; *; *
+Customer B: *; *; 12%; 18%; *
+Customer C: 43%; *; *; *; 11%
+Customer D: 11%; *; *; *; *
+* Less than 10% of total
+
+While the prior top 2 customers fell below 10% of total revenue, the top 5 customers still represent 21% of total revenue in Q3 2026.
+
+Share of Anthropic’s revenue from its top 5 customers
+Top 5 customers / All other customers
+Q1 2026: ~36% / ~64%
+Q3 2026: ~21% / ~79%
+Source: Anthropic, PBC Form S-1, filed with the SEC on October 26, 2026. Share of quarterly revenue from Anthropic’s top five customers vs. all other customers. The S-1 reports ~64% and ~79% for customers outside the top five; the top-five share is the remainder. No single customer exceeded 10% of revenue for Jan–Sep 2026.
+
+source: Social Capital
+
+Channel Risk
+
+So much revenue flows through the 3 primary CSPs (AWS, Azure, and Google Cloud)
+
+Anthropic’s growing CSP marketplace share
+Share of total revenue generated through cloud service provider marketplaces
+2023: 11%
+2024: 32%
+2025: 47%
+H1 2026: 48%
+Source: Anthropic S-1. Percentages approximate; 2026 covers the six months ended June 30.
+Measures Anthropic revenue sold through CSP marketplaces—not revenue retained by the CSPs.
+
+2nd Tier Auditors
+
+If Anthropic can use a 2nd-tier audit firm (Grant Thornton) through a year before a $2T IPO, then your little software company that has <0.05% of the valuation doesn’t need to use a Big 4 firm…
+
+Change in Independent Accountant
+On October 30, 2025, we engaged Ernst & Young LLP as our independent registered public accounting firm to audit our consolidated financial statements as of and for the year ended December 31, 2025, and dismissed Grant Thornton LLP as our independent registered public accounting firm, in each case as ratified by our board of directors.
+
+I have been pushing this for a long time.
+
+Most of you will never IPO. And the ones that do will take much longer than you expect. Many VCs push Big 4 auditors. And founders (especially first-timers) feel like it’s a signal that you’re a big deal if you have Big 4 auditors. It shouldn’t be…. They cost more money, take a lot more time, and your financials are rarely more accurate because of it.
+
+AI Pricing
+
+Anthropic’s revenue is generated based on two pricing models:
+
+- pay-for-intelligence pricing (consumption)
+- subscription-based pricing
+
+Consumption pricing rules for most AI products.
+
+Anthropic’s revenue mix by pricing model
+Consumption / Subscription
+2023: 95.1% / 4.9%
+2024: 74.6% / 25.4%
+2025: 82.8% / 17.2%
+H1 2025: 84.5% / 15.5%
+H1 2026: 80.2% / 19.8%
+Source: Anthropic S-1, Note 2. Shares calculated from disclosed revenue in millions.
+Full-year and first-half periods shown separately. H1 financial statements are unaudited.
+
+Definitions:
+
+Net Revenue Retention
+
+Reflects customer expansion, contraction, and churn as of a measurement date. We calculate Net Revenue Retention by dividing the Qualified Customers’ Current Period revenue by their Base Period revenue. A Qualified Customer is a customer with at least $1 of revenue during the Base Period, excluding subscribers to our Claude Pro and Max plans, whose fixed-price subscriptions do not reflect the expansion and contraction behavior this metric is intended to capture. The Base Period is the three months ending a year prior to the measurement date. The Current Period is the three months ending as of the measurement date.
+
+Run-Rate Revenue
+
+I’ve heard several companies recently adopting this definition (28 days * 13)
+
+An operating metric that refers to the estimated annualized value of our revenue-generating activity as of a measurement date, calculated as the sum of (i) our consumption-based fees during the trailing 28-day period ended on the measurement date, multiplied by 13, and (ii) our aggregate monthly subscription fees as of the measurement date, multiplied by 12. For purposes of calculating Run-Rate Revenue, consumption-based fees and subscription-based fees are derived from customer usage and active subscriptions.
+
+Compute Commitments
+
+Anthropic has made enormous compute commitments. It might be the right decision but it’s certainly a risk. Customers can reduce spending much faster than Anthropic can reduce its infrastructure obligations.
+
+Anthropic’s biggest compute deals
+Disclosed amounts, timing and the terms that matter
+Vendor / capacity | Disclosed amount | Timing | Key terms
+Broadcom / TPU leases | ~$161.2B¹ | 5-year leases | Quarterly rent; may start before delayed data centers are ready. Cancel only on default.
+Google / cloud | At least $114.5B | Apr 2026–Jul 2033 | Pay regardless of usage; shortfall true-ups. Cancel for uncured material breach.
+Amazon / cloud | At least $110B | May 2026–Apr 2036 | Pay regardless of usage; shortfall true-ups. Cancel for uncured material breach.
+Microsoft / cloud | At least $44.9B | Nov 2026–May 2033 | Pay regardless of usage; exceptions for uncured material breach or undelivered tranches.
+SpaceXAI / NVIDIA GPUs | Up to $120.5B | Through 2029 | After initial lock-ins end Jan/Mar 2027, either side can cancel on 90 days’ notice.
+Nscale / NVIDIA GPUs | Up to $44.6B | Through 2033 | Pay upon delivery and acceptance; financing efforts and limited termination rights.
+Lambda / NVIDIA GPUs | ~$41.3B | Through 2034 | Pay upon delivery and acceptance; $34.9B can terminate if facility lease is not secured on time.
+Additional TPU capacity² | Est. $125–150B | Delivery 2028–2031 | Depends on capacity, deployment and pricing. Excluded from commitments table.
+AMD / Helios systems | Expected >$20B³ | Initial tranche: 2027 | No fixed dollar commitment; deployment conditions apply. Excluded from commitments table.
+¹ Excludes interest. ² From TPU providers including Google. ³ If the full initial tranche is procured.
+Amounts include minimums, ceilings and estimates across different contract dates—not an additive commitments total.
+Source: Anthropic S-1, pp. 171–173 • October 26, 2026
+
+Weird Structure
+
+Their voting structure is weird.
+
+- They created a “Long-Term Benefit Trust” which is a committee that selects 4 of the 7 board members. These are “financially disinterested trustees with expertise spanning AI safety, national security, public policy, and social enterprise”.
+- A separate founder-held share carries 50.1% of voting power on matters submitted to common stockholders. This is a single share (that controls common stock majority vote) that is controlled by 7 people. So even if the founders sold 98% of their stock, they would still have majority control (filing says they will be removed if they don’t hold >2% of their IPO-date holdings).
+
+SEVEN CO-FOUNDERS. ONE SHARE.
+1 CLASS F SHARE
+50.1% VOTING POWER
+ONE SHARE TO RULE THEM ALL.
+
+ChatGPT’s take on Anthropic’s single founder-controlled share
+
+Final Thoughts
+
+How Anthropic’s IPO performs and every subsequent earnings release will move entire markets (software and AI companies especially).
+
+I have no idea if Anthropic should be valued at $1.5T, $2T, or even $2.5T. The next 6-12 months are probably going to be very bumpy for the stock.
+
+I look forward to watching…

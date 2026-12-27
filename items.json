@@ -410,6 +410,32 @@
   "added_at": "2026-12-23T11:12+08:00"
  },
  {
+  "id": "cur-35669035ca53",
+  "kind": "curated",
+  "type": "article",
+  "source": "coryzue.com",
+  "title": "Goodbye, Indie Hacking",
+  "link": "https://www.coryzue.com/writing/the-end-of-an-era/",
+  "date": "2026-12-22",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-35669035ca53.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-35669035ca53.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-35669035ca53.orig.txt"
+   }
+  ],
+  "title_zh": "退出独立开发：营收下滑八成后转向 AI 初创",
+  "added_at": "2026-12-27T22:19+08:00"
+ },
+ {
   "id": "cur-6a6961da0761",
   "kind": "curated",
   "type": "article",
@@ -574,6 +600,32 @@
    }
   ],
   "added_at": "2026-12-22T09:13+08:00"
+ },
+ {
+  "id": "cur-84e80d449a67",
+  "kind": "curated",
+  "type": "article",
+  "source": "Clouded Judgement",
+  "title": "Clouded Judgement 12.18.26 - Price Per Task",
+  "link": "https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per",
+  "date": "2026-12-18",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-84e80d449a67.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-84e80d449a67.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-84e80d449a67.orig.txt"
+   }
+  ],
+  "title_zh": "从 token 单价到单任务成本：AI 推理经济性变化",
+  "added_at": "2026-12-27T22:19+08:00"
  },
  {
   "id": "cur-11ca3a06d717",
@@ -1803,6 +1855,32 @@
    }
   ],
   "added_at": "2026-12-14T14:24+08:00"
+ },
+ {
+  "id": "cur-6adc200fb4c4",
+  "kind": "curated",
+  "type": "article",
+  "source": "drawsolve.com",
+  "title": "I quit big tech to build with AI",
+  "link": "https://drawsolve.com/blog/building-with-ai",
+  "date": "2026-12-03",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-6adc200fb4c4.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-6adc200fb4c4.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-6adc200fb4c4.orig.txt"
+   }
+  ],
+  "title_zh": "独立开发者用AI五个月打造工程计算工具",
+  "added_at": "2026-12-27T22:19+08:00"
  },
  {
   "id": "cx-248-buffett-omaha",
@@ -3983,6 +4061,32 @@
   "added_at": "2026-11-09T09:15+08:00"
  },
  {
+  "id": "cur-ab9dc8df3d41",
+  "kind": "curated",
+  "type": "article",
+  "source": "matteoraso.github.io",
+  "title": "I'm not convinced the AI bubble exists",
+  "link": "https://matteoraso.github.io/im-not-convinced-the-ai-bubble-exists.html#im-not-convinced-the-ai-bubble-exists",
+  "date": "2026-11-08",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-ab9dc8df3d41.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-ab9dc8df3d41.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-ab9dc8df3d41.orig.txt"
+   }
+  ],
+  "title_zh": "AI 泡沫论未必成立：资本开支、营收增长与估值分析",
+  "added_at": "2026-12-27T22:19+08:00"
+ },
+ {
   "id": "cur-417531680267",
   "kind": "curated",
   "type": "article",
@@ -4451,6 +4555,32 @@
   "added_at": "2026-11-08T20:30+08:00"
  },
  {
+  "id": "cur-5e3ffc34d603",
+  "kind": "curated",
+  "type": "article",
+  "source": "OnlyCFO",
+  "title": "7 Ways to Handle Your AI Gross Margin Problem",
+  "link": "https://www.onlycfo.io/p/7-ways-to-handle-your-ai-gross-margin",
+  "date": "2026-11-06",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-5e3ffc34d603.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-5e3ffc34d603.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-5e3ffc34d603.orig.txt"
+   }
+  ],
+  "title_zh": "AI 定价与毛利率的七种解法",
+  "added_at": "2026-12-27T22:19+08:00"
+ },
+ {
   "id": "cx-175-baibaoguo",
   "kind": "curated",
   "type": "caixin",
@@ -4657,6 +4787,32 @@
   "added_at": "2026-11-14T11:18+08:00"
  },
  {
+  "id": "cur-ba3b08d2791f",
+  "kind": "curated",
+  "type": "article",
+  "source": "marcarea.com",
+  "title": "The end of freelance web development",
+  "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+  "date": "2026-11-04",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-ba3b08d2791f.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-ba3b08d2791f.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-ba3b08d2791f.orig.txt"
+   }
+  ],
+  "title_zh": "自由职业Web开发者的AI转型实验",
+  "added_at": "2026-12-27T22:19+08:00"
+ },
+ {
   "id": "cx-172-fire-cadre",
   "kind": "curated",
   "type": "caixin",
@@ -4811,6 +4967,32 @@
   ],
   "title_zh": "SpaceX 算力扩张：2027 年 13GW 数据中心与自建供电方案",
   "added_at": "2026-12-27T22:12+08:00"
+ },
+ {
+  "id": "cur-b627c0b30e9e",
+  "kind": "curated",
+  "type": "article",
+  "source": "menlovc.com",
+  "title": "2026: The State of Enterprise AI | Menlo Ventures",
+  "link": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+  "date": "2026-11-03",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-b627c0b30e9e.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-b627c0b30e9e.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-b627c0b30e9e.orig.txt"
+   }
+  ],
+  "title_zh": "2026企业AI现状：智能体推动支出跃升",
+  "added_at": "2026-12-27T22:19+08:00"
  },
  {
   "id": "cx-162-paid-jobhunt",
@@ -5951,6 +6133,32 @@
   ],
   "title_zh": "机器人正来抢那些尚不存在的工作",
   "added_at": "2026-10-30T07:26+08:00"
+ },
+ {
+  "id": "cur-fe5be2bee6ae",
+  "kind": "curated",
+  "type": "article",
+  "source": "OnlyCFO",
+  "title": "🚀 Anthropic’s S-1: Finance Takeaways",
+  "link": "https://www.onlycfo.io/p/anthropics-s-1-finance-takeaways",
+  "date": "2026-10-26",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-fe5be2bee6ae.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-fe5be2bee6ae.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-fe5be2bee6ae.orig.txt"
+   }
+  ],
+  "title_zh": "Anthropic S-1 财务要点解读",
+  "added_at": "2026-12-27T22:19+08:00"
  },
  {
   "id": "cur-65f01364ca7f",
