@@ -775,6 +775,32 @@
   "added_at": "2026-12-22T09:07+08:00"
  },
  {
+  "id": "cur-1d3bb43c8e83",
+  "kind": "curated",
+  "type": "article",
+  "source": "The Generalist",
+  "title": "Modal CEO Erik Bernhardsson: \"You need a little disrespect for reality\"",
+  "link": "https://www.generalist.com/p/modal-ceo-erik-bernhardsson-you-need",
+  "date": "2026-12-15",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-1d3bb43c8e83.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-1d3bb43c8e83.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-1d3bb43c8e83.orig.txt"
+   }
+  ],
+  "title_zh": "Modal CEO 谈 AI 云基础设施、组织速度与算力周期",
+  "added_at": "2026-12-27T23:19+08:00"
+ },
+ {
   "id": "cx-275-expand-demand",
   "kind": "curated",
   "type": "caixin",
