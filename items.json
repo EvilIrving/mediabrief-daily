@@ -1,5 +1,93 @@
 [
  {
+  "id": "cx-297-cao-jie-130",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "民法学家曹杰诞辰130周年：在时代嬗变中走出“顶真”人生｜纪念",
+  "link": "https://mini.caixin.com/2026-12-29/102519919.html",
+  "date": "2026-12-29",
+  "author": "陈宝成",
+  "issue": "财新mini+",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-297-cao-jie-130.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-297-cao-jie-130.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-29T10:38+08:00"
+ },
+ {
+  "id": "cx-296-patent-pricing-game",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "从“谁来裁”到“怎么算”：全球通信专利定价的6年博弈",
+  "link": "https://opinion.caixin.com/2026-12-28/102519508.html",
+  "date": "2026-12-28",
+  "author": "李静冰",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-296-patent-pricing-game.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-296-patent-pricing-game.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-29T10:38+08:00"
+ },
+ {
+  "id": "cx-298-road-near-far",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "路有远近｜亲历",
+  "link": "https://mini.caixin.com/2026-12-28/102519478.html",
+  "date": "2026-12-28",
+  "author": "王昶",
+  "issue": "财新mini+",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-298-road-near-far.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-298-road-near-far.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-29T10:38+08:00"
+ },
+ {
+  "id": "cx-299-open-trial-justice",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "让律师签保密协议？没有庭审公开就没有公正",
+  "link": "https://opinion.caixin.com/2026-12-28/102519656.html",
+  "date": "2026-12-28",
+  "author": "邹佳铭",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-299-open-trial-justice.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-299-open-trial-justice.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-29T10:38+08:00"
+ },
+ {
   "id": "cx-294-datacenter-constraints",
   "kind": "curated",
   "type": "caixin",
