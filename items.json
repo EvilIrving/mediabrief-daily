@@ -476,7 +476,7 @@
     "url": "txt/cur-35669035ca53.orig.txt"
    }
   ],
-  "title_zh": "退出独立开发：营收下滑八成后转向 AI 初创",
+  "title_zh": "再见，独立黑客",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -502,7 +502,7 @@
     "url": "txt/cur-62afc6f113fa.orig.txt"
    }
   ],
-  "title_zh": "YC 的 AI 原生转型：从加速器到软件公司",
+  "title_zh": "Y Combinator 如何通过人工智能实现自我革新 | Jared Friedman，Y Combinator",
   "added_at": "2026-12-27T22:22+08:00"
  },
  {
@@ -528,7 +528,7 @@
     "url": "txt/cur-6a6961da0761.orig.txt"
    }
   ],
-  "title_zh": "用 Specular 审计 Apache Iceberg 核心代码发现了什么",
+  "title_zh": "我在Apache Iceberg核心上运行Specular时发现的",
   "added_at": "2026-12-26T22:05+08:00"
  },
  {
@@ -554,7 +554,7 @@
     "url": "txt/cur-2c0895affed9.orig.txt"
    }
   ],
-  "title_zh": "循环 Transformer、DGX Spark 上的 Qwen4 与开源权重差距",
+  "title_zh": "循环式Transformer、DGX Spark上的Qwen4以及开源权重差距",
   "added_at": "2026-12-26T22:05+08:00"
  },
  {
@@ -646,7 +646,7 @@
     "url": "txt/cur-2f89f457c1f3.orig.txt"
    }
   ],
-  "title_zh": "当代 Web 架构修复手册",
+  "title_zh": "现代 Web 架构",
   "added_at": "2026-12-26T22:05+08:00"
  },
  {
@@ -694,7 +694,7 @@
     "url": "txt/cur-84e80d449a67.orig.txt"
    }
   ],
-  "title_zh": "从 token 单价到单任务成本：AI 推理经济性变化",
+  "title_zh": "Clouded Judgement 12.18.26 - 每项任务的价格",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -720,7 +720,7 @@
     "url": "txt/cur-47133f177696.orig.txt"
    }
   ],
-  "title_zh": "Databricks开源Unity Ontology：企业AI上下文层之争",
+  "title_zh": "争夺上下文层的战役：为什么Databricks将Unity本体开源",
   "added_at": "2026-12-27T22:21+08:00"
  },
  {
@@ -767,7 +767,7 @@
     "url": "txt/cur-d7ed07e784d4.orig.txt"
    }
   ],
-  "title_zh": "谎言、该死的谎言与 AI 基准测试",
+  "title_zh": "谎言、该死的谎言和人工智能 ",
   "added_at": "2026-12-26T22:08+08:00"
  },
  {
@@ -793,7 +793,7 @@
     "url": "txt/cur-bb3d53942d34.orig.txt"
    }
   ],
-  "title_zh": "2026 年 AI 现状报告：智能体接管 token 用量与推理经济",
+  "title_zh": "2026 年人工智能发展现状",
   "added_at": "2026-12-27T22:24+08:00"
  },
  {
@@ -841,7 +841,7 @@
     "url": "txt/cur-1d3bb43c8e83.orig.txt"
    }
   ],
-  "title_zh": "Modal CEO 谈 AI 云基础设施、组织速度与算力周期",
+  "title_zh": "Modal首席执行官Erik Bernhardsson：“你需要对现实有一点不敬”",
   "added_at": "2026-12-27T23:19+08:00"
  },
  {
@@ -889,7 +889,7 @@
     "url": "txt/cur-4ef145475cfe.orig.txt"
    }
   ],
-  "title_zh": "AI 资产负债表的另一面：保险为未知损失定价",
+  "title_zh": "另一份人工智能资产负债表",
   "added_at": "2026-12-27T22:12+08:00"
  },
  {
@@ -915,7 +915,7 @@
     "url": "txt/cur-1fb868b44ae2.orig.txt"
    }
   ],
-  "title_zh": "OpenAI 如何构建 ChatGPT 的聊天广告系统",
+  "title_zh": "OpenAI 如何构建 ChatGPT 的广告栈：聊天式广告系统的简介",
   "added_at": "2026-12-27T22:21+08:00"
  },
  {
@@ -1129,7 +1129,7 @@
     "url": "txt/cur-875abf782097.orig.txt"
    }
   ],
-  "title_zh": "美国数据中心施工人力：局部短缺、模块化与工资溢价",
+  "title_zh": "美国是否快要用完建设数据中心的人力？",
   "added_at": "2026-12-27T22:04+08:00"
  },
  {
@@ -1353,6 +1353,32 @@
   "added_at": "2026-12-14T15:07+08:00"
  },
  {
+  "id": "cur-4377941bd656",
+  "kind": "curated",
+  "type": "article",
+  "source": "Anthropic Research (via Olshansk/rss-feeds)",
+  "title": "Understanding the acceleration in AI capabilities",
+  "link": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+  "date": "2026-12-10T08:00+08:00",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-4377941bd656.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-4377941bd656.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-4377941bd656.orig.txt"
+   }
+  ],
+  "title_zh": "了解人工智能能力的加速发展",
+  "added_at": "2026-12-29T09:44+08:00"
+ },
+ {
   "id": "cur-0dde7744e969",
   "kind": "curated",
   "type": "podcast",
@@ -1423,7 +1449,7 @@
     "url": "txt/cur-20363e127177.orig.txt"
    }
   ],
-  "title_zh": "AI 收入增长未放缓的三种情景",
+  "title_zh": "如果人工智能收入增长不放缓，会发生什么？",
   "added_at": "2026-12-27T22:01+08:00"
  },
  {
@@ -1497,7 +1523,7 @@
     "url": "txt/cur-c4edc79ad004.orig.txt"
    }
   ],
-  "title_zh": "Spotify 用 Portal 把 Claude Code 的 token 消耗降低约 90%",
+  "title_zh": "Spotify如何使用Portal将Claude代码令牌减少90%",
   "added_at": "2026-12-27T22:24+08:00"
  },
  {
@@ -1645,7 +1671,7 @@
     "url": "txt/cur-0d5f0719e6b2.orig.txt"
    }
   ],
-  "title_zh": "Copilot Fusion：逐轮路由模型与工作流，以三分之一成本居首",
+  "title_zh": "Copilot Fusion：编码代理排名第一，成本仅为三分之一",
   "added_at": "2026-12-27T22:12+08:00"
  },
  {
@@ -2079,7 +2105,7 @@
     "url": "txt/cur-6adc200fb4c4.orig.txt"
    }
   ],
-  "title_zh": "独立开发者用AI五个月打造工程计算工具",
+  "title_zh": "我离开了大型科技公司，开始用人工智能进行创造",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -2504,7 +2530,7 @@
     "url": "txt/cur-1aac4b3cae94.orig.txt"
    }
   ],
-  "title_zh": "组织内的 AI 断层：三人小团队飞速产出，公司整体却难以受益",
+  "title_zh": "组织的人工智能差距",
   "added_at": "2026-12-27T22:01+08:00"
  },
  {
@@ -2574,7 +2600,7 @@
     "url": "txt/cur-b4134d649037.orig.txt"
    }
   ],
-  "title_zh": "€1 邮箱为何因 NIS2 无法开卖",
+  "title_zh": "为什么我不能以1欧元的价格向您出售电子邮件收件箱",
   "added_at": "2026-12-27T22:21+08:00"
  },
  {
@@ -3290,7 +3316,7 @@
     "url": "txt/cur-a4ea85254a88.orig.txt"
    }
   ],
-  "title_zh": "公开评测的失效与智能体衡量",
+  "title_zh": "公共评估的运作方式、失败原因以及应做出哪些改变",
   "added_at": "2026-12-27T22:14+08:00"
  },
  {
@@ -3615,7 +3641,7 @@
     "url": "txt/cur-5ca84560bd57.orig.txt"
    }
   ],
-  "title_zh": "AI时代的一人公司：2026年实战方法、瓶颈与用人时机",
+  "title_zh": "2026 年，独行创业者将如何利用人工智能来创办初创企业？",
   "added_at": "2026-12-27T22:22+08:00"
  },
  {
@@ -4335,7 +4361,7 @@
     "url": "txt/cur-ab9dc8df3d41.orig.txt"
    }
   ],
-  "title_zh": "AI 泡沫论未必成立：资本开支、营收增长与估值分析",
+  "title_zh": "我不相信存在人工智能泡沫",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -4829,7 +4855,7 @@
     "url": "txt/cur-5e3ffc34d603.orig.txt"
    }
   ],
-  "title_zh": "AI 定价与毛利率的七种解法",
+  "title_zh": "解决人工智能毛利率问题的 7 种方法",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -4986,7 +5012,7 @@
     "url": "txt/cur-96d28f451942.orig.txt"
    }
   ],
-  "title_zh": "Intuit CEO 谈会计行业的 AI 转型与平台战略",
+  "title_zh": "采访Intuit首席执行官Sasan Goodarzi，探讨会计与人工智能",
   "added_at": "2026-12-27T22:08+08:00"
  },
  {
@@ -5061,7 +5087,7 @@
     "url": "txt/cur-ba3b08d2791f.orig.txt"
    }
   ],
-  "title_zh": "自由职业Web开发者的AI转型实验",
+  "title_zh": "自由职业网页开发的终结",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -5217,7 +5243,7 @@
     "url": "txt/cur-3fe0fd7bc0ae.orig.txt"
    }
   ],
-  "title_zh": "SpaceX 算力扩张：2027 年 13GW 数据中心与自建供电方案",
+  "title_zh": "埃隆又来了：SpaceX将成为全球最大的AI云",
   "added_at": "2026-12-27T22:12+08:00"
  },
  {
@@ -5243,7 +5269,7 @@
     "url": "txt/cur-b627c0b30e9e.orig.txt"
    }
   ],
-  "title_zh": "2026企业AI现状：智能体推动支出跃升",
+  "title_zh": "2026：企业人工智能现状 | Menlo Ventures",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -5555,7 +5581,7 @@
     "url": "txt/cur-a78801b83036.orig.txt"
    }
   ],
-  "title_zh": "高盛收窄 Claude Code 权限，交易员与银行家被排除",
+  "title_zh": "高盛正从其银行家和交易员手中撤回Claude Code",
   "added_at": "2026-12-27T22:22+08:00"
  },
  {
@@ -5943,7 +5969,7 @@
     "url": "txt/cur-e3a9f9666933.orig.txt"
    }
   ],
-  "title_zh": "智能体时代SaaS定价需保持灵活",
+  "title_zh": "随着人工智能重塑SaaS，企业需要具备灵活调整能力的定价策略",
   "added_at": "2026-12-27T22:21+08:00"
  },
  {
@@ -6461,7 +6487,7 @@
     "url": "txt/cur-fe5be2bee6ae.orig.txt"
    }
   ],
-  "title_zh": "Anthropic S-1 财务要点解读",
+  "title_zh": "🚀 Anthropic的S-1招股书：财务要点",
   "added_at": "2026-12-27T22:19+08:00"
  },
  {
@@ -8313,7 +8339,7 @@
     "url": "txt/cur-ee61659f9646.orig.txt"
    }
   ],
-  "title_zh": "智能体自我组织与企业管理的转向",
+  "title_zh": "小点和蜂群",
   "added_at": "2026-12-27T21:53+08:00"
  },
  {
@@ -8379,7 +8405,7 @@
     "url": "txt/cur-fd33487c9d3d.orig.txt"
    }
   ],
-  "title_zh": "沙箱不足以约束越界智能体",
+  "title_zh": "沙盒机制是否足以遏制恶意代理？",
   "added_at": "2026-12-27T21:55+08:00"
  },
  {
@@ -8405,7 +8431,7 @@
     "url": "txt/cur-d046b8ba5d18.orig.txt"
    }
   ],
-  "title_zh": "Claude 自动评估工具实测：数据探索比生成评估器更重要",
+  "title_zh": "Claude 的新自动评估工具",
   "added_at": "2026-12-27T22:01+08:00"
  },
  {
@@ -8431,7 +8457,7 @@
     "url": "txt/cur-fb6067b5bbd7.orig.txt"
    }
   ],
-  "title_zh": "机器人能做什么工作：任务暴露、成本与就业影响",
+  "title_zh": "机器人能做什么工作？",
   "added_at": "2026-12-27T22:14+08:00"
  },
  {
