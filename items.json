@@ -2907,6 +2907,32 @@
   "added_at": "2026-12-14T13:08+08:00"
  },
  {
+  "id": "cur-bb6513abbd4e",
+  "kind": "curated",
+  "type": "article",
+  "source": "Quarkslab",
+  "title": "I'll Have a Raw JSON, Please: Leaking a LangChain Assistant Through Format Coercion",
+  "link": "https://blog.quarkslab.com/ill-have-a-raw-json-please-leaking-a-langchain-assistant-through-format-coercion.html",
+  "date": "2026-11-26",
+  "audio_url": null,
+  "txt": [
+   {
+    "label": "总结",
+    "url": "txt/cur-bb6513abbd4e.txt"
+   },
+   {
+    "label": "译文",
+    "url": "txt/cur-bb6513abbd4e.zh.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cur-bb6513abbd4e.orig.txt"
+   }
+  ],
+  "title_zh": "请给我一个原始JSON：通过格式强制泄漏LangChain助手",
+  "added_at": "2026-12-29T09:46+08:00"
+ },
+ {
   "id": "cur-c9b66540c3c6",
   "kind": "curated",
   "type": "podcast",
