@@ -15623,6 +15623,50 @@
   "added_at": "2026-10-18T03:21+08:00"
  },
  {
+  "id": "cx-322-tencent-bytedance-war",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "腾讯字节全面战争｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-03-12/101674467.html",
+  "date": "2021-03-12",
+  "author": "关聪 钱童",
+  "issue": "财新周刊 2021年第10期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-322-tencent-bytedance-war.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-322-tencent-bytedance-war.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-321-huolala-regulation",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊|货拉拉如何赚钱？谁来监管？",
+  "link": "https://weekly.caixin.com/2021-03-06/101671553.html",
+  "date": "2021-03-06",
+  "author": "包志明 杨雪",
+  "issue": "财新周刊 2021年第9期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-321-huolala-regulation.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-321-huolala-regulation.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
   "id": "cur-cd810a923d14",
   "kind": "curated",
   "type": "article",
@@ -15649,6 +15693,72 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cx-318-baowu-expansion",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊|宝武大扩张",
+  "link": "https://weekly.caixin.com/2021-02-27/101667969.html",
+  "date": "2021-02-27",
+  "author": "罗国平 赵煊",
+  "issue": "财新周刊 2021年第8期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-318-baowu-expansion.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-318-baowu-expansion.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-319-relx-vape",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "是烟草还是高科技 悦刻能火多久｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-02-27/101667972.html",
+  "date": "2021-02-27",
+  "author": "杨雪，屈运栩",
+  "issue": "财新周刊 2021年第8期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-319-relx-vape.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-319-relx-vape.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-320-djibouti-port-dispute",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊|暗战“非洲之角”",
+  "link": "https://weekly.caixin.com/2021-02-27/101667974.html",
+  "date": "2021-02-27",
+  "author": "尉奕阳",
+  "issue": "财新周刊 2021年第8期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-320-djibouti-port-dispute.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-320-djibouti-port-dispute.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
   "id": "cur-657df9d55fbe",
   "kind": "curated",
   "type": "article",
@@ -15673,6 +15783,72 @@
   ],
   "title_zh": "在你用 memo() 之前",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cx-316-china-europe-railway",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜中欧班列非常爆发",
+  "link": "https://weekly.caixin.com/2021-02-20/101664977.html",
+  "date": "2021-02-20",
+  "author": "贾天琼 白宇洁",
+  "issue": "财新周刊 2021年第7期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-316-china-europe-railway.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-316-china-europe-railway.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-317-hna-ownership-history",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "海航变形记｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-02-20/101664943.html",
+  "date": "2021-02-20",
+  "author": "季天琴 于宁 黄荣",
+  "issue": "财新周刊 2021年第7期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-317-hna-ownership-history.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-317-hna-ownership-history.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-315-hna-bankruptcy-restructuring",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "万亿海航系破产重整｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-02-19/101664895.html",
+  "date": "2021-02-19",
+  "author": "于宁 王娟娟",
+  "issue": "财新周刊 2021年第7期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-315-hna-bankruptcy-restructuring.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-315-hna-bankruptcy-restructuring.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
  },
  {
   "id": "cx-26-royole",
@@ -15727,6 +15903,138 @@
   "added_at": "2026-10-19T11:46+08:00"
  },
  {
+  "id": "cx-314-hongkong-nano-flats",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜香港“纳米楼”故事",
+  "link": "https://weekly.caixin.com/2021-01-30/101658089.html",
+  "date": "2021-01-30",
+  "author": "周文敏",
+  "issue": "财新周刊 2021年第5期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-314-hongkong-nano-flats.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-314-hongkong-nano-flats.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-312-tianqi-lithium-debt",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜“锂王”的尴尬",
+  "link": "https://weekly.caixin.com/2021-01-23/101654667.html",
+  "date": "2021-01-23",
+  "author": "罗国平 卢羽桐",
+  "issue": "财新周刊 2021年第4期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-312-tianqi-lithium-debt.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-312-tianqi-lithium-debt.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-313-xinba-livestream-regulation",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "谁来监管辛巴｜编辑荐读",
+  "link": "https://weekly.caixin.com/2021-01-23/101654668.html",
+  "date": "2021-01-23",
+  "author": "关聪 原瑞阳",
+  "issue": "财新周刊 2021年第4期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-313-xinba-livestream-regulation.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-313-xinba-livestream-regulation.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-311-chip-shortage",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "一“芯”难求｜编辑荐读",
+  "link": "https://weekly.caixin.com/2021-01-16/101651534.html",
+  "date": "2021-01-16",
+  "author": "屈慧",
+  "issue": "财新周刊 2021年第3期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-311-chip-shortage.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-311-chip-shortage.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-310-tencent-huawei-game-channel",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜腾讯游戏战华为",
+  "link": "https://weekly.caixin.com/2021-01-09/101648507.html",
+  "date": "2021-01-09",
+  "author": "关聪，张而弛，屈运栩",
+  "issue": "财新周刊 2021年第2期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-310-tencent-huawei-game-channel.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-310-tencent-huawei-game-channel.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-309-platform-antitrust-start",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "反垄断“萌牙”｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-01-08/101648195.html",
+  "date": "2021-01-08",
+  "author": "钱童 原瑞阳",
+  "issue": "财新周刊 2021年第2期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-309-platform-antitrust-start.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-309-platform-antitrust-start.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
   "id": "cur-ffb36d12dab5",
   "kind": "curated",
   "type": "article",
@@ -15751,6 +16059,50 @@
   ],
   "title_zh": "Ditherpunk：我一直想读到的单色图像抖动文章",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cx-307-youzu-santi",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "许垚死刑 回看游族之殇｜深度回放",
+  "link": "https://weekly.caixin.com/2021-01-02/101645961.html",
+  "date": "2021-01-02",
+  "author": "关聪",
+  "issue": "财新周刊 2021年第1期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-307-youzu-santi.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-307-youzu-santi.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
+ },
+ {
+  "id": "cx-308-truck-shift",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜卡车变道",
+  "link": "https://weekly.caixin.com/2021-01-02/101645962.html",
+  "date": "2021-01-02",
+  "author": "安丽敏",
+  "issue": "财新周刊 2021年第1期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-308-truck-shift.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-308-truck-shift.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T22:21+08:00"
  },
  {
   "id": "cx-53-gambling-funds",
