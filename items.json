@@ -88,6 +88,28 @@
   "added_at": "2026-12-30T08:48+08:00"
  },
  {
+  "id": "cx-303-shanghai-taxi",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "出租车只少了11%，为何体验却断崖式下降",
+  "link": "https://opinion.caixin.com/2026-12-29/102520086.html",
+  "date": "2026-12-29",
+  "author": "蒉莺春",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-303-shanghai-taxi.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-303-shanghai-taxi.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T08:54+08:00"
+ },
+ {
   "id": "cx-296-patent-pricing-game",
   "kind": "curated",
   "type": "caixin",
