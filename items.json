@@ -8812,6 +8812,28 @@
   "added_at": "2026-10-30T22:13+08:00"
  },
  {
+  "id": "cx-306-food-delivery-subsidy",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜外卖平台停补之后",
+  "link": "https://weekly.caixin.com/2026-09-26/102488803.html",
+  "date": "2026-09-26",
+  "author": "冯奕铭、包云红",
+  "issue": "财新周刊 2026年第38期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-306-food-delivery-subsidy.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-306-food-delivery-subsidy.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T19:22+08:00"
+ },
+ {
   "id": "cur-4b83598dbd94",
   "kind": "curated",
   "type": "article",
@@ -15254,6 +15276,28 @@
   "added_at": "2026-10-11T05:11+08:00"
  },
  {
+  "id": "cx-305-haidilao-winter",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜海底捞过冬",
+  "link": "https://weekly.caixin.com/2022-02-26/101847315.html",
+  "date": "2022-02-26",
+  "author": "沈欣悦",
+  "issue": "财新周刊 2022年第8期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-305-haidilao-winter.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-305-haidilao-winter.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T19:22+08:00"
+ },
+ {
   "id": "cur-810c23f529df",
   "kind": "curated",
   "type": "article",
@@ -15325,6 +15369,28 @@
   ],
   "title_zh": "如何在多 GPU 上训练超大模型？",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cx-304-online-music",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜在线音乐变局",
+  "link": "https://weekly.caixin.com/2021-08-21/101758173.html",
+  "date": "2021-08-21",
+  "author": "关聪",
+  "issue": "财新周刊 2021年第33期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-304-online-music.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-304-online-music.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T19:22+08:00"
  },
  {
   "id": "cur-b50930ee63b8",
