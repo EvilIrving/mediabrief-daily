@@ -15471,6 +15471,160 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cx-355-china-cloud-war",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "中国云全面战争｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-06-19/101729030.html",
+  "date": "2021-06-19",
+  "author": "张而弛",
+  "issue": "财新周刊 2021年第24期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-355-china-cloud-war.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-355-china-cloud-war.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-356-fan-economy-distortion",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "“饭圈”生态畸变｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-06-19/101729031.html",
+  "date": "2021-06-19",
+  "author": "关聪",
+  "issue": "财新周刊 2021年第24期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-356-fan-economy-distortion.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-356-fan-economy-distortion.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-357-yunnan-aluminum-power",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜云南“铝谷”供电难题",
+  "link": "https://weekly.caixin.com/2021-06-19/101729040.html",
+  "date": "2021-06-19",
+  "author": "罗国平，陈雪婉，王婧",
+  "issue": "财新周刊 2021年第24期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-357-yunnan-aluminum-power.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-357-yunnan-aluminum-power.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-354-hydrogen-vehicles",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "氢汽车还有多远｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-06-11/101725917.html",
+  "date": "2021-06-11",
+  "author": "白宇洁 刘雨锟 文思敏",
+  "issue": "财新周刊 2021年第23期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-354-hydrogen-vehicles.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-354-hydrogen-vehicles.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-350-new-consumer-brands",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜新式茶饮美妆狂飙 国潮里的流量明星能走多远？",
+  "link": "https://weekly.caixin.com/2021-06-05/101723231.html",
+  "date": "2021-06-05",
+  "author": "沈欣悦",
+  "issue": "财新周刊 2021年第22期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-350-new-consumer-brands.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-350-new-consumer-brands.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-352-southeast-asia-internet-merger",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜东南亚互联网巨头“三国杀”",
+  "link": "https://weekly.caixin.com/2021-06-05/101723237.html",
+  "date": "2021-06-05",
+  "author": "尉奕阳（发自香港）",
+  "issue": "财新周刊 2021年第22期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-352-southeast-asia-internet-merger.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-352-southeast-asia-internet-merger.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-353-centralized-land-supply",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜集中供地初现成效",
+  "link": "https://weekly.caixin.com/2021-06-05/101723236.html",
+  "date": "2021-06-05",
+  "author": "牛牧江曲 王婧",
+  "issue": "财新周刊 2021年第22期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-353-centralized-land-supply.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-353-centralized-land-supply.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
   "id": "cur-c4187a39ed69",
   "kind": "curated",
   "type": "article",
@@ -15523,6 +15677,94 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cx-348-jd-logistics-valuation",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜京东物流贵不贵",
+  "link": "https://weekly.caixin.com/2021-05-29/101719839.html",
+  "date": "2021-05-29",
+  "author": "原瑞阳 屈运栩",
+  "issue": "财新周刊 2021年第21期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-348-jd-logistics-valuation.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-348-jd-logistics-valuation.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-349-steel-price-rollercoaster",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜钢铁“过山车”",
+  "link": "https://weekly.caixin.com/2021-05-29/101719825.html",
+  "date": "2021-05-29",
+  "author": "罗国平 赵煊 卢羽桐",
+  "issue": "财新周刊 2021年第21期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-349-steel-price-rollercoaster.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-349-steel-price-rollercoaster.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-351-power-peak-shortage",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "新一轮电荒从何而来？为什么会常态化？｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-05-29/101719829.html",
+  "date": "2021-05-29",
+  "author": "陈雪婉 白宇洁 罗国平",
+  "issue": "财新周刊 2021年第21期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-351-power-peak-shortage.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-351-power-peak-shortage.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-347-chip-shortage-manufacturing",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "席卷整个制造业的芯片荒会改变什么？｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-05-28/101719154.html",
+  "date": "2021-05-28",
+  "author": "屈慧 何书静 翟少辉 刘雨锟",
+  "issue": "财新周刊 2021年第21期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-347-chip-shortage-manufacturing.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-347-chip-shortage-manufacturing.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
   "id": "cx-16-ambiguous-south",
   "kind": "curated",
   "type": "caixin",
@@ -15569,6 +15811,182 @@
    }
   ],
   "added_at": "2026-10-19T03:47+08:00"
+ },
+ {
+  "id": "cx-345-natural-gas-rivalry",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜角逐天然气",
+  "link": "https://weekly.caixin.com/2021-05-22/101716585.html",
+  "date": "2021-05-22",
+  "author": "罗国平 赵煊",
+  "issue": "财新周刊 2021年第20期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-345-natural-gas-rivalry.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-345-natural-gas-rivalry.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-343-cross-border-ecommerce-unicorns",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜跨境电商隐形独角兽",
+  "link": "https://weekly.caixin.com/2021-05-15/101713196.html",
+  "date": "2021-05-15",
+  "author": "原瑞阳",
+  "issue": "财新周刊 2021年第19期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-343-cross-border-ecommerce-unicorns.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-343-cross-border-ecommerce-unicorns.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-344-founder-restructuring",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "细解方正重整方案 激烈博弈如何成交｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-05-15/101713206.html",
+  "date": "2021-05-15",
+  "author": "王娟娟 于宁 吴雨俭",
+  "issue": "财新周刊 2021年第19期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-344-founder-restructuring.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-344-founder-restructuring.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-346-new-game-studios",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜手游新贵出道",
+  "link": "https://weekly.caixin.com/2021-05-15/101713210.html",
+  "date": "2021-05-15",
+  "author": "关聪",
+  "issue": "财新周刊 2021年第19期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-346-new-game-studios.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-346-new-game-studios.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-342-long-short-video-fight",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "长短视频爆口水战 “快抖”、B站如何动“爱优腾”的蛋糕？｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-05-08/101708027.html",
+  "date": "2021-05-08",
+  "author": "关聪",
+  "issue": "财新周刊 2021年第18期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-342-long-short-video-fight.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-342-long-short-video-fight.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-339-guangzhou-land-auction",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜宅地“零售改批发”",
+  "link": "https://weekly.caixin.com/2021-05-01/101704810.html",
+  "date": "2021-05-01",
+  "author": "王婧",
+  "issue": "财新周刊 2021年第17期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-339-guangzhou-land-auction.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-339-guangzhou-land-auction.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-340-huawei-restructure",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜华为变阵",
+  "link": "https://weekly.caixin.com/2021-05-01/101704819.html",
+  "date": "2021-05-01",
+  "author": "张而弛",
+  "issue": "财新周刊 2021年第17期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-340-huawei-restructure.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-340-huawei-restructure.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
+ },
+ {
+  "id": "cx-341-incremental-distribution-grid",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "财新周刊｜被困住的增量配电网",
+  "link": "https://weekly.caixin.com/2021-05-01/101704825.html",
+  "date": "2021-05-01",
+  "author": "陈雪婉",
+  "issue": "财新周刊 2021年第17期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-341-incremental-distribution-grid.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-341-incremental-distribution-grid.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T00:01+08:00"
  },
  {
   "id": "cx-338-sf-express-lower-tier",
