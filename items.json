@@ -22,6 +22,72 @@
   "added_at": "2026-12-29T10:38+08:00"
  },
  {
+  "id": "cx-300-myanmar-special-region-4",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "连载｜缅北“民地武”来时路④：“父传子”的四特区",
+  "link": "https://china.caixin.com/2026-12-29/102520151.html",
+  "date": "2026-12-29",
+  "author": "覃建行",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-300-myanmar-special-region-4.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-300-myanmar-special-region-4.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T08:48+08:00"
+ },
+ {
+  "id": "cx-301-representative-agent",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "代表性个体宏观经济学为什么会失败",
+  "link": "https://opinion.caixin.com/2026-12-29/102520163.html",
+  "date": "2026-12-29",
+  "author": "包特",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-301-representative-agent.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-301-representative-agent.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T08:48+08:00"
+ },
+ {
+  "id": "cx-302-token-deflation",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "陈龙：Token通缩的商业经济学",
+  "link": "https://opinion.caixin.com/2026-12-29/102520036.html",
+  "date": "2026-12-29",
+  "author": "陈龙，郑凯文，吕珏玉",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-302-token-deflation.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-302-token-deflation.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-30T08:48+08:00"
+ },
+ {
   "id": "cx-296-patent-pricing-game",
   "kind": "curated",
   "type": "caixin",
