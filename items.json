@@ -15390,6 +15390,72 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cx-397-power-price-reform",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "电价市场化改革突围",
+  "link": "https://weekly.caixin.com/2021-10-23/101790548.html",
+  "date": "2021-10-23",
+  "author": "陈雪婉 赵煊 白宇洁",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-397-power-price-reform.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-397-power-price-reform.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-395-coffee-investment",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "咖啡投资风又起",
+  "link": "https://weekly.caixin.com/2021-10-16/101787378.html",
+  "date": "2021-10-16",
+  "author": "沈欣悦",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-395-coffee-investment.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-395-coffee-investment.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-396-sand-gravel",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "砂石何来",
+  "link": "https://weekly.caixin.com/2021-10-16/101787380.html",
+  "date": "2021-10-16",
+  "author": "方祖望",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-396-sand-gravel.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-396-sand-gravel.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
   "id": "cur-d381c8ce4209",
   "kind": "curated",
   "type": "article",
@@ -15409,6 +15475,50 @@
    }
   ],
   "added_at": "2026-12-14T15:33+08:00"
+ },
+ {
+  "id": "cx-393-metaverse-hype",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "元宇宙火多久",
+  "link": "https://weekly.caixin.com/2021-10-09/101784276.html",
+  "date": "2021-10-09",
+  "author": "关聪 张而弛",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-393-metaverse-hype.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-393-metaverse-hype.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-394-medical-ai-approval",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "医疗AI“拿证”之后",
+  "link": "https://weekly.caixin.com/2021-10-09/101784280.html",
+  "date": "2021-10-09",
+  "author": "何书静 孙嫣然（见习）",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-394-medical-ai-approval.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-394-medical-ai-approval.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
  },
  {
   "id": "cur-c811c8fa03ef",
@@ -15437,6 +15547,248 @@
   "added_at": "2026-10-11T05:09+08:00"
  },
  {
+  "id": "cx-389-internet-walls-down",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "互联网“拆墙”",
+  "link": "https://weekly.caixin.com/2021-09-24/101777076.html",
+  "date": "2021-09-24",
+  "author": "钱童，原瑞阳，关聪",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-389-internet-walls-down.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-389-internet-walls-down.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-390-apple-tax",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "松动“苹果税”",
+  "link": "https://weekly.caixin.com/2021-09-24/101777419.html",
+  "date": "2021-09-24",
+  "author": "杜知航，何书静",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-390-apple-tax.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-390-apple-tax.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-391-hna-restructuring",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "海航主业重整冲刺",
+  "link": "https://weekly.caixin.com/2021-09-24/101777421.html",
+  "date": "2021-09-24",
+  "author": "王娟娟 于宁 黄荣 贾天琼",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-391-hna-restructuring.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-391-hna-restructuring.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-392-energy-storage",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "储能蓄势待发",
+  "link": "https://weekly.caixin.com/2021-09-24/101777427.html",
+  "date": "2021-09-24",
+  "author": "陈雪婉",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-392-energy-storage.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-392-energy-storage.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-385-medical-aesthetics-shakeout",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "医美大浪淘沙",
+  "link": "https://weekly.caixin.com/2021-09-18/101774932.html",
+  "date": "2021-09-18",
+  "author": "见习记者 孙嫣然",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-385-medical-aesthetics-shakeout.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-385-medical-aesthetics-shakeout.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-386-chip-shortage-phones",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "“缺芯风暴”下半场",
+  "link": "https://weekly.caixin.com/2021-09-18/101774938.html",
+  "date": "2021-09-18",
+  "author": "翟少辉",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-386-chip-shortage-phones.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-386-chip-shortage-phones.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-387-evergrande-crisis-part1",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "恒大何以至此（上篇）：危机袭来",
+  "link": "https://weekly.caixin.com/2021-09-18/101774969.html",
+  "date": "2021-09-18",
+  "author": "王婧,陈博（见习）,于宁,朱亮韬,王娟娟,周文敏",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-387-evergrande-crisis-part1.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-387-evergrande-crisis-part1.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-388-evergrande-crisis-part2",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "恒大何以至此（下篇）：危机溯源",
+  "link": "https://weekly.caixin.com/2021-09-18/101774972.html",
+  "date": "2021-09-18",
+  "author": "王婧,陈博（见习）,于宁,朱亮韬,王娟娟,周文敏",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-388-evergrande-crisis-part2.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-388-evergrande-crisis-part2.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-383-lithium-resources",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "摸底锂资源",
+  "link": "https://weekly.caixin.com/2021-09-11/101771822.html",
+  "date": "2021-09-11",
+  "author": "卢羽桐 罗国平",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-383-lithium-resources.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-383-lithium-resources.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-384-port-congestion",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "港口大堵船",
+  "link": "https://weekly.caixin.com/2021-09-11/101771824.html",
+  "date": "2021-09-11",
+  "author": "贾天琼",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-384-port-congestion.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-384-port-congestion.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
+  "id": "cx-382-baoneng-trouble",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "宝能涉险",
+  "link": "https://weekly.caixin.com/2021-09-10/101771475.html",
+  "date": "2021-09-10",
+  "author": "王婧 安丽敏",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-382-baoneng-trouble.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-382-baoneng-trouble.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
+ },
+ {
   "id": "cx-379-baijiu-correction",
   "kind": "curated",
   "type": "caixin",
@@ -15457,6 +15809,28 @@
    }
   ],
   "added_at": "2026-12-31T08:55+08:00"
+ },
+ {
+  "id": "cx-381-oil-majors-upstream-exit",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "国际油气巨头撤退上游",
+  "link": "https://weekly.caixin.com/2021-09-04/101768674.html",
+  "date": "2021-09-04",
+  "author": "赵煊 卢羽桐",
+  "issue": "",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-381-oil-majors-upstream-exit.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-381-oil-majors-upstream-exit.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T21:10+08:00"
  },
  {
   "id": "cx-377-unigroup-restructuring",
