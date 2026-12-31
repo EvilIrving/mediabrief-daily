@@ -1,5 +1,71 @@
 [
  {
+  "id": "cx-378-you-can-see-everything",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "《你能看见一切》之后｜影视",
+  "link": "https://mini.caixin.com/2026-12-31/102520768.html",
+  "date": "2026-12-31",
+  "author": "周正洋",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-378-you-can-see-everything.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-378-you-can-see-everything.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T08:55+08:00"
+ },
+ {
+  "id": "cx-376-harvard-case-method",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "哈佛商学院是怎样做案例教学的",
+  "link": "https://opinion.caixin.com/2026-12-30/102520593.html",
+  "date": "2026-12-30",
+  "author": "许国庆",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-376-harvard-case-method.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-376-harvard-case-method.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T08:55+08:00"
+ },
+ {
+  "id": "cx-380-tech-divergence",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新",
+  "title": "从蒸汽机到AI：科技的分化力量",
+  "link": "https://opinion.caixin.com/2026-12-30/102520562.html",
+  "date": "2026-12-30",
+  "author": "杨庆宏",
+  "issue": "财新网",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-380-tech-divergence.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-380-tech-divergence.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T08:55+08:00"
+ },
+ {
   "id": "cx-297-cao-jie-130",
   "kind": "curated",
   "type": "caixin",
@@ -15369,6 +15435,50 @@
   ],
   "title_zh": "如何在多 GPU 上训练超大模型？",
   "added_at": "2026-10-11T05:09+08:00"
+ },
+ {
+  "id": "cx-379-baijiu-correction",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "白酒真调整｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-09-04/101768667.html",
+  "date": "2021-09-04",
+  "author": "沈欣悦 孙嫣然",
+  "issue": "财新周刊 2021年第35期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-379-baijiu-correction.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-379-baijiu-correction.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T08:55+08:00"
+ },
+ {
+  "id": "cx-377-unigroup-restructuring",
+  "kind": "curated",
+  "type": "caixin",
+  "source": "财新商业",
+  "title": "重整紫光｜特稿精选",
+  "link": "https://weekly.caixin.com/2021-09-03/101768252.html",
+  "date": "2021-09-03",
+  "author": "张而弛 屈运栩 彭骎骎",
+  "issue": "财新周刊 2021年第35期",
+  "txt": [
+   {
+    "label": "速读",
+    "url": "txt/cx-377-unigroup-restructuring.txt"
+   },
+   {
+    "label": "原文",
+    "url": "txt/cx-377-unigroup-restructuring.orig.txt"
+   }
+  ],
+  "added_at": "2026-12-31T08:55+08:00"
  },
  {
   "id": "cx-374-ev-mall-stores",
